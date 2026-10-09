@@ -1,0 +1,29 @@
+---
+import About from '@/components/sections/about';
+import Awards from '@/components/sections/awards';
+import CaseStudies from '@/components/sections/case-studies';
+import Contact from '@/components/sections/contact';
+import Endorsements from '@/components/sections/endorsements';
+import Faq from '@/components/sections/faq';
+import Hero from '@/components/sections/hero';
+import Process from '@/components/sections/process';
+import Services from '@/components/sections/services';
+import Team from '@/components/sections/team';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import { getAllCaseStudies } from '@/lib/case-studies';
+
+const cases = await getAllCaseStudies();
+---
+
+<DefaultLayout>
+  <Hero client:load />
+  <About />
+  <Services client:visible />
+  <CaseStudies cases={cases} client:visible />
+  <Process client:visible />
+  <Team client:visible />
+  <Awards client:visible />
+  <Endorsements client:visible />
+  <Faq client:visible />
+  <Contact client:visible />
+</DefaultLayout>
