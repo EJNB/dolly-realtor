@@ -1,0 +1,143 @@
+---
+import { render } from 'astro:content';
+import { ChevronRight } from 'lucide-react';
+
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import { site } from '@/data/site';
+import { formatLongDate, getLocalizedPath, t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import { getLegalDocs, type LegalEntry } from '@/lib/legal';
+
+const lang: Lang = 'en';
+
+export async function getStaticPaths() {
+  const docs = await getLegalDocs('en');
+  return docs.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: LegalEntry;
+}
+
+const { entry } = Astro.props;
+const doc = entry.data;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const centerPath = getLocalizedPath('/legal/', lang);
+---
+
+<DefaultLayout
+  title={`${doc.title} · ${site.name}`}
+  description={doc.description}
+  lang={lang}
+>
+  <div class="bg-dt-ivory">
+    <article class="hero-padding">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="overflow-hidden">
+          <ol
+            class="text-dt-graphite flex flex-nowrap items-center gap-1.5 text-sm sm:gap-2.5"
+          >
+            <li class="shrink-0">
+              <a href={centerPath} class="hover:text-dt-navy transition-colors">
+                {t(lang, 'legal.center.title')}
+              </a>
+            </li>
+            <li aria-hidden="true" class="shrink-0">
+              <ChevronRight className="size-3.5" />
+            </li>
+            <li class="min-w-0 flex-1">
+              <span aria-current="page" class="text-dt-navy block truncate">
+                {doc.title}
+              </span>
+            </li>
+          </ol>
+        </nav>
+
+        <header class="mt-10 max-w-4xl md:mt-14">
+          <LegalEyebrow>{t(lang, `legal.group.${doc.group}`)}</LegalEyebrow>
+          <h1
+            class="text-dt-navy mt-6 text-3xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-[3.5rem]"
+          >
+            {doc.title}
+          </h1>
+          {
+            (doc.effectiveDate || doc.lastUpdated) && (
+              <dl class="text-dt-graphite mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                {doc.effectiveDate && (
+                  <div class="flex gap-1.5">
+                    <dt>{t(lang, 'legal.effectiveDate')}:</dt>
+                    <dd>
+                      <time datetime={doc.effectiveDate}>
+                        {formatLongDate(doc.effectiveDate, lang)}
+                      </time>
+                    </dd>
+                  </div>
+                )}
+                {doc.effectiveDate && doc.lastUpdated && (
+                  <span
+                    aria-hidden="true"
+                    class="bg-dt-navy/20 block h-3 w-px"
+                  />
+                )}
+                {doc.lastUpdated && (
+                  <div class="flex gap-1.5">
+                    <dt>{t(lang, 'legal.lastUpdated')}:</dt>
+                    <dd>
+                      <time datetime={doc.lastUpdated}>
+                        {formatLongDate(doc.lastUpdated, lang)}
+                      </time>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            )
+          }
+        </header>
+
+        <div
+          class="mt-10 grid grid-cols-1 items-start gap-12 md:mt-14 lg:grid-cols-[1fr_20rem] lg:gap-16"
+        >
+          <div
+            class="prose md:prose-lg prose-headings:scroll-mt-32 prose-headings:font-light prose-headings:tracking-tight prose-headings:text-dt-navy prose-h2:mt-10 prose-h2:mb-4 prose-h3:font-normal prose-h3:mt-8 prose-h3:mb-3 prose-p:leading-relaxed prose-li:leading-relaxed prose-p:text-dt-navy/80 prose-a:text-dt-navy prose-a:decoration-dt-gold prose-a:underline-offset-4 hover:prose-a:decoration-dt-navy prose-strong:font-medium prose-strong:text-dt-navy prose-li:text-dt-navy/80 prose-li:marker:text-dt-gold-text max-w-3xl min-w-0 [--leading-relaxed:1.55] [&>h2:first-child]:mt-0"
+          >
+            <Content />
+          </div>
+
+          <aside class="flex flex-col gap-6 lg:sticky lg:top-28">
+            {
+              toc.length > 1 && (
+                <nav
+                  aria-labelledby="legal-toc"
+                  class="border-dt-silver/70 hidden rounded-xl border bg-white p-6 lg:block"
+                >
+                  <h2
+                    id="legal-toc"
+                    class="text-dt-graphite font-mono text-xs tracking-wider uppercase"
+                  >
+                    {t(lang, 'legal.onThisPage')}
+                  </h2>
+                  <ol class="mt-4 flex max-h-[50vh] flex-col gap-2.5 overflow-y-auto text-sm">
+                    {toc.map((h) => (
+                      <li>
+                        <a
+                          href={`#${h.slug}`}
+                          class="text-dt-navy/75 hover:text-dt-navy transition-colors"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )
+            }
+          </aside>
+        </div>
+      </div>
+    </article>
+  </div>
+</DefaultLayout>

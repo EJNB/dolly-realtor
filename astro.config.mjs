@@ -7,7 +7,12 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://verdict-astro-template.vercel.app',
+  site: 'https://dolly.realtor',
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [mdx(), sitemap(), react()],
 
   fonts: [

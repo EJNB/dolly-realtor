@@ -28,7 +28,10 @@ const blog = defineCollection({
 });
 
 const caseStudies = defineCollection({
-  loader: glob({ base: './src/content/case-studies', pattern: '**/*.{md,mdx}' }),
+  loader: glob({
+    base: './src/content/case-studies',
+    pattern: '**/*.{md,mdx}',
+  }),
   schema: z.object({
     title: z.string(),
     slug: z.string(),
@@ -80,4 +83,24 @@ const services = defineCollection({
   }),
 });
 
-export const collections = { blog, 'case-studies': caseStudies, services };
+const legal = defineCollection({
+  loader: glob({ base: './src/content/legal', pattern: '**/*.mdx' }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string(),
+    description: z.string(),
+    group: z.enum(['privacy', 'licensing', 'transactions', 'site-use']),
+    order: z.number(),
+    effectiveDate: isoDate.optional(),
+    lastUpdated: isoDate.optional(),
+    lang: z.enum(['es', 'en']),
+    translationKey: z.string(),
+  }),
+});
+
+export const collections = {
+  blog,
+  'case-studies': caseStudies,
+  services,
+  legal,
+};

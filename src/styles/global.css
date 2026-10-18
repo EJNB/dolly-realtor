@@ -50,6 +50,12 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-dt-silver: var(--dt-silver);
+  --color-dt-graphite: var(--dt-graphite);
+  --color-dt-navy: var(--dt-navy);
+  --color-dt-gold: var(--dt-gold);
+  --color-dt-gold-text: var(--dt-gold-text);
+  --color-dt-ivory: var(--dt-ivory);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   @keyframes marquee {
@@ -71,6 +77,21 @@
 }
 
 :root {
+  /* Dolly Torres brand: solid colors */
+  --dt-silver: #c9ced4;
+  --dt-graphite: #6a717a;
+  --dt-navy: #001f3f;
+  --dt-gold: #e0bd6e;
+  --dt-gold-text: #9c7424; /* readable gold on ivory */
+  --dt-ivory: #faf6ec;
+
+  /* Dolly Torres brand: gradients, light → base → shadow, all at 160deg */
+  --dt-silver-gradient: linear-gradient(160deg, #eef0f2 0%, #c9ced4 65%, #9ea6ae 100%);
+  --dt-graphite-gradient: linear-gradient(160deg, #8c939c 0%, #6a717a 65%, #4a515a 100%);
+  --dt-navy-gradient: linear-gradient(160deg, #0b3260 0%, #001f3f 65%, #00132a 100%);
+  --dt-gold-gradient: linear-gradient(160deg, #f4dc9e 0%, #e0bd6e 65%, #b4863a 100%);
+  --dt-ivory-gradient: linear-gradient(160deg, #fffdf8 0%, #faf6ec 65%, #f1e8d2 100%);
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);

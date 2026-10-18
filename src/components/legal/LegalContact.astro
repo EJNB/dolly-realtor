@@ -1,0 +1,89 @@
+---
+// Contact block for legal pages, rendered from `site.contact`.
+// `channels` shows only email, phones and fax (no name or offices).
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  variant?: 'full' | 'channels';
+}
+
+const { lang, variant = 'full' } = Astro.props;
+const { contact } = site;
+const channels = [
+  {
+    label: t(lang, 'contact.email'),
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+  },
+  {
+    label: t(lang, 'contact.realEstate'),
+    value: contact.realEstatePhone.display,
+    href: contact.realEstatePhone.href,
+  },
+  {
+    label: t(lang, 'contact.mortgage'),
+    value: contact.mortgagePhone.display,
+    href: contact.mortgagePhone.href,
+  },
+  { label: t(lang, 'contact.fax'), value: contact.fax },
+];
+---
+
+<div class="not-prose text-dt-navy/80 my-6 text-base leading-[1.55] md:text-lg">
+  {
+    variant === 'full' && (
+      <h3 class="text-dt-navy text-lg font-normal tracking-tight md:text-xl">
+        {site.name}
+      </h3>
+    )
+  }
+  <dl class:list={['flex flex-col gap-1', variant === 'full' && 'mt-2']}>
+    {
+      channels.map((c) => (
+        <div class="flex flex-wrap gap-x-1.5">
+          <dt>{c.label}:</dt>
+          <dd>
+            {c.href ? (
+              <a
+                href={c.href}
+                class="text-dt-navy decoration-dt-gold hover:decoration-dt-navy underline underline-offset-4"
+              >
+                {c.value}
+              </a>
+            ) : (
+              c.value
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    variant === 'full' && (
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {contact.offices.map((o) => (
+          <div>
+            <h4 class="text-dt-navy font-medium">
+              {t(lang, `contact.office.${o.key}`)}
+            </h4>
+            <address class="mt-1 not-italic">
+              <a
+                href={o.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="decoration-dt-gold hover:decoration-dt-navy hover:text-dt-navy underline underline-offset-4 transition-colors"
+              >
+                {o.street}
+                <br />
+                {o.city}, {o.state} {o.zip}
+                <span class="sr-only"> ({t(lang, 'a11y.opensInNewTab')})</span>
+              </a>
+            </address>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</div>
