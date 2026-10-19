@@ -245,6 +245,10 @@
   color: transparent;
 }
 
+@utility bg-navy-gradient {
+  background-image: var(--dt-navy-gradient);
+}
+
 @utility bg-silver-bright-gradient {
   background-image: var(--dt-silver-bright-gradient);
 }
