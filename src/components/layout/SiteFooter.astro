@@ -1,0 +1,404 @@
+---
+// Site footer on midnight navy, in five bands: brand, navigation,
+// licensing, legal links and copyright (see propuesta-header-footer.md).
+import EqualHousingIcon from '@/components/icons/EqualHousingIcon.astro';
+import { SOCIAL_ICON_PATHS } from '@/components/icons/social-icons';
+import { routePath, type RouteKey } from '@/data/routes';
+import { site } from '@/data/site';
+import { getLocalizedPath, t, type Lang } from '@/i18n';
+import type { UiKey } from '@/i18n/ui.en';
+import { legalPath } from '@/lib/legal';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { contact, licenses } = site;
+const year = new Date().getFullYear();
+
+const navColumns: {
+  title: UiKey;
+  links: { label: UiKey; route: RouteKey }[];
+}[] = [
+  {
+    title: 'footer.col.realEstate',
+    links: [
+      { label: 'nav.buy', route: 'buyers' },
+      { label: 'nav.sell', route: 'sellers' },
+      { label: 'nav.homeValuation', route: 'homeValuation' },
+      { label: 'nav.luxury', route: 'luxury' },
+      { label: 'nav.investment', route: 'investment' },
+      { label: 'nav.newConstruction', route: 'newConstruction' },
+      { label: 'nav.relocation', route: 'relocation' },
+    ],
+  },
+  {
+    title: 'footer.col.mortgage',
+    links: [
+      { label: 'nav.preApproval', route: 'preApproval' },
+      { label: 'nav.refinance', route: 'refinance' },
+      { label: 'nav.loanPrograms', route: 'loanPrograms' },
+      { label: 'nav.calculators', route: 'calculators' },
+    ],
+  },
+  {
+    title: 'footer.col.resources',
+    links: [
+      { label: 'nav.blog', route: 'blog' },
+      { label: 'nav.videos', route: 'videos' },
+      { label: 'nav.guides', route: 'guides' },
+      { label: 'nav.events', route: 'events' },
+      { label: 'nav.faq', route: 'faq' },
+      { label: 'nav.testimonials', route: 'testimonials' },
+    ],
+  },
+];
+
+const legalLinks: { label: UiKey; href: string }[] = [
+  { label: 'nav.terms', href: legalPath('terms-of-use', lang) },
+  { label: 'nav.privacy', href: legalPath('privacy-policy', lang) },
+  {
+    label: 'nav.accessibility',
+    href: legalPath('accessibility-statement', lang),
+  },
+  { label: 'nav.licensing', href: legalPath('licensing-disclosures', lang) },
+  { label: 'nav.fairHousing', href: legalPath('fair-housing-statement', lang) },
+  { label: 'nav.sitemap', href: routePath('sitemap', lang) },
+];
+
+const realEstateLicenses = [
+  {
+    label: t(lang, 'license.managingBroker'),
+    value: licenses.realEstate.managingBroker,
+  },
+  {
+    label: t(lang, 'license.kentucky'),
+    value: licenses.realEstate.kentuckyLicense,
+  },
+  {
+    label: t(lang, 'license.floridaBroker'),
+    value: licenses.realEstate.floridaBrokerLicense,
+  },
+  {
+    label: t(lang, 'license.floridaCorporation'),
+    value: licenses.realEstate.floridaCorporationLicense,
+  },
+  { label: t(lang, 'license.nrds'), value: licenses.realEstate.nrdsId },
+  {
+    label: t(lang, 'license.realEstateStates'),
+    value: licenses.realEstate.states.join(', '),
+  },
+];
+
+const mortgageLicenses = [
+  {
+    label: t(lang, 'license.originatorNmls'),
+    value: licenses.mortgage.originatorNmls,
+  },
+  {
+    label: t(lang, 'license.companyNmls'),
+    value: licenses.mortgage.companyNmls,
+  },
+  {
+    label: t(lang, 'license.mortgageStates'),
+    value: licenses.mortgage.states.join(', '),
+  },
+];
+
+const linkClass =
+  'text-dt-silver underline decoration-transparent underline-offset-4 transition-colors hover:text-white hover:decoration-dt-gold';
+const labelClass =
+  'font-mono text-[0.6875rem] tracking-[0.25em] text-dt-gold uppercase';
+---
+
+<footer
+  class="bg-dt-navy text-dt-silver [background-image:var(--dt-navy-gradient)]"
+>
+  <div class="container py-16 md:py-20">
+    <!-- 1. Brand -->
+    <div
+      class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
+    >
+      <div class="max-w-xl">
+        <a
+          href={routePath('home', lang)}
+          class="inline-flex items-center gap-3"
+        >
+          {/* TODO: replace with Dolly's TD logo file when we have it. */}
+          <span
+            aria-hidden="true"
+            class="border-dt-gold/70 text-gold-gradient flex size-11 items-center justify-center rounded-full border font-mono text-sm tracking-widest"
+          >
+            DT
+          </span>
+          <span
+            class="text-gold-gradient text-2xl font-light tracking-tight md:text-3xl"
+          >
+            {site.name}
+          </span>
+        </a>
+        <p class="text-silver-gradient mt-4 text-sm tracking-wide">
+          {t(lang, 'footer.tagline')}
+        </p>
+        <p class="text-dt-silver/80 mt-4 text-sm leading-relaxed">
+          {t(lang, 'footer.description')}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6 lg:items-end">
+        <a
+          href={routePath('consultation', lang)}
+          class="text-dt-navy inline-flex h-11 w-fit items-center rounded-full [background-image:var(--dt-gold-gradient)] px-6 text-sm font-medium transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {t(lang, 'footer.cta')}
+        </a>
+        <div>
+          <p class="sr-only">{t(lang, 'footer.followUs')}</p>
+          <ul class="flex flex-wrap gap-2">
+            {
+              site.social.map((s) => (
+                <li>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-dt-silver hover:border-dt-gold hover:text-dt-gold flex size-10 items-center justify-center rounded-full border border-white/15 transition-colors"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      class="size-4"
+                    >
+                      <path d={SOCIAL_ICON_PATHS[s.network]} />
+                    </svg>
+                    <span class="sr-only">
+                      {s.label} ({t(lang, 'a11y.opensInNewTab')})
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Navigation and contact -->
+    <div
+      class="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 lg:grid-cols-[1fr_1fr_1fr_1.4fr] lg:gap-8"
+    >
+      {
+        navColumns.map((col) => (
+          <nav aria-labelledby={`footer-${col.title}`}>
+            <h2 id={`footer-${col.title}`} class={labelClass}>
+              {t(lang, col.title)}
+            </h2>
+            <ul class="mt-5 space-y-3 text-sm">
+              {col.links.map((l) => (
+                <li>
+                  <a href={routePath(l.route, lang)} class={linkClass}>
+                    {t(lang, l.label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+
+      <div class="col-span-2 lg:col-span-1">
+        <h2 class={labelClass}>{t(lang, 'footer.col.contact')}</h2>
+        <dl class="mt-5 space-y-2 text-sm">
+          <div class="flex flex-wrap gap-x-1.5">
+            <dt class="text-dt-silver/70">{t(lang, 'contact.realEstate')}:</dt>
+            <dd>
+              <a href={contact.realEstatePhone.href} class={linkClass}>
+                {contact.realEstatePhone.display}
+              </a>
+            </dd>
+          </div>
+          <div class="flex flex-wrap gap-x-1.5">
+            <dt class="text-dt-silver/70">{t(lang, 'contact.mortgage')}:</dt>
+            <dd>
+              <a href={contact.mortgagePhone.href} class={linkClass}>
+                {contact.mortgagePhone.display}
+              </a>
+            </dd>
+          </div>
+          <div class="flex flex-wrap gap-x-1.5">
+            <dt class="text-dt-silver/70">{t(lang, 'contact.fax')}:</dt>
+            <dd>{contact.fax}</dd>
+          </div>
+          <div class="flex flex-wrap gap-x-1.5">
+            <dt class="text-dt-silver/70">{t(lang, 'contact.email')}:</dt>
+            <dd>
+              <a href={`mailto:${contact.email}`} class={linkClass}>
+                {contact.email}
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="mt-6 grid grid-cols-1 gap-5 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+        >
+          {
+            contact.offices.map((o) => (
+              <div>
+                <h3 class="text-white">{t(lang, `contact.office.${o.key}`)}</h3>
+                <address class="mt-1 not-italic">
+                  <a
+                    href={o.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={linkClass}
+                  >
+                    {o.street}
+                    <br />
+                    {o.city}, {o.state} {o.zip}
+                    <span class="sr-only">
+                      {' '}
+                      ({t(lang, 'a11y.opensInNewTab')})
+                    </span>
+                  </a>
+                </address>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Licensing -->
+    <section
+      aria-labelledby="footer-licensing"
+      class="mt-12 border-t border-white/10 pt-12"
+    >
+      <h2 id="footer-licensing" class="sr-only">
+        {t(lang, 'footer.licensing')}
+      </h2>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+          <p class={labelClass}>{t(lang, 'license.realEstate')}</p>
+          <h3 class="mt-3 text-lg font-light text-white">
+            {licenses.realEstate.company}
+          </h3>
+          <dl class="mt-4 space-y-1.5 text-sm">
+            {
+              realEstateLicenses.map((l) => (
+                <div class="flex flex-wrap gap-x-1.5">
+                  <dt class="text-dt-silver/70">{l.label}:</dt>
+                  <dd class="text-white">{l.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+          <p class={labelClass}>{t(lang, 'license.mortgage')}</p>
+          <h3 class="mt-3 text-lg font-light text-white">
+            {licenses.mortgage.company}
+          </h3>
+          <dl class="mt-4 space-y-1.5 text-sm">
+            {
+              mortgageLicenses.map((l) => (
+                <div class="flex flex-wrap gap-x-1.5">
+                  <dt class="text-dt-silver/70">{l.label}:</dt>
+                  <dd class="text-white">{l.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="text-dt-silver/70 mt-4 text-xs leading-relaxed">
+            {t(lang, 'license.mortgageNote')}
+          </p>
+        </div>
+      </div>
+
+      <ul
+        class="text-dt-silver mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-xs tracking-wide uppercase"
+      >
+        <li class="flex items-center gap-2.5">
+          <EqualHousingIcon class="size-7" />
+          Equal Housing Opportunity
+        </li>
+        <li class="flex items-center gap-2.5">
+          <EqualHousingIcon class="size-7" />
+          Equal Housing Lender
+        </li>
+        <li>
+          {/* TODO: swap for the official REALTOR® logo file from Dolly. */}
+          <span
+            class="border-dt-silver/60 rounded border px-2 py-1 font-semibold tracking-wider"
+          >
+            REALTOR®
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Legal -->
+    <nav
+      aria-labelledby="footer-legal"
+      class="mt-12 border-t border-white/10 pt-8"
+    >
+      <h2 id="footer-legal" class="sr-only">{t(lang, 'footer.legal')}</h2>
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        {
+          legalLinks.map((l) => (
+            <li>
+              <a href={l.href} class={linkClass}>
+                {t(lang, l.label)}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={getLocalizedPath('/legal/', lang)}
+            class="text-dt-gold hover:decoration-dt-gold underline decoration-transparent underline-offset-4 transition-colors"
+          >
+            {t(lang, 'legal.center.title')}
+          </a>
+        </li>
+      </ul>
+
+      <details class="group mt-6">
+        <summary
+          class="text-dt-silver/80 inline-flex cursor-pointer list-none items-center gap-2 text-xs tracking-wide hover:text-white [&::-webkit-details-marker]:hidden"
+        >
+          <span
+            aria-hidden="true"
+            class="text-dt-gold transition-transform group-open:rotate-90"
+          >
+            ›
+          </span>
+          {t(lang, 'footer.legalNotice.toggle')}
+        </summary>
+        <div
+          class="text-dt-silver/70 mt-4 max-w-4xl space-y-3 text-xs leading-relaxed"
+        >
+          {
+            t(lang, 'footer.legalNotice.body')
+              .split('\n\n')
+              .map((p) => <p>{p}</p>)
+          }
+        </div>
+      </details>
+    </nav>
+
+    <!-- 5. Copyright -->
+    <div
+      class="text-dt-silver/75 mt-8 space-y-3 border-t border-white/10 pt-8 text-xs leading-relaxed"
+    >
+      <p class="text-dt-silver">
+        © {year}
+        {site.name}. {t(lang, 'footer.rightsReserved')}
+      </p>
+      <p>{t(lang, 'footer.servicesNote')}</p>
+      <p>{t(lang, 'footer.realtorNote')}</p>
+      <p>{t(lang, 'footer.ipNote')}</p>
+    </div>
+  </div>
+</footer>

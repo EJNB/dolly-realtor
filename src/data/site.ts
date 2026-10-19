@@ -1,5 +1,6 @@
 // Single source of truth for Dolly's business data.
 // Never hand-write her name or contact details elsewhere: import `site`.
+import type { SocialNetwork } from '@/components/icons/social-icons';
 
 export type Office = {
   key: 'florida' | 'kentucky';
@@ -45,4 +46,54 @@ export const site = {
       },
     ] satisfies Office[],
   },
+  // From "Website Footer - Dolly.docx" (July 15, 2026).
+  licenses: {
+    realEstate: {
+      company: 'Elite KY Homes, LLC',
+      managingBroker: 'Dolly Torres',
+      kentuckyLicense: '241519',
+      floridaBrokerLicense: 'BK3543633',
+      floridaCorporationLicense: 'CQ1065957',
+      nrdsId: '430017535',
+      states: ['Florida', 'Kentucky'],
+    },
+    mortgage: {
+      company: 'Torres & Co. Lending',
+      originatorNmls: '434843',
+      companyNmls: '2736702',
+      states: ['California', 'Florida', 'Indiana', 'Kentucky', 'Texas'],
+    },
+  },
+  social: [
+    {
+      network: 'facebook',
+      label: 'Facebook',
+      url: 'https://www.facebook.com/DollyTorresOfficial',
+    },
+    {
+      network: 'instagram',
+      label: 'Instagram',
+      url: 'https://www.instagram.com/larealtordollytorres',
+    },
+    {
+      network: 'youtube',
+      label: 'YouTube',
+      url: 'https://www.youtube.com/@LaRealtorDollyTorres',
+    },
+    {
+      network: 'tiktok',
+      label: 'TikTok',
+      url: 'https://www.tiktok.com/@larealtordollytorres',
+    },
+    {
+      network: 'linkedin',
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/dolly-torres-55379492',
+    },
+    {
+      network: 'google',
+      label: 'Google',
+      url: 'https://share.google/Ns3OSqruu8MuPp7cw',
+    },
+  ] satisfies { network: SocialNetwork; label: string; url: string }[],
 } as const;
