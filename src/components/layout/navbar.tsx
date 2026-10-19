@@ -9,8 +9,8 @@ import {
 } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
-import { VerdictLogo } from '@/components/layout/logo';
 import { Button } from '@/components/ui/button';
+import { site } from '@/data/site';
 import { useBannerVisibility } from '@/hooks/use-banner-visibility';
 import { cn } from '@/lib/utils';
 
@@ -80,7 +80,7 @@ function Navbar({
     <>
       <motion.header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 text-foreground transition-[margin] duration-300',
+          'text-foreground fixed inset-x-0 top-0 z-50 transition-[margin] duration-300',
           (isDarkHero || scrolled) && 'dark',
           scrolled ? 'mt-4' : isBannerVisible ? 'mt-14' : 'mt-0',
         )}
@@ -103,10 +103,21 @@ function Navbar({
           >
             <div className="flex flex-1 items-center">
               <a href="/" className="flex items-center gap-2.5">
-                <VerdictLogo className="size-9" />
-                <span className="text-xl font-semibold tracking-tight">
-                  Verdict
-                </span>
+                {/* Navy logo on light backgrounds, silver once the header turns dark. */}
+                <img
+                  src="/logo/dolly-torres-lockup-navy.svg"
+                  alt={site.name}
+                  width={503}
+                  height={100}
+                  className="h-10 w-auto dark:hidden"
+                />
+                <img
+                  src="/logo/dolly-torres-lockup-silver.svg"
+                  alt={site.name}
+                  width={503}
+                  height={100}
+                  className="hidden h-10 w-auto dark:block"
+                />
               </a>
             </div>
 
@@ -124,7 +135,7 @@ function Navbar({
                       onMouseEnter={() => setHovered(item.href)}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative text-sm transition-colors hover:text-foreground',
+                        'hover:text-foreground dark:text-dt-silver-bright relative text-sm transition-colors dark:hover:text-white',
                         active ? 'text-foreground' : 'text-foreground/75',
                       )}
                     >
@@ -133,7 +144,7 @@ function Navbar({
                         <motion.span
                           layoutId="nav-underline"
                           aria-hidden
-                          className="absolute -bottom-1.5 left-0 h-px w-full bg-accent"
+                          className="bg-foreground dark:bg-dt-silver-bright absolute -bottom-1.5 left-0 h-px w-full"
                           transition={{
                             type: 'spring',
                             stiffness: 400,
@@ -148,7 +159,11 @@ function Navbar({
             </ul>
 
             <div className="flex flex-1 items-center justify-end gap-2">
-              <Button size="lg" className="hidden md:inline-flex" asChild>
+              <Button
+                size="lg"
+                className="dark:bg-silver-bright-gradient dark:text-dt-navy hidden md:inline-flex dark:hover:brightness-105"
+                asChild
+              >
                 <a href="/contact">Book Free Consultation</a>
               </Button>
               <button
@@ -156,7 +171,7 @@ function Navbar({
                 onClick={() => setMenuOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={menuOpen}
-                className="grid size-10 place-items-center rounded-lg text-foreground transition-colors hover:bg-foreground/5 md:hidden"
+                className="text-foreground hover:bg-foreground/5 dark:text-dt-silver-bright grid size-10 place-items-center rounded-lg transition-colors md:hidden"
               >
                 <Menu className="size-6" strokeWidth={1.5} />
               </button>
@@ -187,7 +202,7 @@ function Navbar({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-              className="absolute inset-y-0 right-0 flex w-[min(20rem,85vw)] flex-col bg-background p-6 shadow-2xl ring-1 ring-foreground/10"
+              className="bg-background ring-foreground/10 absolute inset-y-0 right-0 flex w-[min(20rem,85vw)] flex-col p-6 shadow-2xl ring-1"
             >
               <div className="flex items-center justify-between">
                 <a
@@ -195,16 +210,19 @@ function Navbar({
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-2.5"
                 >
-                  <VerdictLogo className="size-8" />
-                  <span className="text-lg font-semibold tracking-tight">
-                    Verdict
-                  </span>
+                  <img
+                    src="/logo/dolly-torres-lockup-navy.svg"
+                    alt={site.name}
+                    width={503}
+                    height={100}
+                    className="h-8 w-auto"
+                  />
                 </a>
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close menu"
-                  className="grid size-10 place-items-center rounded-lg text-foreground transition-colors hover:bg-foreground/5"
+                  className="text-foreground hover:bg-foreground/5 grid size-10 place-items-center rounded-lg transition-colors"
                 >
                   <X className="size-5" strokeWidth={1.5} />
                 </button>
@@ -220,7 +238,7 @@ function Navbar({
                         onClick={() => setMenuOpen(false)}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'block border-b py-4 text-lg font-medium tracking-tight transition-colors hover:text-foreground',
+                          'hover:text-foreground block border-b py-4 text-lg font-medium tracking-tight transition-colors',
                           active ? 'text-accent' : 'text-foreground/85',
                         )}
                       >

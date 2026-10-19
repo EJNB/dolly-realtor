@@ -51,6 +51,7 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --color-dt-silver: var(--dt-silver);
+  --color-dt-silver-bright: var(--dt-silver-bright);
   --color-dt-graphite: var(--dt-graphite);
   --color-dt-navy: var(--dt-navy);
   --color-dt-gold: var(--dt-gold);
@@ -79,6 +80,7 @@
 :root {
   /* Dolly Torres brand: solid colors */
   --dt-silver: #c9ced4;
+  --dt-silver-bright: #e8ebee; /* brighter silver for UI on dark headers */
   --dt-graphite: #6a717a;
   --dt-navy: #001f3f;
   --dt-gold: #e0bd6e;
@@ -91,6 +93,12 @@
     #eef0f2 0%,
     #c9ced4 65%,
     #9ea6ae 100%
+  );
+  --dt-silver-bright-gradient: linear-gradient(
+    160deg,
+    #ffffff 0%,
+    #e8ebee 65%,
+    #b9c1c9 100%
   );
   --dt-graphite-gradient: linear-gradient(
     160deg,
@@ -235,6 +243,10 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+}
+
+@utility bg-silver-bright-gradient {
+  background-image: var(--dt-silver-bright-gradient);
 }
 
 @utility font-weight-display {
