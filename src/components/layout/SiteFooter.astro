@@ -1,13 +1,13 @@
 ---
-// Site footer on midnight navy, in five bands: brand, navigation,
-// licensing, legal links and copyright (see propuesta-header-footer.md).
+// Site footer on midnight navy, in four bands: brand, navigation,
+// licensing and copyright (see propuesta-header-footer.md).
 import EqualHousingIcon from '@/components/icons/EqualHousingIcon.astro';
 import { SOCIAL_ICON_PATHS } from '@/components/icons/social-icons';
 import { routePath, type RouteKey } from '@/data/routes';
 import { site } from '@/data/site';
 import { getLocalizedPath, t, type Lang } from '@/i18n';
 import type { UiKey } from '@/i18n/ui.en';
-import { legalPath } from '@/lib/legal';
+import { getLegalDocs, legalPath } from '@/lib/legal';
 
 interface Props {
   lang: Lang;
@@ -17,54 +17,88 @@ const { lang } = Astro.props;
 const { contact, licenses } = site;
 const year = new Date().getFullYear();
 
-const navColumns: {
-  title: UiKey;
-  links: { label: UiKey; route: RouteKey }[];
-}[] = [
-  {
-    title: 'footer.col.realEstate',
-    links: [
-      { label: 'nav.buy', route: 'buyers' },
-      { label: 'nav.sell', route: 'sellers' },
-      { label: 'nav.homeValuation', route: 'homeValuation' },
-      { label: 'nav.luxury', route: 'luxury' },
-      { label: 'nav.investment', route: 'investment' },
-      { label: 'nav.newConstruction', route: 'newConstruction' },
-      { label: 'nav.relocation', route: 'relocation' },
-    ],
-  },
-  {
-    title: 'footer.col.mortgage',
-    links: [
-      { label: 'nav.preApproval', route: 'preApproval' },
-      { label: 'nav.refinance', route: 'refinance' },
-      { label: 'nav.loanPrograms', route: 'loanPrograms' },
-      { label: 'nav.calculators', route: 'calculators' },
-    ],
-  },
-  {
-    title: 'footer.col.resources',
-    links: [
-      { label: 'nav.blog', route: 'blog' },
-      { label: 'nav.videos', route: 'videos' },
-      { label: 'nav.guides', route: 'guides' },
-      { label: 'nav.events', route: 'events' },
-      { label: 'nav.faq', route: 'faq' },
-      { label: 'nav.testimonials', route: 'testimonials' },
-    ],
-  },
+const services: { label: UiKey; route: RouteKey }[] = [
+  { label: 'service.homeBuying', route: 'buyers' },
+  { label: 'service.homeSelling', route: 'sellers' },
+  { label: 'service.luxury', route: 'luxury' },
+  { label: 'service.investmentProperties', route: 'investment' },
+  { label: 'service.newConstruction', route: 'newConstruction' },
+  { label: 'service.relocation', route: 'relocation' },
+  { label: 'service.preApprovals', route: 'preApproval' },
+  { label: 'service.refinancing', route: 'refinance' },
+  { label: 'service.seminars', route: 'events' },
 ];
 
-const legalLinks: { label: UiKey; href: string }[] = [
-  { label: 'nav.terms', href: legalPath('terms-of-use', lang) },
-  { label: 'nav.privacy', href: legalPath('privacy-policy', lang) },
+// Legal pages in footer order; only slugs that exist in the collection are shown.
+// `label` overrides the page title where the footer uses a shorter name.
+const footerLegal: { slug: string; label?: UiKey }[] = [
+  { slug: 'terms-of-use' },
+  { slug: 'privacy-policy' },
+  { slug: 'cookie-policy' },
+  { slug: 'accessibility-statement' },
+  { slug: 'licensing-disclosures' },
+  { slug: 'mls-disclaimer' },
+  { slug: 'fair-housing-statement', label: 'nav.fairHousing' },
+];
+// TODO(es): Spanish legal pages are not built yet; fall back to English.
+let legalLang: Lang = lang;
+let legalDocs = await getLegalDocs(lang);
+if (legalDocs.length === 0) {
+  legalLang = 'en';
+  legalDocs = await getLegalDocs('en');
+}
+const legalNav = footerLegal.flatMap(({ slug, label }) => {
+  const doc = legalDocs.find((d) => d.data.slug === slug);
+  return doc
+    ? [
+        {
+          label: label ? t(lang, label) : doc.data.title,
+          href: legalPath(slug, legalLang),
+        },
+      ]
+    : [];
+});
+
+const resources: { label: UiKey; route: RouteKey }[] = [
+  { label: 'nav.blog', route: 'blog' },
+  { label: 'nav.videos', route: 'videos' },
+  { label: 'nav.guides', route: 'guides' },
+  { label: 'nav.events', route: 'events' },
+  { label: 'nav.faq', route: 'faq' },
+  { label: 'nav.testimonials', route: 'testimonials' },
+];
+
+const navColumns: {
+  id: string;
+  title: UiKey;
+  links: { label: string; href: string }[];
+  more?: { label: string; href: string };
+}[] = [
   {
-    label: 'nav.accessibility',
-    href: legalPath('accessibility-statement', lang),
+    id: 'services',
+    title: 'footer.col.services',
+    links: services.map((l) => ({
+      label: t(lang, l.label),
+      href: routePath(l.route, lang),
+    })),
   },
-  { label: 'nav.licensing', href: legalPath('licensing-disclosures', lang) },
-  { label: 'nav.fairHousing', href: legalPath('fair-housing-statement', lang) },
-  { label: 'nav.sitemap', href: routePath('sitemap', lang) },
+  {
+    id: 'legal',
+    title: 'footer.col.legal',
+    links: legalNav,
+    more: {
+      label: t(lang, 'footer.legalMore'),
+      href: getLocalizedPath('/legal/', legalLang),
+    },
+  },
+  {
+    id: 'resources',
+    title: 'footer.col.resources',
+    links: resources.map((l) => ({
+      label: t(lang, l.label),
+      href: routePath(l.route, lang),
+    })),
+  },
 ];
 
 const realEstateLicenses = [
@@ -123,13 +157,13 @@ const labelClass =
           href={routePath('home', lang)}
           class="inline-flex items-center gap-3"
         >
-          {/* TODO: replace with Dolly's TD logo file when we have it. */}
-          <span
-            aria-hidden="true"
-            class="border-dt-gold/70 text-gold-gradient flex size-11 items-center justify-center rounded-full border font-mono text-sm tracking-widest"
-          >
-            DT
-          </span>
+          <img
+            src="/logo/dolly-torres-mark.svg"
+            alt=""
+            width={98}
+            height={100}
+            class="h-12 w-auto"
+          />
           <span
             class="text-gold-gradient text-2xl font-light tracking-tight md:text-3xl"
           >
@@ -145,12 +179,6 @@ const labelClass =
       </div>
 
       <div class="flex flex-col gap-6 lg:items-end">
-        <a
-          href={routePath('consultation', lang)}
-          class="text-dt-navy inline-flex h-11 w-fit items-center rounded-full [background-image:var(--dt-gold-gradient)] px-6 text-sm font-medium transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          {t(lang, 'footer.cta')}
-        </a>
         <div>
           <p class="sr-only">{t(lang, 'footer.followUs')}</p>
           <ul class="flex flex-wrap gap-2">
@@ -161,7 +189,7 @@ const labelClass =
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-dt-silver hover:border-dt-gold hover:text-dt-gold flex size-10 items-center justify-center rounded-full border border-white/15 transition-colors"
+                    class="text-dt-gold border-dt-gold/30 hover:border-dt-gold hover:bg-dt-gold/10 flex size-10 items-center justify-center rounded-full border transition-[color,background-color,border-color,filter] hover:brightness-125"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -185,22 +213,38 @@ const labelClass =
 
     <!-- 2. Navigation and contact -->
     <div
-      class="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 lg:grid-cols-[1fr_1fr_1fr_1.4fr] lg:gap-8"
+      class="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 md:mt-10 lg:grid-cols-[1fr_1fr_1fr_1.4fr] lg:gap-8"
     >
       {
         navColumns.map((col) => (
-          <nav aria-labelledby={`footer-${col.title}`}>
-            <h2 id={`footer-${col.title}`} class={labelClass}>
+          <nav aria-labelledby={`footer-${col.id}`}>
+            <h2 id={`footer-${col.id}`} class={labelClass}>
               {t(lang, col.title)}
             </h2>
             <ul class="mt-5 space-y-3 text-sm">
               {col.links.map((l) => (
                 <li>
-                  <a href={routePath(l.route, lang)} class={linkClass}>
-                    {t(lang, l.label)}
+                  <a href={l.href} class={linkClass}>
+                    {l.label}
                   </a>
                 </li>
               ))}
+              {col.more && (
+                <li class="pt-1">
+                  <a
+                    href={col.more.href}
+                    class="group text-dt-gold inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  >
+                    {col.more.label}
+                    <span
+                      aria-hidden="true"
+                      class="transition-transform group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </a>
+                </li>
+              )}
             </ul>
           </nav>
         ))
@@ -238,9 +282,7 @@ const labelClass =
             </dd>
           </div>
         </dl>
-        <div
-          class="mt-6 grid grid-cols-1 gap-5 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
-        >
+        <div class="mt-6 grid grid-cols-1 gap-5 text-sm">
           {
             contact.offices.map((o) => (
               <div>
@@ -252,9 +294,10 @@ const labelClass =
                     rel="noopener noreferrer"
                     class={linkClass}
                   >
-                    {o.street}
-                    <br />
-                    {o.city}, {o.state} {o.zip}
+                    {o.street},{' '}
+                    <span class="whitespace-nowrap">
+                      {o.city}, {o.state} {o.zip}
+                    </span>
                     <span class="sr-only">
                       {' '}
                       ({t(lang, 'a11y.opensInNewTab')})
@@ -271,7 +314,7 @@ const labelClass =
     <!-- 3. Licensing -->
     <section
       aria-labelledby="footer-licensing"
-      class="mt-12 border-t border-white/10 pt-12"
+      class="mt-8 border-t border-white/10 pt-12 md:mt-10"
     >
       <h2 id="footer-licensing" class="sr-only">
         {t(lang, 'footer.licensing')}
@@ -336,59 +379,9 @@ const labelClass =
       </ul>
     </section>
 
-    <!-- 4. Legal -->
-    <nav
-      aria-labelledby="footer-legal"
-      class="mt-12 border-t border-white/10 pt-8"
-    >
-      <h2 id="footer-legal" class="sr-only">{t(lang, 'footer.legal')}</h2>
-      <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        {
-          legalLinks.map((l) => (
-            <li>
-              <a href={l.href} class={linkClass}>
-                {t(lang, l.label)}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a
-            href={getLocalizedPath('/legal/', lang)}
-            class="text-dt-gold hover:decoration-dt-gold underline decoration-transparent underline-offset-4 transition-colors"
-          >
-            {t(lang, 'legal.center.title')}
-          </a>
-        </li>
-      </ul>
-
-      <details class="group mt-6">
-        <summary
-          class="text-dt-silver/80 inline-flex cursor-pointer list-none items-center gap-2 text-xs tracking-wide hover:text-white [&::-webkit-details-marker]:hidden"
-        >
-          <span
-            aria-hidden="true"
-            class="text-dt-gold transition-transform group-open:rotate-90"
-          >
-            ›
-          </span>
-          {t(lang, 'footer.legalNotice.toggle')}
-        </summary>
-        <div
-          class="text-dt-silver/70 mt-4 max-w-4xl space-y-3 text-xs leading-relaxed"
-        >
-          {
-            t(lang, 'footer.legalNotice.body')
-              .split('\n\n')
-              .map((p) => <p>{p}</p>)
-          }
-        </div>
-      </details>
-    </nav>
-
-    <!-- 5. Copyright -->
+    <!-- 4. Copyright -->
     <div
-      class="text-dt-silver/75 mt-8 space-y-3 border-t border-white/10 pt-8 text-xs leading-relaxed"
+      class="text-dt-silver/75 mt-8 space-y-3 border-t border-white/10 pt-8 text-xs leading-relaxed md:mt-10"
     >
       <p class="text-dt-silver">
         © {year}
