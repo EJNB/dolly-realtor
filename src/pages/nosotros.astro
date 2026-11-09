@@ -2,12 +2,12 @@
 import AboutHero from '@/components/sections/about-page/hero';
 import AboutMission from '@/components/sections/about-page/mission';
 import AboutPractice from '@/components/sections/about-page/practice';
-import AboutStats from '@/components/sections/about-page/stats';
 import AboutStory from '@/components/sections/about-page/story';
 import AboutTeam from '@/components/sections/about-page/team';
 import AboutValues from '@/components/sections/about-page/values';
 import Awards from '@/components/sections/awards';
 import Contact from '@/components/sections/contact';
+import StatsMosaic from '@/components/sections/about-page/StatsMosaic.astro';
 import { site } from '@/data/site';
 import { t, type Lang } from '@/i18n';
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
@@ -22,7 +22,7 @@ const lang: Lang = 'es';
   lang={lang}
 >
   <AboutHero lang={lang} client:load />
-  <AboutStats client:visible />
+  <StatsMosaic lang={lang} />
   <AboutStory client:visible />
   <AboutMission client:visible />
   <AboutPractice client:visible />

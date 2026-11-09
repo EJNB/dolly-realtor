@@ -1,149 +1,204 @@
-"use client"
+'use client';
 
-import { motion } from "motion/react"
+import {
+  animate,
+  motion,
+  MotionConfig,
+  useInView,
+  useReducedMotion,
+} from 'motion/react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
-import Eyebrow from "@/components/elements/eyebrow"
-import { cn } from "@/lib/utils"
+import ResponsivePicture from '@/components/elements/responsive-picture';
+import { t, type Lang, type UiKey } from '@/i18n';
+import type { ResponsivePhoto } from '@/lib/photos';
+import { cn } from '@/lib/utils';
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-type Cell =
-  | { type: "stat"; eyebrow: string; value: string; body: string }
-  | { type: "image"; src: string; alt: string }
+type StatKey = 'experience' | 'markets' | 'awards' | 'service';
+type Tone = 'navy' | 'ivory';
 
-const ROW_DARK: Cell[] = [
-  {
-    type: "stat",
-    eyebrow: "Cases",
-    value: "200+",
-    body: "Cases successfully resolved — showing our experience and the steady results we deliver.",
-  },
-  {
-    type: "image",
-    src: "/images/about/hero-1.webp",
-    alt: "",
-  },
-  {
-    type: "stat",
-    eyebrow: "Clients",
-    value: "100+",
-    body: "Clients served with personal attention, clear advice, and dedicated support from start to finish.",
-  },
-  {
-    type: "image",
-    src: "/images/about/hero-2.webp",
-    alt: "",
-  },
-]
+type Cell = { type: 'stat'; key: StatKey } | { type: 'photo'; index: number };
 
-const ROW_WARM: Cell[] = [
+// Verdict's 4×2 checkerboard. Photo order is deliberate: in photo 16 Dolly
+// faces the "markets" cell and in photo 18 her open hand presents "awards".
+const ROWS: { tone: Tone; cells: Cell[] }[] = [
   {
-    type: "image",
-    src: "/images/about/team.webp",
-    alt: "",
+    tone: 'navy',
+    cells: [
+      { type: 'stat', key: 'experience' },
+      { type: 'photo', index: 0 },
+      { type: 'stat', key: 'markets' },
+      { type: 'photo', index: 1 },
+    ],
   },
   {
-    type: "stat",
-    eyebrow: "Commitment",
-    value: "110%",
-    body: "We go above and beyond on every case — giving each client the care and focus they deserve.",
+    tone: 'ivory',
+    cells: [
+      { type: 'photo', index: 2 },
+      { type: 'stat', key: 'awards' },
+      { type: 'photo', index: 3 },
+      { type: 'stat', key: 'service' },
+    ],
   },
-  {
-    type: "image",
-    src: "/images/about/hero-3.webp",
-    alt: "",
-  },
-  {
-    type: "stat",
-    eyebrow: "Results",
-    value: "100%",
-    body: "Focused on real outcomes, real protection, and real peace of mind — every time.",
-  },
-]
+];
 
-// Verdict's stats mosaic, split out of the hero. Content still pending.
-function AboutStats() {
+function AboutStats({
+  lang,
+  photos,
+}: {
+  lang: Lang;
+  photos: ResponsivePhoto[];
+}) {
   return (
-    <section>
-      <CellRow tone="dark" cells={ROW_DARK} />
-      <CellRow tone="warm" cells={ROW_WARM} />
-    </section>
-  )
-}
-
-function CellRow({ tone, cells }: { tone: "dark" | "warm"; cells: Cell[] }) {
-  const isDark = tone === "dark"
-  return (
-    <div
-      className={cn(
-        "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
-        isDark
-          ? "dark bg-background text-foreground"
-          : "bg-[oklch(0.92_0.04_75)] text-foreground"
-      )}
-    >
-      {cells.map((cell, i) =>
-        cell.type === "stat" ? (
-          <StatCell key={i} cell={cell} index={i} />
-        ) : (
-          <ImageCell key={i} cell={cell} index={i} />
-        )
-      )}
-    </div>
-  )
+    <MotionConfig reducedMotion="user">
+      <section>
+        {ROWS.map((row, r) => (
+          <div
+            key={r}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {row.cells.map((cell, i) =>
+              cell.type === 'stat' ? (
+                <StatCell
+                  key={i}
+                  lang={lang}
+                  statKey={cell.key}
+                  tone={row.tone}
+                  index={i}
+                />
+              ) : (
+                <PhotoCell key={i} photo={photos[cell.index]} index={i} />
+              ),
+            )}
+          </div>
+        ))}
+      </section>
+    </MotionConfig>
+  );
 }
 
 function StatCell({
-  cell,
+  lang,
+  statKey,
+  tone,
   index,
 }: {
-  cell: Extract<Cell, { type: "stat" }>
-  index: number
+  lang: Lang;
+  statKey: StatKey;
+  tone: Tone;
+  index: number;
 }) {
+  const navy = tone === 'navy';
+  const key = (part: 'eyebrow' | 'value' | 'body') =>
+    `about.stats.${statKey}.${part}` as UiKey;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
+      viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.7, ease: EASE_OUT, delay: index * 0.08 }}
-      className="flex aspect-square flex-col justify-between gap-10 p-8 md:p-10 lg:p-12"
+      className={cn(
+        'flex aspect-square flex-col justify-between gap-10 p-8 md:p-10 lg:p-12',
+        navy ? 'bg-navy-gradient' : 'bg-ivory-gradient',
+      )}
     >
-      <Eyebrow tone="muted">{cell.eyebrow}</Eyebrow>
+      <div
+        className={cn(
+          'flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase',
+          navy ? 'text-dt-silver' : 'text-dt-gold-text',
+        )}
+      >
+        <span
+          aria-hidden
+          className={cn('h-px w-8', navy ? 'bg-dt-silver/50' : 'bg-dt-gold')}
+        />
+        {t(lang, key('eyebrow'))}
+      </div>
       <div>
-        <p className="text-5xl leading-none font-light tracking-tight md:text-6xl lg:text-7xl">
-          {cell.value}
+        <p
+          className={cn(
+            'text-5xl leading-none font-light tracking-tight md:text-6xl lg:text-7xl',
+            navy ? 'text-gold-gradient' : 'text-dt-navy',
+          )}
+        >
+          <CountUp value={t(lang, key('value'))} />
         </p>
-        <p className="mt-6 max-w-[32ch] text-sm leading-relaxed text-foreground/70 md:text-base">
-          {cell.body}
+        <p
+          className={cn(
+            'mt-6 max-w-[32ch] text-sm leading-relaxed md:text-base',
+            navy ? 'text-silver-gradient' : 'text-dt-graphite',
+          )}
+        >
+          {t(lang, key('body'))}
         </p>
       </div>
     </motion.div>
-  )
+  );
 }
 
-function ImageCell({
-  cell,
+// Counts "8+" or "9" up from zero when it scrolls into view; other values
+// ("2 en 1") render as is. Screen readers only get the final value.
+function CountUp({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  const reduceMotion = useReducedMotion();
+  const match = /^(\d+)(\+?)$/.exec(value);
+  const target = match ? Number(match[1]) : null;
+  const suffix = match?.[2] ?? '';
+  const countable = target !== null && !reduceMotion;
+
+  useLayoutEffect(() => {
+    if (countable && ref.current) ref.current.textContent = `0${suffix}`;
+  }, [countable, suffix]);
+
+  useEffect(() => {
+    if (!countable || !inView) return;
+    const el = ref.current;
+    const controls = animate(0, target, {
+      duration: 1.4,
+      ease: EASE_OUT,
+      onUpdate: (v) => {
+        if (el) el.textContent = `${Math.round(v)}${suffix}`;
+      },
+    });
+    return () => controls.stop();
+  }, [countable, inView, target, suffix]);
+
+  return (
+    <>
+      <span ref={ref} aria-hidden>
+        {value}
+      </span>
+      <span className="sr-only">{value}</span>
+    </>
+  );
+}
+
+function PhotoCell({
+  photo,
   index,
 }: {
-  cell: Extract<Cell, { type: "image" }>
-  index: number
+  photo: ResponsivePhoto;
+  index: number;
 }) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.97 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, margin: "-10%" }}
+      viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.75, ease: EASE_OUT, delay: index * 0.08 }}
-      className="relative aspect-square overflow-hidden"
+      className="group relative aspect-square overflow-hidden"
     >
-      <img
-        src={cell.src}
-        alt={cell.alt}
+      <ResponsivePicture
+        photo={photo}
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-        className="absolute inset-0 size-full object-cover"
+        className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
     </motion.div>
-  )
+  );
 }
 
-export default AboutStats
+export default AboutStats;

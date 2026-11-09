@@ -90,4 +90,26 @@ export const es: Record<UiKey, string> = {
     'Soy {name}, broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Desde 2018',
+  'about.stats.experience.eyebrow': 'Experiencia',
+  'about.stats.experience.value': '8+',
+  'about.stats.experience.body':
+    'Años guiando a familias e inversionistas en cada paso de comprar, vender y financiar.',
+  'about.stats.markets.eyebrow': 'Mercados',
+  'about.stats.markets.value': '6',
+  'about.stats.markets.body':
+    'Ciudades en Florida y Kentucky: Tampa, Miami, Jacksonville, Orlando, Sarasota y Louisville.',
+  'about.stats.awards.eyebrow': 'Reconocimientos',
+  'about.stats.awards.value': '9',
+  'about.stats.awards.body':
+    "Premios y menciones desde 2018, de Louisville Business First a Marquis Who's Who.",
+  'about.stats.service.eyebrow': 'Servicio',
+  'about.stats.service.value': '2 en 1',
+  'about.stats.service.body':
+    'Bienes raíces y hipotecas con una sola asesora de confianza.',
+  'about.stats.photo16.alt':
+    '{name} con chaqueta blanca y lentes de sol, trabajando en su laptop',
+  'about.stats.photo17.alt': '{name} sonríe con su laptop en la mano',
+  'about.stats.photo18.alt': '{name} sonríe y presenta con la mano abierta',
+  'about.stats.photo22.alt':
+    '{name} sonríe y señala hacia arriba con un lápiz, con una tablet en la mano',
 };

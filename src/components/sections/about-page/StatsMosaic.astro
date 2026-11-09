@@ -1,0 +1,40 @@
+---
+// Optimizes Dolly's photos with astro:assets and hands them to the stats island.
+import AboutStats from '@/components/sections/about-page/stats';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { responsivePhoto } from '@/lib/photos';
+import dolly16 from '@/assets/about/dolly-16.webp';
+import dolly17 from '@/assets/about/dolly-17.webp';
+import dolly18 from '@/assets/about/dolly-18.webp';
+import dolly22 from '@/assets/about/dolly-22.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const alt = (key: Parameters<typeof t>[1]) =>
+  t(lang, key).replace('{name}', site.name);
+
+const photos = await Promise.all([
+  responsivePhoto(dolly16, {
+    alt: alt('about.stats.photo16.alt'),
+    position: '50% 12%',
+  }),
+  responsivePhoto(dolly17, {
+    alt: alt('about.stats.photo17.alt'),
+    position: '50% 20%',
+  }),
+  responsivePhoto(dolly18, {
+    alt: alt('about.stats.photo18.alt'),
+    position: '50% 22%',
+  }),
+  responsivePhoto(dolly22, {
+    alt: alt('about.stats.photo22.alt'),
+    position: '50% 28%',
+  }),
+]);
+---
+
+<AboutStats lang={lang} photos={photos} client:visible />

@@ -1,6 +1,8 @@
 import { en, type UiKey } from './ui.en';
 import { es } from './ui.es';
 
+export type { UiKey };
+
 export const languages = ['es', 'en'] as const;
 export type Lang = (typeof languages)[number];
 export const defaultLang: Lang = 'es';

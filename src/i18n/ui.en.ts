@@ -86,6 +86,28 @@ export const en = {
     "I'm {name}, a real estate broker, REALTOR® and mortgage loan originator. Since 2018 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Since 2018',
+  'about.stats.experience.eyebrow': 'Experience',
+  'about.stats.experience.value': '8+',
+  'about.stats.experience.body':
+    'Years guiding families and investors through every step of buying, selling and financing a home.',
+  'about.stats.markets.eyebrow': 'Markets',
+  'about.stats.markets.value': '6',
+  'about.stats.markets.body':
+    'Cities across Florida and Kentucky: Tampa, Miami, Jacksonville, Orlando, Sarasota and Louisville.',
+  'about.stats.awards.eyebrow': 'Recognition',
+  'about.stats.awards.value': '9',
+  'about.stats.awards.body':
+    "Awards and honors since 2018, from Louisville Business First to Marquis Who's Who.",
+  'about.stats.service.eyebrow': 'Service',
+  'about.stats.service.value': '2 in 1',
+  'about.stats.service.body':
+    'Real estate and mortgages with one trusted advisor.',
+  'about.stats.photo16.alt':
+    '{name} in a white jacket and sunglasses, working on her laptop',
+  'about.stats.photo17.alt': '{name} smiling with her laptop in hand',
+  'about.stats.photo18.alt': '{name} smiling and presenting with an open hand',
+  'about.stats.photo22.alt':
+    '{name} smiling and pointing up with a pen, holding a tablet',
 } as const;
 
 export type UiKey = keyof typeof en;
