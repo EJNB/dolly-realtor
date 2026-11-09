@@ -131,4 +131,17 @@ export const es: Record<UiKey, string> = {
   'about.story.photoAlt':
     '{name} con vestido rosado en su oficina, frente a una pared negra con molduras doradas',
   'cta.bookConsultation': 'Agenda una consulta',
+  'about.mission.eyebrow': 'Mi misión',
+  'about.mission.title':
+    'Que cada cliente compre, venda o financie con claridad y tranquilidad.',
+  'about.mission.body':
+    'El servicio, la confianza y la integridad son mi prioridad. Te explico cada paso con claridad, cuido tu privacidad y defiendo tus intereses desde la primera conversación hasta el día en que recibes tus llaves.',
+  'about.mission.value1': 'Discreción · Privacidad · Confianza',
+  'about.mission.value2': 'Integridad · Transparencia · Honestidad',
+  'about.mission.value3': 'Cercanía · Calidez · Bilingüe',
+  'about.mission.value4': 'Estrategia · Marketing · Negociación',
+  'about.mission.value5': 'Presentación · Lujo · Estilo de vida',
+  'about.mission.value6': 'Disponibilidad · Compromiso · Resultados',
+  'about.mission.photoAlt':
+    '{name} sonríe con los brazos cruzados en su oficina',
 };

@@ -253,6 +253,17 @@
   background-image: var(--dt-ivory-gradient);
 }
 
+/* Vertical fade for sections between white ones: white → ivory → near-white ivory. */
+@utility bg-ivory-fade {
+  background-image: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    var(--dt-ivory) 22%,
+    var(--dt-ivory) 78%,
+    #fffdf8 100%
+  );
+}
+
 @utility bg-silver-bright-gradient {
   background-image: var(--dt-silver-bright-gradient);
 }

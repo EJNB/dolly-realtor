@@ -128,6 +128,19 @@ export const en = {
   'about.story.photoAlt':
     '{name} in a pink dress at her office, in front of a black wall with gold moldings',
   'cta.bookConsultation': 'Book a consultation',
+  'about.mission.eyebrow': 'My mission',
+  'about.mission.title':
+    'That every client buys, sells or finances with clarity and peace of mind.',
+  'about.mission.body':
+    'Service, trust and integrity are my priorities. I explain every step clearly, protect your privacy and look out for your interests from our first conversation to the day you get your keys.',
+  'about.mission.value1': 'Discretion · Privacy · Trust',
+  'about.mission.value2': 'Integrity · Transparency · Honesty',
+  'about.mission.value3': 'Warmth · Closeness · Bilingual',
+  'about.mission.value4': 'Strategy · Marketing · Negotiation',
+  'about.mission.value5': 'Presentation · Luxury · Lifestyle',
+  'about.mission.value6': 'Availability · Commitment · Results',
+  'about.mission.photoAlt':
+    '{name} smiling with her arms crossed at her office',
 } as const;
 
 export type UiKey = keyof typeof en;

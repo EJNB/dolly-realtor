@@ -1,12 +1,11 @@
 ---
 import AboutHero from '@/components/sections/about-page/hero';
-import AboutMission from '@/components/sections/about-page/mission';
 import AboutPractice from '@/components/sections/about-page/practice';
 import AboutStoryVerdict from '@/components/sections/about-page/story-verdict';
 import AboutTeam from '@/components/sections/about-page/team';
-import AboutValues from '@/components/sections/about-page/values';
 import Awards from '@/components/sections/awards';
 import Contact from '@/components/sections/contact';
+import MissionSection from '@/components/sections/about-page/MissionSection.astro';
 import StatsMosaic from '@/components/sections/about-page/StatsMosaic.astro';
 import StorySection from '@/components/sections/about-page/StorySection.astro';
 import { site } from '@/data/site';
@@ -26,9 +25,8 @@ const lang: Lang = 'es';
   <StatsMosaic lang={lang} />
   {/* Hidden for review: <AboutStoryVerdict client:visible /> */}
   <StorySection lang={lang} />
-  <AboutMission client:visible />
+  <MissionSection lang={lang} />
   <AboutPractice client:visible />
-  <AboutValues client:visible />
   <AboutTeam client:visible />
   <Awards client:visible />
   <Contact client:visible />

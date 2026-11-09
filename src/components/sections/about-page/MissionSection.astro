@@ -1,0 +1,21 @@
+---
+// Optimizes the mission photo with astro:assets and hands it to the island.
+import AboutMission from '@/components/sections/about-page/mission';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { responsivePhoto } from '@/lib/photos';
+import dolly6 from '@/assets/about/dolly-6.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const photo = await responsivePhoto(dolly6, {
+  alt: t(lang, 'about.mission.photoAlt').replace('{name}', site.name),
+  position: '50% 42%',
+});
+---
+
+<AboutMission lang={lang} photo={photo} client:visible />
