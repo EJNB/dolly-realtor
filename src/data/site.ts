@@ -9,6 +9,8 @@ export type Office = {
   state: string;
   zip: string;
   mapUrl: string;
+  // Exact pin from mapUrl (Google's !3d/!4d values), used by the map embeds.
+  coordinates: { lat: number; lng: number };
 };
 
 export type Phone = { display: string; href: string };
@@ -43,6 +45,7 @@ export const site = {
         state: 'FL',
         zip: '33625',
         mapUrl: 'https://maps.app.goo.gl/4riwDXD1d1DWV2q37',
+        coordinates: { lat: 28.0659427, lng: -82.5616739 },
       },
       {
         key: 'kentucky',
@@ -51,6 +54,7 @@ export const site = {
         state: 'KY',
         zip: '40220',
         mapUrl: 'https://maps.app.goo.gl/YeKgp2iCq1xtWvhR6',
+        coordinates: { lat: 38.2010388, lng: -85.6034782 },
       },
     ] satisfies Office[],
   },

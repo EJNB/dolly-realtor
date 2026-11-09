@@ -219,4 +219,11 @@ export const es: Record<UiKey, string> = {
   'contactPage.hero.quote': 'No vendo solo casas: vendo un estilo de vida.',
   'contactPage.hero.role': 'Fundadora de {company}',
   'contactPage.hero.photoAlt': '{name} sonríe en su oficina con vestido rosado',
+  'contactPage.offices.title': 'Mis oficinas.',
+  'contactPage.offices.description':
+    'Atiendo en dos oficinas: Tampa, Florida, y Louisville, Kentucky.',
+  'contactPage.offices.address': 'Dirección',
+  'contactPage.offices.mapTitle': 'Mapa de la oficina de {city}',
+  'contactPage.offices.state.florida': 'Florida',
+  'contactPage.offices.state.kentucky': 'Kentucky',
 };

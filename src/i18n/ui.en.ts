@@ -217,6 +217,13 @@ export const en = {
   'contactPage.hero.quote': "I don't just sell houses: I sell a lifestyle.",
   'contactPage.hero.role': 'Founder of {company}',
   'contactPage.hero.photoAlt': '{name} smiling at her office in a pink dress',
+  'contactPage.offices.title': 'My offices.',
+  'contactPage.offices.description':
+    'I work from two offices: Tampa, Florida, and Louisville, Kentucky.',
+  'contactPage.offices.address': 'Address',
+  'contactPage.offices.mapTitle': 'Map of the {city} office',
+  'contactPage.offices.state.florida': 'Florida',
+  'contactPage.offices.state.kentucky': 'Kentucky',
 } as const;
 
 export type UiKey = keyof typeof en;

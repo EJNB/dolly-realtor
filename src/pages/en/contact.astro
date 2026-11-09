@@ -1,5 +1,4 @@
 ---
-import ContactBanner from '@/components/sections/contact-page/contact-banner';
 import ContactHeroSection from '@/components/sections/contact-page/ContactHeroSection.astro';
 import ContactOffices from '@/components/sections/contact-page/offices';
 import { site } from '@/data/site';
@@ -18,6 +17,5 @@ const lang: Lang = 'en';
   lang={lang}
 >
   <ContactHeroSection lang={lang} />
-  <ContactOffices client:visible />
-  <ContactBanner client:visible />
+  <ContactOffices lang={lang} client:visible />
 </DefaultLayout>
