@@ -1,174 +1,123 @@
-"use client"
+'use client';
 
-import { motion } from "motion/react"
+import { MotionConfig, motion } from 'motion/react';
 
-import Eyebrow from "@/components/elements/eyebrow"
-import { cn } from "@/lib/utils"
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-type Cell =
-  | { type: "stat"; eyebrow: string; value: string; body: string }
-  | { type: "image"; src: string; alt: string }
+const [florida, kentucky] = site.contact.offices;
+const cityLabel = (office: typeof florida) => `${office.city}, ${office.state}`;
 
-const ROW_DARK: Cell[] = [
-  {
-    type: "stat",
-    eyebrow: "Cases",
-    value: "200+",
-    body: "Cases successfully resolved — showing our experience and the steady results we deliver.",
-  },
-  {
-    type: "image",
-    src: "/images/about/hero-1.webp",
-    alt: "",
-  },
-  {
-    type: "stat",
-    eyebrow: "Clients",
-    value: "100+",
-    body: "Clients served with personal attention, clear advice, and dedicated support from start to finish.",
-  },
-  {
-    type: "image",
-    src: "/images/about/hero-2.webp",
-    alt: "",
-  },
-]
-
-const ROW_WARM: Cell[] = [
-  {
-    type: "image",
-    src: "/images/about/team.webp",
-    alt: "",
-  },
-  {
-    type: "stat",
-    eyebrow: "Commitment",
-    value: "110%",
-    body: "We go above and beyond on every case — giving each client the care and focus they deserve.",
-  },
-  {
-    type: "image",
-    src: "/images/about/hero-3.webp",
-    alt: "",
-  },
-  {
-    type: "stat",
-    eyebrow: "Results",
-    value: "100%",
-    body: "Focused on real outcomes, real protection, and real peace of mind — every time.",
-  },
-]
-
-function AboutHero() {
+// Verdict's About hero (text only, same layout), in Dolly's palette.
+// Adds a gold "route" from Tampa to Louisville that leads into the stats mosaic.
+function AboutHero({ lang }: { lang: Lang }) {
   return (
-    <section>
-      <div className="hero-padding container">
-        <div className="grid items-end gap-10 lg:grid-cols-[1.8fr_1fr] lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE_OUT }}
-          >
-            <Eyebrow>About</Eyebrow>
-            <h1 className="mt-8 text-5xl leading-[0.95] font-light tracking-tight md:text-7xl lg:text-8xl">
-              Leading with <br className="hidden md:block" />
-              integrity &amp; purpose.
-            </h1>
-          </motion.div>
+    <MotionConfig reducedMotion="user">
+      <section className="bg-ivory-gradient relative overflow-hidden">
+        <Watermark />
+        <div className="hero-padding relative container">
+          <div className="grid items-end gap-10 lg:grid-cols-[1.8fr_1fr] lg:gap-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: EASE_OUT }}
+            >
+              <div className="text-dt-gold-text flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase">
+                <span aria-hidden className="bg-dt-gold h-px w-8" />
+                {t(lang, 'about.hero.eyebrow')}
+              </div>
+              <h1 className="text-dt-navy mt-8 text-5xl leading-[0.95] font-light tracking-tight text-balance md:text-7xl lg:text-8xl">
+                {t(lang, 'about.hero.titleLead')}{' '}
+                <span className="text-dt-gold-text md:block">
+                  {t(lang, 'about.hero.titleEmphasis')}
+                </span>
+              </h1>
+            </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE_OUT, delay: 0.15 }}
-            className="max-w-md text-base leading-relaxed text-muted-foreground md:text-lg"
-          >
-            Years of experience and a steady commitment to honest, careful work
-            — for clients who need legal help they can truly trust.
-          </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: EASE_OUT, delay: 0.15 }}
+              className="max-w-md"
+            >
+              <p className="text-dt-graphite text-base leading-relaxed md:text-lg">
+                {t(lang, 'about.hero.subtitle').replace('{name}', site.name)}
+              </p>
+              <p className="text-dt-navy/80 mt-6 font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
+                {t(lang, 'about.hero.credentials')}{' '}
+                {site.licenses.mortgage.originatorNmls}
+              </p>
+            </motion.div>
+          </div>
+
+          <Route lang={lang} />
         </div>
-      </div>
-
-      <CellRow tone="dark" cells={ROW_DARK} />
-      <CellRow tone="warm" cells={ROW_WARM} />
-    </section>
-  )
+      </section>
+    </MotionConfig>
+  );
 }
 
-function CellRow({ tone, cells }: { tone: "dark" | "warm"; cells: Cell[] }) {
-  const isDark = tone === "dark"
+// Faint TD monogram behind the subtitle; fills the empty right side on desktop.
+function Watermark() {
+  return (
+    <motion.div
+      aria-hidden
+      initial={{ opacity: 0, scale: 1.04 }}
+      animate={{ opacity: 0.1, scale: 1 }}
+      transition={{ duration: 1.6, ease: EASE_OUT, delay: 0.3 }}
+      className="pointer-events-none absolute top-[14%] right-[-3%] hidden aspect-[97.8/100] h-[78%] bg-[image:var(--dt-gold-gradient)] [mask:url(/logo/dolly-torres-mark-currentcolor.svg)_center/contain_no-repeat] lg:block"
+    />
+  );
+}
+
+function Route({ lang }: { lang: Lang }) {
   return (
     <div
-      className={cn(
-        "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
-        isDark
-          ? "dark bg-background text-foreground"
-          : "bg-[oklch(0.92_0.04_75)] text-foreground"
-      )}
+      aria-hidden
+      className="text-dt-graphite mt-16 flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase md:mt-24 md:gap-4"
     >
-      {cells.map((cell, i) =>
-        cell.type === "stat" ? (
-          <StatCell key={i} cell={cell} index={i} />
-        ) : (
-          <ImageCell key={i} cell={cell} index={i} />
-        )
-      )}
+      <span className="shrink-0">{cityLabel(florida)}</span>
+      <RouteLine delay={0.5} />
+      <motion.span
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 1.1 }}
+        className="text-dt-gold-text hidden shrink-0 sm:inline"
+      >
+        {t(lang, 'about.hero.since')}
+      </motion.span>
+      <RouteLine delay={1.1} className="hidden sm:flex" />
+      <span className="shrink-0">{cityLabel(kentucky)}</span>
     </div>
-  )
+  );
 }
 
-function StatCell({
-  cell,
-  index,
+function RouteLine({
+  delay,
+  className = 'flex',
 }: {
-  cell: Extract<Cell, { type: "stat" }>
-  index: number
+  delay: number;
+  className?: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.7, ease: EASE_OUT, delay: index * 0.08 }}
-      className="flex aspect-square flex-col justify-between gap-10 p-8 md:p-10 lg:p-12"
-    >
-      <Eyebrow tone="muted">{cell.eyebrow}</Eyebrow>
-      <div>
-        <p className="text-5xl leading-none font-light tracking-tight md:text-6xl lg:text-7xl">
-          {cell.value}
-        </p>
-        <p className="mt-6 max-w-[32ch] text-sm leading-relaxed text-foreground/70 md:text-base">
-          {cell.body}
-        </p>
-      </div>
-    </motion.div>
-  )
-}
-
-function ImageCell({
-  cell,
-  index,
-}: {
-  cell: Extract<Cell, { type: "image" }>
-  index: number
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.97 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.75, ease: EASE_OUT, delay: index * 0.08 }}
-      className="relative aspect-square overflow-hidden"
-    >
-      <img
-        src={cell.src}
-        alt={cell.alt}
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-        className="absolute inset-0 size-full object-cover"
+    <span className={`${className} flex-1 items-center`}>
+      <span className="bg-dt-gold size-1.5 shrink-0 rounded-full" />
+      <motion.span
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 0.9, ease: EASE_OUT, delay }}
+        className="bg-dt-gold h-px flex-1 origin-left"
       />
-    </motion.div>
-  )
+      <motion.span
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.3, delay: delay + 0.85 }}
+        className="bg-dt-gold size-1.5 shrink-0 rounded-full"
+      />
+    </span>
+  );
 }
 
-export default AboutHero
+export default AboutHero;

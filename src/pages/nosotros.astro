@@ -1,17 +1,28 @@
 ---
-import Awards from '@/components/sections/awards';
 import AboutHero from '@/components/sections/about-page/hero';
 import AboutMission from '@/components/sections/about-page/mission';
 import AboutPractice from '@/components/sections/about-page/practice';
+import AboutStats from '@/components/sections/about-page/stats';
 import AboutStory from '@/components/sections/about-page/story';
 import AboutTeam from '@/components/sections/about-page/team';
 import AboutValues from '@/components/sections/about-page/values';
+import Awards from '@/components/sections/awards';
 import Contact from '@/components/sections/contact';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
+
+const lang: Lang = 'es';
 ---
 
-<DefaultLayout>
-  <AboutHero client:load />
+<!-- TODO: sections below the hero still use Verdict content; they are rebuilt one by one. -->
+<DefaultLayout
+  title={`${t(lang, 'about.meta.title')} · ${site.name}`}
+  description={t(lang, 'about.meta.description')}
+  lang={lang}
+>
+  <AboutHero lang={lang} client:load />
+  <AboutStats client:visible />
   <AboutStory client:visible />
   <AboutMission client:visible />
   <AboutPractice client:visible />

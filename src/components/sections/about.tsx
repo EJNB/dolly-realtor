@@ -34,7 +34,7 @@ function About() {
               business leaders, and families facing important decisions.
             </p>
             <a
-              href="/about"
+              href="/nosotros/"
               className="mt-10 inline-flex items-center gap-1.5 text-sm underline underline-offset-4 transition-colors hover:text-muted-foreground"
             >
               Learn more

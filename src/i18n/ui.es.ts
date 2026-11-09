@@ -80,4 +80,14 @@ export const es: Record<UiKey, string> = {
   'license.mortgageStates': 'Licenciada para hipotecas en',
   'license.mortgageNote':
     'No todos los programas o productos de préstamo están disponibles en todos los estados. Los productos hipotecarios, tasas, plazos, cargos, aprobaciones y requisitos de elegibilidad están sujetos a las normas de suscripción y a las leyes federales y estatales aplicables.',
+  'about.meta.title': 'Conoce a Dolly',
+  'about.meta.description':
+    'Broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 acompaña a familias, inversionistas y clientes de alto perfil en Florida y Kentucky.',
+  'about.hero.eyebrow': 'Conoce a Dolly',
+  'about.hero.titleLead': 'Bienes raíces y hipotecas con integridad,',
+  'about.hero.titleEmphasis': 'de Tampa a Louisville.',
+  'about.hero.subtitle':
+    'Soy {name}, broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
+  'about.hero.credentials': 'Broker · REALTOR® · NMLS',
+  'about.hero.since': 'Desde 2018',
 };

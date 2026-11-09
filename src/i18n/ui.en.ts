@@ -76,6 +76,16 @@ export const en = {
   'license.mortgageStates': 'Licensed for mortgage services in',
   'license.mortgageNote':
     'Not all loan programs or products are available in every state. Mortgage products, rates, terms, fees, approvals, and eligibility requirements are subject to underwriting guidelines and applicable federal and state laws.',
+  'about.meta.title': 'Meet Dolly',
+  'about.meta.description':
+    'Real estate broker, REALTOR® and mortgage loan originator helping families, investors and high-profile clients in Florida and Kentucky since 2018.',
+  'about.hero.eyebrow': 'Meet Dolly',
+  'about.hero.titleLead': 'Real estate and mortgages with integrity,',
+  'about.hero.titleEmphasis': 'from Tampa to Louisville.',
+  'about.hero.subtitle':
+    "I'm {name}, a real estate broker, REALTOR® and mortgage loan originator. Since 2018 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
+  'about.hero.credentials': 'Broker · REALTOR® · NMLS',
+  'about.hero.since': 'Since 2018',
 } as const;
 
 export type UiKey = keyof typeof en;
