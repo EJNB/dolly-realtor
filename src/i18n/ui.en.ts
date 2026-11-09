@@ -141,6 +141,28 @@ export const en = {
   'about.mission.value6': 'Availability · Commitment · Results',
   'about.mission.photoAlt':
     '{name} smiling with her arms crossed at her office',
+  'about.process.eyebrow': 'How I work',
+  'about.process.titleLead': 'A clear process,',
+  'about.process.titleAccent': 'from the first call to your keys.',
+  'about.process.description':
+    "How I work with every client, whether it's a first home or the next investment.",
+  'about.process.listen.title': 'I listen',
+  'about.process.listen.body':
+    'I learn your goals, budget and timeline before showing you a single home.',
+  'about.process.strategy.title': 'I plan the strategy',
+  'about.process.strategy.body':
+    'A plan built for you to buy, sell or invest in your market.',
+  'about.process.financing.title': 'Financing',
+  'about.process.financing.body':
+    'Pre-approval and loan options through {mortgage}, with the same advisor.',
+  'about.process.negotiate.title': 'I negotiate for you',
+  'about.process.negotiate.body':
+    'I protect your interests in every offer, inspection and counteroffer.',
+  'about.process.keys.title': 'Keys in hand',
+  'about.process.keys.body':
+    "I coordinate the closing through the day you get your keys, and I'm still here after.",
+  'about.process.cta':
+    "Shall we start with step one? Tell me what you're looking for.",
 } as const;
 
 export type UiKey = keyof typeof en;

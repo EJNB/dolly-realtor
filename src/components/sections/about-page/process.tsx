@@ -1,0 +1,143 @@
+'use client';
+
+import {
+  Compass,
+  Handshake,
+  KeyRound,
+  Landmark,
+  MessagesSquare,
+  MoveUpRight,
+  type LucideIcon,
+} from 'lucide-react';
+import { motion, MotionConfig } from 'motion/react';
+
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang, type UiKey } from '@/i18n';
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+type Step = {
+  roman: string;
+  key: 'listen' | 'strategy' | 'financing' | 'negotiate' | 'keys';
+  icon: LucideIcon;
+};
+
+const STEPS: Step[] = [
+  { roman: 'I', key: 'listen', icon: MessagesSquare },
+  { roman: 'II', key: 'strategy', icon: Compass },
+  { roman: 'III', key: 'financing', icon: Landmark },
+  { roman: 'IV', key: 'negotiate', icon: Handshake },
+  { roman: 'V', key: 'keys', icon: KeyRound },
+];
+
+// Verdict's "What We Do" card grid, retold as Dolly's five-step process
+// plus a navy card that invites the visitor to start with step one.
+function AboutProcess({ lang }: { lang: Lang }) {
+  return (
+    <MotionConfig reducedMotion="user">
+      <section className="section-padding bg-card">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-15%' }}
+            transition={{ duration: 0.8, ease: EASE_OUT }}
+            className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+          >
+            <div>
+              <div className="text-dt-gold-text flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase">
+                <span aria-hidden className="bg-dt-gold h-px w-8" />
+                {t(lang, 'about.process.eyebrow')}
+              </div>
+              <h2 className="text-dt-navy mt-8 max-w-2xl text-4xl leading-[1.05] font-light tracking-tight md:text-5xl">
+                {t(lang, 'about.process.titleLead')}{' '}
+                <span className="text-dt-gold-text">
+                  {t(lang, 'about.process.titleAccent')}
+                </span>
+              </h2>
+            </div>
+            <p className="text-dt-graphite max-w-sm text-base leading-relaxed md:text-right">
+              {t(lang, 'about.process.description')}
+            </p>
+          </motion.div>
+
+          <ol className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+            {STEPS.map((step, i) => (
+              <StepCard key={step.key} lang={lang} step={step} index={i} />
+            ))}
+            <StartCard lang={lang} />
+          </ol>
+        </div>
+      </section>
+    </MotionConfig>
+  );
+}
+
+function StepCard({
+  lang,
+  step,
+  index,
+}: {
+  lang: Lang;
+  step: Step;
+  index: number;
+}) {
+  const { roman, key, icon: Icon } = step;
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-8%' }}
+      transition={{ duration: 0.6, ease: EASE_OUT, delay: index * 0.06 }}
+      className="ring-dt-navy/10 bg-dt-ivory flex flex-col overflow-hidden rounded-xl ring-1"
+    >
+      <div className="bg-navy-gradient relative grid aspect-[3/1] place-items-center sm:aspect-[5/3]">
+        <span className="text-dt-silver font-display absolute top-4 left-4 text-sm leading-none font-light">
+          {roman}
+        </span>
+        <Icon aria-hidden className="text-dt-gold size-12" strokeWidth={1} />
+      </div>
+      <div className="flex-1 p-6">
+        <h3 className="text-dt-navy text-lg leading-tight font-light tracking-tight md:text-xl">
+          {t(lang, `about.process.${key}.title` as UiKey)}
+        </h3>
+        <p className="text-dt-graphite mt-2 text-sm leading-relaxed">
+          {t(lang, `about.process.${key}.body` as UiKey).replace(
+            '{mortgage}',
+            site.licenses.mortgage.company,
+          )}
+        </p>
+      </div>
+    </motion.li>
+  );
+}
+
+// Replaces Verdict's "Meet the team" card with a call to start step one.
+function StartCard({ lang }: { lang: Lang }) {
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-8%' }}
+      transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.3 }}
+    >
+      <a
+        href={routePath('consultation', lang)}
+        className="group/start bg-navy-gradient flex h-full min-h-64 flex-col justify-between gap-8 rounded-xl p-6"
+      >
+        <p className="text-gold-gradient text-xl leading-snug font-light tracking-tight transition-transform duration-300 group-hover/start:-translate-y-0.5 md:text-2xl">
+          {t(lang, 'about.process.cta')}
+        </p>
+        <span className="text-dt-silver-bright inline-flex items-center justify-end gap-3 text-sm tracking-tight">
+          {t(lang, 'cta.bookConsultation')}
+          <span className="text-dt-navy grid size-10 place-items-center rounded-full bg-[image:var(--dt-gold-gradient)] transition-transform group-hover/start:translate-x-0.5 group-hover/start:-translate-y-0.5">
+            <MoveUpRight className="size-4" strokeWidth={1.5} />
+          </span>
+        </span>
+      </a>
+    </motion.li>
+  );
+}
+
+export default AboutProcess;

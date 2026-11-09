@@ -144,4 +144,25 @@ export const es: Record<UiKey, string> = {
   'about.mission.value6': 'Disponibilidad · Compromiso · Resultados',
   'about.mission.photoAlt':
     '{name} sonríe con los brazos cruzados en su oficina',
+  'about.process.eyebrow': 'Cómo trabajo',
+  'about.process.titleLead': 'Un proceso claro,',
+  'about.process.titleAccent': 'de la primera llamada a tus llaves.',
+  'about.process.description':
+    'Así trabajo con cada cliente, sea su primera casa o su próxima inversión.',
+  'about.process.listen.title': 'Escucho',
+  'about.process.listen.body':
+    'Entiendo tus metas, tu presupuesto y tus tiempos antes de mostrarte una sola casa.',
+  'about.process.strategy.title': 'Diseño la estrategia',
+  'about.process.strategy.body':
+    'Un plan a tu medida para comprar, vender o invertir en tu mercado.',
+  'about.process.financing.title': 'Financiamiento',
+  'about.process.financing.body':
+    'Preaprobación y opciones de préstamo con {mortgage}, sin cambiar de asesora.',
+  'about.process.negotiate.title': 'Negocio por ti',
+  'about.process.negotiate.body':
+    'Defiendo tus intereses en cada oferta, inspección y contraoferta.',
+  'about.process.keys.title': 'Entrega de llaves',
+  'about.process.keys.body':
+    'Coordino el cierre hasta el día en que recibes tus llaves, y sigo aquí después.',
+  'about.process.cta': '¿Empezamos por el primer paso? Cuéntame qué buscas.',
 };
