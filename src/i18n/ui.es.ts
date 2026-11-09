@@ -99,7 +99,7 @@ export const es: Record<UiKey, string> = {
   'about.stats.markets.body':
     'Ciudades en Florida y Kentucky: Tampa, Miami, Jacksonville, Orlando, Sarasota y Louisville.',
   'about.stats.awards.eyebrow': 'Reconocimientos',
-  'about.stats.awards.value': '9',
+  'about.stats.awards.value': '12',
   'about.stats.awards.body':
     "Premios y menciones desde 2018, de Louisville Business First a Marquis Who's Who.",
   'about.stats.service.eyebrow': 'Servicio',
@@ -165,4 +165,9 @@ export const es: Record<UiKey, string> = {
   'about.process.keys.body':
     'Coordino el cierre hasta el día en que recibes tus llaves, y sigo aquí después.',
   'about.process.cta': '¿Empezamos por el primer paso? Cuéntame qué buscas.',
+  'about.awards.badge': 'Reconocimientos',
+  'about.awards.title': 'Algunos reconocimientos.',
+  'about.awards.description':
+    'Premios y menciones de medios de Kentucky y de organizaciones nacionales, ganados año tras año.',
+  'about.awards.logoAlt': '{name}: {title}, {org} ({year})',
 };

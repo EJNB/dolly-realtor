@@ -23,10 +23,13 @@ export async function responsivePhoto(
     widths?: number[];
   },
 ): Promise<ResponsivePhoto> {
-  const width = Math.max(...widths);
+  // Never upscale: small logos only get the widths they can fill.
+  const fitting = widths.filter((w) => w <= src.width);
+  const usable = fitting.length > 0 ? fitting : [src.width];
+  const width = Math.max(...usable);
   const [avif, webp] = await Promise.all(
     (['avif', 'webp'] as const).map((format) =>
-      getImage({ src, width, widths, format }),
+      getImage({ src, width, widths: usable, format }),
     ),
   );
   return {

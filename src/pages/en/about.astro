@@ -2,7 +2,7 @@
 import AboutHero from '@/components/sections/about-page/hero';
 import AboutProcess from '@/components/sections/about-page/process';
 import AboutStoryVerdict from '@/components/sections/about-page/story-verdict';
-import Awards from '@/components/sections/awards';
+import AwardsSection from '@/components/sections/about-page/AwardsSection.astro';
 import Contact from '@/components/sections/contact';
 import MissionSection from '@/components/sections/about-page/MissionSection.astro';
 import StatsMosaic from '@/components/sections/about-page/StatsMosaic.astro';
@@ -26,6 +26,6 @@ const lang: Lang = 'en';
   <StorySection lang={lang} />
   <MissionSection lang={lang} />
   <AboutProcess lang={lang} client:visible />
-  <Awards client:visible />
+  <AwardsSection lang={lang} />
   <Contact client:visible />
 </DefaultLayout>

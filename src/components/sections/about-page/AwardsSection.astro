@@ -1,0 +1,37 @@
+---
+// Optimizes the award logos with astro:assets and hands them to the roster island.
+import AboutAwards, {
+  type AwardItem,
+} from '@/components/sections/about-page/awards';
+import { awards } from '@/data/awards';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { responsivePhoto } from '@/lib/photos';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const items: AwardItem[] = await Promise.all(
+  awards.map(async ({ id, title, org, year, logo }) => {
+    const alt = t(lang, 'about.awards.logoAlt')
+      .replace('{name}', site.name)
+      .replace('{title}', title[lang])
+      .replace('{org}', org ?? '')
+      .replace('{year}', String(year));
+    return {
+      id,
+      title: title[lang],
+      org,
+      year,
+      logo: logo
+        ? await responsivePhoto(logo, { alt, widths: [360, 720] })
+        : undefined,
+    };
+  }),
+);
+---
+
+<AboutAwards lang={lang} items={items} client:visible />

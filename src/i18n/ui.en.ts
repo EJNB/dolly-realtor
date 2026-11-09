@@ -95,7 +95,7 @@ export const en = {
   'about.stats.markets.body':
     'Cities across Florida and Kentucky: Tampa, Miami, Jacksonville, Orlando, Sarasota and Louisville.',
   'about.stats.awards.eyebrow': 'Recognition',
-  'about.stats.awards.value': '9',
+  'about.stats.awards.value': '12',
   'about.stats.awards.body':
     "Awards and honors since 2018, from Louisville Business First to Marquis Who's Who.",
   'about.stats.service.eyebrow': 'Service',
@@ -163,6 +163,11 @@ export const en = {
     "I coordinate the closing through the day you get your keys, and I'm still here after.",
   'about.process.cta':
     "Shall we start with step one? Tell me what you're looking for.",
+  'about.awards.badge': 'Recognition',
+  'about.awards.title': 'Some recognition along the way.',
+  'about.awards.description':
+    'Awards and honors from Kentucky media and national organizations, earned year after year.',
+  'about.awards.logoAlt': '{name}: {title}, {org} ({year})',
 } as const;
 
 export type UiKey = keyof typeof en;
