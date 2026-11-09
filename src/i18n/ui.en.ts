@@ -209,6 +209,14 @@ export const en = {
   'about.contact.card.title': "Let's talk about your next step.",
   'about.contact.hours': 'Hours',
   'about.contact.hoursValue': 'Monday to Friday, 9:00 a.m. to 5:00 p.m.',
+  'contactPage.meta.title': 'Contact',
+  'contactPage.meta.description':
+    'Contact {name}, real estate broker and mortgage loan originator in Tampa and Louisville. Call, email or send a message.',
+  'contactPage.hero.badge': 'Contact',
+  'contactPage.hero.title': "Let's talk.",
+  'contactPage.hero.quote': "I don't just sell houses: I sell a lifestyle.",
+  'contactPage.hero.role': 'Founder of {company}',
+  'contactPage.hero.photoAlt': '{name} smiling at her office in a pink dress',
 } as const;
 
 export type UiKey = keyof typeof en;

@@ -211,4 +211,12 @@ export const es: Record<UiKey, string> = {
   'about.contact.card.title': 'Hablemos de tu próximo paso.',
   'about.contact.hours': 'Horario',
   'about.contact.hoursValue': 'Lunes a viernes, 9:00 a. m. a 5:00 p. m.',
+  'contactPage.meta.title': 'Contacto',
+  'contactPage.meta.description':
+    'Contacta a {name}, broker de bienes raíces y originadora de préstamos hipotecarios en Tampa y Louisville. Llama, escribe o envía un mensaje.',
+  'contactPage.hero.badge': 'Contacto',
+  'contactPage.hero.title': 'Hablemos.',
+  'contactPage.hero.quote': 'No vendo solo casas: vendo un estilo de vida.',
+  'contactPage.hero.role': 'Fundadora de {company}',
+  'contactPage.hero.photoAlt': '{name} sonríe en su oficina con vestido rosado',
 };

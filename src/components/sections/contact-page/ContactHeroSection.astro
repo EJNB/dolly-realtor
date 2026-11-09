@@ -1,0 +1,21 @@
+---
+// Optimizes the contact portrait with astro:assets and hands it to the hero island.
+import ContactHero from '@/components/sections/contact-page/hero';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { responsivePhoto } from '@/lib/photos';
+import dolly4 from '@/assets/about/dolly-4.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const photo = await responsivePhoto(dolly4, {
+  alt: t(lang, 'contactPage.hero.photoAlt').replace('{name}', site.name),
+  position: '50% 25%',
+});
+---
+
+<ContactHero lang={lang} photo={photo} client:load />

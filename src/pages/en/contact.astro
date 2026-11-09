@@ -1,0 +1,23 @@
+---
+import ContactBanner from '@/components/sections/contact-page/contact-banner';
+import ContactHeroSection from '@/components/sections/contact-page/ContactHeroSection.astro';
+import ContactOffices from '@/components/sections/contact-page/offices';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+
+const lang: Lang = 'en';
+---
+
+<DefaultLayout
+  title={`${t(lang, 'contactPage.meta.title')} · ${site.name}`}
+  description={t(lang, 'contactPage.meta.description').replace(
+    '{name}',
+    site.name,
+  )}
+  lang={lang}
+>
+  <ContactHeroSection lang={lang} />
+  <ContactOffices client:visible />
+  <ContactBanner client:visible />
+</DefaultLayout>

@@ -6,6 +6,7 @@ import type { Lang } from '@/i18n';
 export const routes = {
   home: { es: '/', en: '/en/' },
   about: { es: '/nosotros/', en: '/en/about/' },
+  contact: { es: '/contacto/', en: '/en/contact/' },
   buyers: { es: '/compradores/', en: '/en/buyers/' },
   sellers: { es: '/vendedores/', en: '/en/sellers/' },
   homeValuation: { es: '/valoracion-de-casa/', en: '/en/home-valuation/' },
