@@ -1,0 +1,30 @@
+---
+// Optimizes the office photos with astro:assets and hands them to the story island.
+import AboutStory from '@/components/sections/about-page/story';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { responsivePhoto } from '@/lib/photos';
+import dolly4 from '@/assets/about/dolly-4.webp';
+import dolly5 from '@/assets/about/dolly-5.webp';
+import dolly6 from '@/assets/about/dolly-6.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const alt = t(lang, 'about.story.photoAlt').replace('{name}', site.name);
+const pillWidths = [120, 240];
+
+const [pill1, pill2, portrait] = await Promise.all([
+  responsivePhoto(dolly6, { alt, position: '50% 33%', widths: pillWidths }),
+  responsivePhoto(dolly4, { alt, position: '50% 36%', widths: pillWidths }),
+  responsivePhoto(dolly5, { alt, position: '50% 20%' }),
+]);
+---
+
+<AboutStory
+  lang={lang}
+  photos={{ pills: [pill1, pill2], portrait }}
+  client:visible
+/>

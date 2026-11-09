@@ -108,6 +108,26 @@ export const en = {
   'about.stats.photo18.alt': '{name} smiling and presenting with an open hand',
   'about.stats.photo22.alt':
     '{name} smiling and pointing up with a pen, holding a tablet',
+  'about.story.eyebrow': 'My story',
+  // {photo1}, {photo2} and {key} mark the inline pills in the headline.
+  'about.story.title':
+    'From Louisville to Tampa, {photo1} building trust {photo2} one family at a time. {key}',
+  'about.story.p1':
+    'I founded {realEstate} in 2018 with a culture of collaboration and innovative marketing to help my clients reach their goals.',
+  'about.story.p2':
+    'Today I also offer mortgages through {mortgage}, so my clients get their home and their financing from one trusted person.',
+  'about.story.p3':
+    "I work with celebrities, athletes and international clients, where discretion and privacy come first. I don't just sell houses: I sell a lifestyle.",
+  'about.story.p4':
+    'I also serve every price range, because every client deserves the same service.',
+  'about.story.help': 'How can I help you?',
+  'about.story.buy': 'Buy',
+  'about.story.sell': 'Sell',
+  'about.story.mortgage': 'Mortgages',
+  'about.story.licensed': 'Licensed in Florida and Kentucky',
+  'about.story.photoAlt':
+    '{name} in a pink dress at her office, in front of a black wall with gold moldings',
+  'cta.bookConsultation': 'Book a consultation',
 } as const;
 
 export type UiKey = keyof typeof en;

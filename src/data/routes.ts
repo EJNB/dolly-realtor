@@ -13,6 +13,7 @@ export const routes = {
   investment: { es: '/inversion/', en: '/en/investment-properties/' },
   newConstruction: { es: '/construccion-nueva/', en: '/en/new-construction/' },
   relocation: { es: '/reubicacion/', en: '/en/relocation/' },
+  mortgage: { es: '/hipotecas/', en: '/en/mortgage/' },
   preApproval: {
     es: '/hipotecas/preaprobacion/',
     en: '/en/mortgage/pre-approval/',

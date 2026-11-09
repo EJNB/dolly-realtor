@@ -112,4 +112,23 @@ export const es: Record<UiKey, string> = {
   'about.stats.photo18.alt': '{name} sonríe y presenta con la mano abierta',
   'about.stats.photo22.alt':
     '{name} sonríe y señala hacia arriba con un lápiz, con una tablet en la mano',
+  'about.story.eyebrow': 'Mi historia',
+  'about.story.title':
+    'De Louisville a Tampa, {photo1} construyendo confianza {photo2} una familia a la vez. {key}',
+  'about.story.p1':
+    'Fundé {realEstate} en 2018 con una cultura de colaboración y marketing innovador para ayudar a mis clientes a cumplir sus metas.',
+  'about.story.p2':
+    'Hoy además ofrezco hipotecas a través de {mortgage}, así mis clientes tienen casa y financiamiento con una sola persona de confianza.',
+  'about.story.p3':
+    'Trabajo con celebridades, atletas y clientes internacionales, donde la discreción y la privacidad son lo primero. No vendo solo casas: vendo un estilo de vida.',
+  'about.story.p4':
+    'También atiendo cualquier rango de precio, porque cada cliente merece el mismo servicio.',
+  'about.story.help': '¿Cómo te puedo ayudar?',
+  'about.story.buy': 'Comprar',
+  'about.story.sell': 'Vender',
+  'about.story.mortgage': 'Hipotecas',
+  'about.story.licensed': 'Licenciada en Florida y Kentucky',
+  'about.story.photoAlt':
+    '{name} con vestido rosado en su oficina, frente a una pared negra con molduras doradas',
+  'cta.bookConsultation': 'Agenda una consulta',
 };
