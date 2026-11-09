@@ -21,6 +21,14 @@ const phone = (display: string): Phone => ({
 export const site = {
   name: 'Dolly Torres',
   url: 'https://dolly.realtor',
+  markets: [
+    'Tampa',
+    'Miami',
+    'Jacksonville',
+    'Orlando',
+    'Sarasota',
+    'Louisville',
+  ],
   contact: {
     email: 'dolly@elitekyhomes.com',
     // Dolly's legal docs say 786-840-8082 by mistake; 784 is the real number.

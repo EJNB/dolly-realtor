@@ -168,6 +168,49 @@ export const en = {
   'about.awards.description':
     'Awards and honors from Kentucky media and national organizations, earned year after year.',
   'about.awards.logoAlt': '{name}: {title}, {org} ({year})',
+  'about.contact.badge': 'Contact',
+  'about.contact.title': 'Ready to buy, sell or finance?',
+  'about.contact.description':
+    "Tell me what you need and I'll get back to you personally.",
+  'about.contact.form.eyebrow': 'Private & secure',
+  'about.contact.form.title': "Tell me what you're looking for.",
+  'about.contact.point1': 'Personal, direct attention',
+  'about.contact.point2': 'More than 8 years of experience',
+  'about.contact.point3': 'Industry recognition since 2018',
+  'about.contact.field.name': 'Name',
+  'about.contact.field.namePlaceholder': 'Your full name',
+  'about.contact.field.email': 'Email',
+  'about.contact.field.emailPlaceholder': 'you@email.com',
+  'about.contact.field.phone': 'Phone',
+  'about.contact.field.phonePlaceholder': '(555) 555-5555',
+  'about.contact.field.help': 'How can I help?',
+  'about.contact.field.helpPlaceholder': 'Choose an option',
+  'about.contact.field.market': 'Market',
+  'about.contact.field.marketPlaceholder': 'Choose a city',
+  'about.contact.field.message': 'Your message',
+  'about.contact.field.messagePlaceholder':
+    'A short note about what you need. Kept private.',
+  'about.contact.help.buy': 'Buy a home',
+  'about.contact.help.sell': 'Sell my home',
+  'about.contact.help.mortgage': 'Mortgage',
+  'about.contact.help.luxury': 'Luxury Collection',
+  'about.contact.help.investment': 'Investment',
+  'about.contact.consent':
+    'I agree to receive calls and text messages from {name} about my inquiry, including by automated means. Consent is not a condition of any service. Message frequency varies. Message and data rates may apply. Reply STOP to cancel or HELP for help.',
+  'about.contact.privacyNote':
+    'I only use your information to answer your inquiry.',
+  'about.contact.privacyPolicy': 'Privacy Policy',
+  'about.contact.smsTerms': 'SMS Terms',
+  'about.contact.submit': 'Send message',
+  'about.contact.sending': 'Sending…',
+  'about.contact.success':
+    "Thank you, I received your message. I'll be in touch soon.",
+  'about.contact.error':
+    'Something went wrong. Please try again, or email me at {email}.',
+  'about.contact.card.eyebrow': 'Book a consultation',
+  'about.contact.card.title': "Let's talk about your next step.",
+  'about.contact.hours': 'Hours',
+  'about.contact.hoursValue': 'Monday to Friday, 9:00 a.m. to 5:00 p.m.',
 } as const;
 
 export type UiKey = keyof typeof en;

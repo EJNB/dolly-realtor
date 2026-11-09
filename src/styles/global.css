@@ -411,6 +411,49 @@
     vg-sz5 8s ease-in-out infinite;
 }
 
+/* Dolly's version of the brass mesh: the same animated blobs in brand golds,
+   from light gold to the gradient's shadow tone, with an ivory highlight. */
+.gold-mesh {
+  background-color: #b4863a;
+  background-image:
+    radial-gradient(
+      circle at var(--vg-x1) var(--vg-y1),
+      #f4dc9e 0px,
+      transparent var(--vg-s1)
+    ),
+    radial-gradient(
+      circle at var(--vg-x2) var(--vg-y2),
+      var(--dt-gold) 0px,
+      transparent var(--vg-s2)
+    ),
+    radial-gradient(
+      circle at var(--vg-x3) var(--vg-y3),
+      #fffdf8 0px,
+      transparent var(--vg-s3)
+    ),
+    radial-gradient(
+      circle at var(--vg-x4) var(--vg-y4),
+      #b4863a 0px,
+      transparent var(--vg-s4)
+    ),
+    radial-gradient(
+      circle at var(--vg-x5) var(--vg-y5),
+      #f4dc9e 0px,
+      transparent var(--vg-s5)
+    );
+  animation:
+    vg-b1 13s ease-in-out infinite,
+    vg-b2 16s ease-in-out infinite,
+    vg-b3 15s ease-in-out infinite,
+    vg-b4 18s ease-in-out infinite,
+    vg-b5 11s ease-in-out infinite,
+    vg-sz1 9s ease-in-out infinite,
+    vg-sz2 11s ease-in-out infinite,
+    vg-sz3 10s ease-in-out infinite,
+    vg-sz4 12s ease-in-out infinite,
+    vg-sz5 8s ease-in-out infinite;
+}
+
 @keyframes vg-b1 {
   0%,
   100% {
@@ -538,7 +581,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brass-mesh {
+  .brass-mesh,
+  .gold-mesh {
     animation: none;
   }
 }

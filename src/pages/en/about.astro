@@ -1,9 +1,9 @@
 ---
+import AboutContact from '@/components/sections/about-page/contact';
 import AboutHero from '@/components/sections/about-page/hero';
 import AboutProcess from '@/components/sections/about-page/process';
 import AboutStoryVerdict from '@/components/sections/about-page/story-verdict';
 import AwardsSection from '@/components/sections/about-page/AwardsSection.astro';
-import Contact from '@/components/sections/contact';
 import MissionSection from '@/components/sections/about-page/MissionSection.astro';
 import StatsMosaic from '@/components/sections/about-page/StatsMosaic.astro';
 import StorySection from '@/components/sections/about-page/StorySection.astro';
@@ -14,7 +14,6 @@ import DefaultLayout from '@/layouts/DefaultLayout.astro';
 const lang: Lang = 'en';
 ---
 
-<!-- TODO: sections below the hero still use Verdict content; they are rebuilt one by one. -->
 <DefaultLayout
   title={`${t(lang, 'about.meta.title')} · ${site.name}`}
   description={t(lang, 'about.meta.description')}
@@ -27,5 +26,5 @@ const lang: Lang = 'en';
   <MissionSection lang={lang} />
   <AboutProcess lang={lang} client:visible />
   <AwardsSection lang={lang} />
-  <Contact client:visible />
+  <AboutContact lang={lang} client:visible />
 </DefaultLayout>
