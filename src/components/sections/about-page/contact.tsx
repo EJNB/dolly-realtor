@@ -1,16 +1,19 @@
 'use client';
 
-import {
-  AlertCircle,
-  Check,
-  CheckCircle2,
-  Loader2,
-  Mail,
-  MoveUpRight,
-} from 'lucide-react';
+import { Check, Mail, MoveUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { type FormEvent, type ReactNode, useCallback, useState } from 'react';
+import { type ReactNode } from 'react';
 
+import {
+  FieldTick,
+  LeadConsent,
+  LeadLegalNote,
+  LeadStatusBanner,
+  LeadSubmitButton,
+  leadLabelClass,
+  Required,
+  useLeadSubmit,
+} from '@/components/elements/lead-form';
 import SectionHeader from '@/components/elements/section-header';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
@@ -25,12 +28,10 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { routePath } from '@/data/routes';
 import { site } from '@/data/site';
-import { getLocalizedPath, t, type Lang, type UiKey } from '@/i18n';
+import { t, type Lang, type UiKey } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
-type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 const HELP_OPTIONS = [
   'buy',
@@ -216,15 +217,7 @@ function RowContent({
 /* ────────────────────  FORM  ──────────────────── */
 
 function ContactForm({ lang }: { lang: Lang }) {
-  const [status, setStatus] = useState<Status>('idle');
-
-  // TODO: post to the CRM form (link.crmvo.com) once we have its form ID.
-  // Until then this only simulates a submission, so nothing is sent.
-  const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus('submitting');
-    window.setTimeout(() => setStatus('success'), 1200);
-  }, []);
+  const { status, onSubmit, locked } = useLeadSubmit();
 
   return (
     <>
@@ -248,111 +241,16 @@ function ContactForm({ lang }: { lang: Lang }) {
       </ul>
 
       <form onSubmit={onSubmit} className="mt-8">
-        <FormFields
-          lang={lang}
-          locked={status === 'submitting' || status === 'success'}
-        />
+        <FormFields lang={lang} locked={locked} />
         <div className="mt-6 space-y-4">
-          {status === 'success' && (
-            <Banner tone="success">{t(lang, 'about.contact.success')}</Banner>
-          )}
-          {status === 'error' && (
-            <Banner tone="error">
-              {t(lang, 'about.contact.error').replace(
-                '{email}',
-                site.contact.email,
-              )}
-            </Banner>
-          )}
-          <SubmitButton lang={lang} status={status} />
-          <LegalNote lang={lang} />
+          <LeadStatusBanner lang={lang} status={status} />
+          <LeadSubmitButton lang={lang} status={status} />
+          <LeadLegalNote lang={lang} />
         </div>
       </form>
     </>
   );
 }
-
-// Legal pages only exist in English for now.
-// TODO(es): link the Spanish versions once they are published.
-function LegalNote({ lang }: { lang: Lang }) {
-  return (
-    <p className="text-dt-graphite text-xs leading-relaxed">
-      {t(lang, 'about.contact.privacyNote')}{' '}
-      <a
-        href={getLocalizedPath('/legal/privacy-policy/', 'en')}
-        className="text-dt-navy decoration-dt-gold underline underline-offset-4"
-      >
-        {t(lang, 'about.contact.privacyPolicy')}
-      </a>
-      {' · '}
-      <a
-        href={getLocalizedPath('/legal/sms-terms/', 'en')}
-        className="text-dt-navy decoration-dt-gold underline underline-offset-4"
-      >
-        {t(lang, 'about.contact.smsTerms')}
-      </a>
-    </p>
-  );
-}
-
-function Banner({
-  tone,
-  children,
-}: {
-  tone: 'success' | 'error';
-  children: ReactNode;
-}) {
-  const success = tone === 'success';
-  return (
-    <motion.div
-      role="status"
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: EASE_OUT }}
-      className={cn(
-        'flex items-start gap-3 rounded-md border p-4 text-sm',
-        success
-          ? 'border-dt-gold/40 bg-dt-ivory text-dt-navy'
-          : 'border-destructive/30 bg-destructive/10 text-destructive',
-      )}
-    >
-      {success ? (
-        <CheckCircle2 className="text-dt-gold-text mt-0.5 size-4 shrink-0" />
-      ) : (
-        <AlertCircle className="mt-0.5 size-4 shrink-0" />
-      )}
-      <span>{children}</span>
-    </motion.div>
-  );
-}
-
-function SubmitButton({ lang, status }: { lang: Lang; status: Status }) {
-  const busy = status === 'submitting';
-  const locked = busy || status === 'success';
-  return (
-    <Button
-      type="submit"
-      size="lg"
-      disabled={locked}
-      className="text-dt-navy bg-[image:var(--dt-gold-gradient)] hover:brightness-105"
-    >
-      {busy ? (
-        <>
-          <Loader2 className="size-4 animate-spin" />
-          {t(lang, 'about.contact.sending')}
-        </>
-      ) : (
-        <>
-          {t(lang, 'about.contact.submit')}
-          <MoveUpRight />
-        </>
-      )}
-    </Button>
-  );
-}
-
-const labelClass =
-  'gap-2 text-[0.5625rem] tracking-[0.25em] text-dt-navy/75 uppercase';
 
 function FormFields({ lang, locked }: { lang: Lang; locked?: boolean }) {
   return (
@@ -361,54 +259,52 @@ function FormFields({ lang, locked }: { lang: Lang; locked?: boolean }) {
       className="grid grid-cols-1 gap-6 transition-opacity disabled:opacity-60 sm:grid-cols-2"
     >
       <Field>
-        <FieldLabel htmlFor="contact-name" className={labelClass}>
-          <FieldTick /> {t(lang, 'about.contact.field.name')} <Required />
+        <FieldLabel htmlFor="contact-name" className={leadLabelClass}>
+          <FieldTick /> {t(lang, 'form.field.name')} <Required />
         </FieldLabel>
         <Input
           id="contact-name"
           name="name"
           autoComplete="name"
-          placeholder={t(lang, 'about.contact.field.namePlaceholder')}
+          placeholder={t(lang, 'form.field.namePlaceholder')}
           required
         />
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="contact-email" className={labelClass}>
-          <FieldTick /> {t(lang, 'about.contact.field.email')} <Required />
+        <FieldLabel htmlFor="contact-email" className={leadLabelClass}>
+          <FieldTick /> {t(lang, 'form.field.email')} <Required />
         </FieldLabel>
         <Input
           id="contact-email"
           name="email"
           type="email"
           autoComplete="email"
-          placeholder={t(lang, 'about.contact.field.emailPlaceholder')}
+          placeholder={t(lang, 'form.field.emailPlaceholder')}
           required
         />
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="contact-phone" className={labelClass}>
-          <FieldTick /> {t(lang, 'about.contact.field.phone')}
+        <FieldLabel htmlFor="contact-phone" className={leadLabelClass}>
+          <FieldTick /> {t(lang, 'form.field.phone')}
         </FieldLabel>
         <Input
           id="contact-phone"
           name="phone"
           type="tel"
           autoComplete="tel"
-          placeholder={t(lang, 'about.contact.field.phonePlaceholder')}
+          placeholder={t(lang, 'form.field.phonePlaceholder')}
         />
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="contact-help" className={labelClass}>
-          <FieldTick /> {t(lang, 'about.contact.field.help')} <Required />
+        <FieldLabel htmlFor="contact-help" className={leadLabelClass}>
+          <FieldTick /> {t(lang, 'form.field.help')} <Required />
         </FieldLabel>
         <Select name="help" required>
           <SelectTrigger id="contact-help" className="w-full">
-            <SelectValue
-              placeholder={t(lang, 'about.contact.field.helpPlaceholder')}
-            />
+            <SelectValue placeholder={t(lang, 'form.field.helpPlaceholder')} />
           </SelectTrigger>
           <SelectContent>
             {HELP_OPTIONS.map((option) => (
@@ -421,13 +317,13 @@ function FormFields({ lang, locked }: { lang: Lang; locked?: boolean }) {
       </Field>
 
       <Field className="sm:col-span-full">
-        <FieldLabel htmlFor="contact-market" className={labelClass}>
-          <FieldTick /> {t(lang, 'about.contact.field.market')}
+        <FieldLabel htmlFor="contact-market" className={leadLabelClass}>
+          <FieldTick /> {t(lang, 'form.field.market')}
         </FieldLabel>
         <Select name="market">
           <SelectTrigger id="contact-market" className="w-full">
             <SelectValue
-              placeholder={t(lang, 'about.contact.field.marketPlaceholder')}
+              placeholder={t(lang, 'form.field.marketPlaceholder')}
             />
           </SelectTrigger>
           <SelectContent>
@@ -441,44 +337,21 @@ function FormFields({ lang, locked }: { lang: Lang; locked?: boolean }) {
       </Field>
 
       <Field className="sm:col-span-full">
-        <FieldLabel htmlFor="contact-message" className={labelClass}>
-          <FieldTick /> {t(lang, 'about.contact.field.message')} <Required />
+        <FieldLabel htmlFor="contact-message" className={leadLabelClass}>
+          <FieldTick /> {t(lang, 'form.field.message')} <Required />
         </FieldLabel>
         <Textarea
           id="contact-message"
           name="message"
           rows={3}
-          placeholder={t(lang, 'about.contact.field.messagePlaceholder')}
+          placeholder={t(lang, 'form.field.messagePlaceholder')}
           required
           className="resize-none"
         />
       </Field>
 
-      {/* TCPA: optional and unchecked by default; consent is never required. */}
-      <label className="text-dt-graphite flex items-start gap-3 text-xs leading-relaxed sm:col-span-full">
-        <input
-          type="checkbox"
-          name="smsConsent"
-          value="yes"
-          className="accent-dt-gold-text mt-0.5 size-4 shrink-0"
-        />
-        <span>
-          {t(lang, 'about.contact.consent').replace('{name}', site.name)}
-        </span>
-      </label>
+      <LeadConsent lang={lang} className="sm:col-span-full" />
     </fieldset>
-  );
-}
-
-function FieldTick() {
-  return <span aria-hidden className="bg-dt-gold block h-px w-4" />;
-}
-
-function Required() {
-  return (
-    <span aria-hidden className="text-dt-gold-text">
-      *
-    </span>
   );
 }
 
