@@ -76,9 +76,9 @@ export const en = {
   'license.mortgageStates': 'Licensed for mortgage services in',
   'license.mortgageNote':
     'Not all loan programs or products are available in every state. Mortgage products, rates, terms, fees, approvals, and eligibility requirements are subject to underwriting guidelines and applicable federal and state laws.',
-  'about.meta.title': 'Meet Dolly',
+  'about.meta.title': 'Meet {name}, REALTOR® in Tampa and Louisville',
   'about.meta.description':
-    'Real estate broker, REALTOR® and mortgage loan originator helping families, investors and high-profile clients in Florida and Kentucky since 2018.',
+    '{name} is a real estate broker, REALTOR® and mortgage loan originator helping clients buy, sell and finance homes in Florida and Kentucky since 2018.',
   'about.hero.eyebrow': 'Meet Dolly',
   'about.hero.titleLead': 'Real estate and mortgages with integrity,',
   'about.hero.titleEmphasis': 'from Tampa to Louisville.',
@@ -209,9 +209,9 @@ export const en = {
   'about.contact.card.title': "Let's talk about your next step.",
   'about.contact.hours': 'Hours',
   'about.contact.hoursValue': 'Monday to Friday, 9:00 a.m. to 5:00 p.m.',
-  'contactPage.meta.title': 'Contact',
+  'contactPage.meta.title': 'Contact | {name}, Real Estate & Mortgages',
   'contactPage.meta.description':
-    'Contact {name}, real estate broker and mortgage loan originator in Tampa and Louisville. Call, email or send a message.',
+    'Contact {name}: real estate {realEstatePhone}, mortgages {mortgagePhone}. Offices in Tampa, FL, and Louisville, KY. Monday to Friday, 9 a.m. to 5 p.m.',
   'contactPage.hero.badge': 'Contact',
   'contactPage.hero.title': "Let's talk.",
   'contactPage.hero.quote': "I don't just sell houses: I sell a lifestyle.",
@@ -224,6 +224,8 @@ export const en = {
   'contactPage.offices.mapTitle': 'Map of the {city} office',
   'contactPage.offices.state.florida': 'Florida',
   'contactPage.offices.state.kentucky': 'Kentucky',
+  'seo.home': 'Home',
+  'seo.jobTitle': 'Real Estate Broker, REALTOR® and Mortgage Loan Originator',
 } as const;
 
 export type UiKey = keyof typeof en;

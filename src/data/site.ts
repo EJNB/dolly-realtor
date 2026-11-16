@@ -37,6 +37,11 @@ export const site = {
     realEstatePhone: phone('784-840-8082'),
     mortgagePhone: phone('727-604-7707'),
     fax: '502-410-0525',
+    hours: {
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '17:00',
+    },
     offices: [
       {
         key: 'florida',

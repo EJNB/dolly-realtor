@@ -10,14 +10,52 @@ import StorySection from '@/components/sections/about-page/StorySection.astro';
 import { site } from '@/data/site';
 import { t, type Lang } from '@/i18n';
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import aboutOg from '@/assets/og/dolly-torres-about-og.jpg';
+import { routePath } from '@/data/routes';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  mortgageSchema,
+  officeSchema,
+  ogImage,
+  personSchema,
+} from '@/lib/seo';
 
 const lang: Lang = 'es';
+
+const pageTitle = fillSite(t(lang, 'about.meta.title'));
+const image = await ogImage(
+  aboutOg,
+  fillSite(t(lang, 'about.mission.photoAlt')),
+);
+const person = personSchema(lang, image.url);
+const jsonLd = graph(
+  {
+    '@type': 'ProfilePage',
+    name: pageTitle,
+    url: new URL(routePath('about', lang), site.url).href,
+    inLanguage: lang,
+    mainEntity: { '@id': person['@id'] },
+  },
+  person,
+  ...site.contact.offices.map((office) => officeSchema(lang, office)),
+  mortgageSchema(),
+  breadcrumbSchema(lang, {
+    name: t(lang, 'about.hero.eyebrow'),
+    route: 'about',
+  }),
+);
 ---
 
 <DefaultLayout
-  title={`${t(lang, 'about.meta.title')} · ${site.name}`}
-  description={t(lang, 'about.meta.description')}
+  title={pageTitle}
+  description={fillSite(t(lang, 'about.meta.description'))}
+  image={image}
   lang={lang}
+  alternates={alternatesFor('about')}
+  jsonLd={jsonLd}
 >
   <AboutHero lang={lang} client:load />
   <StatsMosaic lang={lang} />

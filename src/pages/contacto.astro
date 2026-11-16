@@ -4,17 +4,54 @@ import ContactOffices from '@/components/sections/contact-page/offices';
 import { site } from '@/data/site';
 import { t, type Lang } from '@/i18n';
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import contactOg from '@/assets/og/dolly-torres-contact-og.jpg';
+import { routePath } from '@/data/routes';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  mortgageSchema,
+  officeSchema,
+  ogImage,
+  personSchema,
+} from '@/lib/seo';
 
 const lang: Lang = 'es';
+
+const pageTitle = fillSite(t(lang, 'contactPage.meta.title'));
+const image = await ogImage(
+  contactOg,
+  fillSite(t(lang, 'contactPage.hero.photoAlt')),
+);
+const offices = site.contact.offices.map((office) =>
+  officeSchema(lang, office),
+);
+const jsonLd = graph(
+  {
+    '@type': 'ContactPage',
+    name: pageTitle,
+    url: new URL(routePath('contact', lang), site.url).href,
+    inLanguage: lang,
+    mainEntity: offices.map((office) => ({ '@id': office['@id'] })),
+  },
+  ...offices,
+  personSchema(lang),
+  mortgageSchema(),
+  breadcrumbSchema(lang, {
+    name: t(lang, 'contactPage.hero.badge'),
+    route: 'contact',
+  }),
+);
 ---
 
 <DefaultLayout
-  title={`${t(lang, 'contactPage.meta.title')} · ${site.name}`}
-  description={t(lang, 'contactPage.meta.description').replace(
-    '{name}',
-    site.name,
-  )}
+  title={pageTitle}
+  description={fillSite(t(lang, 'contactPage.meta.description'))}
+  image={image}
   lang={lang}
+  alternates={alternatesFor('contact')}
+  jsonLd={jsonLd}
 >
   <ContactHeroSection lang={lang} />
   <ContactOffices lang={lang} client:visible />

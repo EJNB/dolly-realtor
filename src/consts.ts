@@ -1,10 +1,11 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+// Site-wide <head> defaults. Pages pass their own title, description and image;
+// these values are only the fallback. Dolly's business data lives in data/site.ts.
+import { site } from '@/data/site';
 
-export const SITE_NAME = 'Verdict';
-export const SITE_TITLE = 'Verdict — trusted legal help when it matters most';
+export const SITE_NAME = site.name;
+export const SITE_TITLE = `${site.name} | Bienes raíces e hipotecas en Florida y Kentucky`;
 export const SITE_DESCRIPTION =
-  'Senior lawyers on every case. Proven results in court. Clear fees, no surprises.';
+  'Broker, REALTOR® y originadora de préstamos hipotecarios. Compra, venta y financiamiento de casas en Tampa, Miami, Orlando, Jacksonville, Sarasota y Louisville.';
 
 export const SITE_METADATA = {
   title: {
@@ -12,21 +13,7 @@ export const SITE_METADATA = {
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    'Astro',
-    'React',
-    'TypeScript',
-    'TailwindCSS',
-    'Template',
-    'Shadcn/UI',
-    'Landing Page',
-    'Law Firm',
-    'Litigation',
-    'Legal',
-  ],
-  authors: [{ name: 'Verdict - Shadcnblocks.com' }],
-  creator: 'Verdict - Shadcnblocks.com',
-  publisher: SITE_NAME,
+  author: site.name,
   robots: {
     index: true,
     follow: true,
@@ -46,23 +33,21 @@ export const SITE_METADATA = {
   },
   manifest: '/favicon/site.webmanifest',
   openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
+    // Default share image (brand lockup on navy) for pages without their own.
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: SITE_TITLE,
+        alt: `${site.name} | ${site.licenses.realEstate.company} · ${site.licenses.mortgage.company}`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ['/og-image.jpg'],
-    creator: '@shadcnblocks',
   },
 };
+
+// Open Graph locale per site language.
+export const OG_LOCALES = { es: 'es_US', en: 'en_US' } as const;

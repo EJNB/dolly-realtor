@@ -80,9 +80,9 @@ export const es: Record<UiKey, string> = {
   'license.mortgageStates': 'Licenciada para hipotecas en',
   'license.mortgageNote':
     'No todos los programas o productos de préstamo están disponibles en todos los estados. Los productos hipotecarios, tasas, plazos, cargos, aprobaciones y requisitos de elegibilidad están sujetos a las normas de suscripción y a las leyes federales y estatales aplicables.',
-  'about.meta.title': 'Conoce a Dolly',
+  'about.meta.title': 'Conoce a {name}, REALTOR® en Tampa y Louisville',
   'about.meta.description':
-    'Broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 acompaña a familias, inversionistas y clientes de alto perfil en Florida y Kentucky.',
+    '{name} es broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
   'about.hero.eyebrow': 'Conoce a Dolly',
   'about.hero.titleLead': 'Bienes raíces y hipotecas con integridad,',
   'about.hero.titleEmphasis': 'de Tampa a Louisville.',
@@ -211,9 +211,9 @@ export const es: Record<UiKey, string> = {
   'about.contact.card.title': 'Hablemos de tu próximo paso.',
   'about.contact.hours': 'Horario',
   'about.contact.hoursValue': 'Lunes a viernes, 9:00 a. m. a 5:00 p. m.',
-  'contactPage.meta.title': 'Contacto',
+  'contactPage.meta.title': 'Contacto | {name}, bienes raíces e hipotecas',
   'contactPage.meta.description':
-    'Contacta a {name}, broker de bienes raíces y originadora de préstamos hipotecarios en Tampa y Louisville. Llama, escribe o envía un mensaje.',
+    'Contacta a {name}: bienes raíces {realEstatePhone}, hipotecas {mortgagePhone}. Oficinas en Tampa, FL, y Louisville, KY. Lunes a viernes, de 9 a. m. a 5 p. m.',
   'contactPage.hero.badge': 'Contacto',
   'contactPage.hero.title': 'Hablemos.',
   'contactPage.hero.quote': 'No vendo solo casas: vendo un estilo de vida.',
@@ -226,4 +226,7 @@ export const es: Record<UiKey, string> = {
   'contactPage.offices.mapTitle': 'Mapa de la oficina de {city}',
   'contactPage.offices.state.florida': 'Florida',
   'contactPage.offices.state.kentucky': 'Kentucky',
+  'seo.home': 'Inicio',
+  'seo.jobTitle':
+    'Broker de bienes raíces, REALTOR® y originadora de préstamos hipotecarios',
 };

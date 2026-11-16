@@ -3,15 +3,39 @@
 // all pages through the use of the <BaseHead /> component.
 import '@/styles/global.css';
 import { Font } from 'astro:assets';
-import { SITE_METADATA } from '../consts';
+
+import { defaultLang, type Lang } from '@/i18n';
+import type { SeoImage } from '@/lib/seo';
+import { OG_LOCALES, SITE_METADATA } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: SeoImage;
+  lang?: Lang;
+  // Same page in each language, for hreflang and the Open Graph locales.
+  alternates?: Partial<Record<Lang, string>>;
+  // Schema.org JSON-LD for this page.
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  image = SITE_METADATA.openGraph.images[0],
+  lang = 'en',
+  alternates,
+  jsonLd,
+} = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, description, image } = Astro.props;
 const finalTitle = title || SITE_METADATA.title.default;
 const finalDescription = description || SITE_METADATA.description;
-const finalImage = image || SITE_METADATA.openGraph.images[0].url;
-const imageURL = new URL(finalImage, Astro.site);
+const imageURL = new URL(image.url, Astro.site);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const otherLocales = alternates
+  ? (Object.keys(alternates) as Lang[]).filter((l) => l !== lang)
+  : [];
 ---
 
 <!-- Global Metadata -->
@@ -21,10 +45,7 @@ const imageURL = new URL(finalImage, Astro.site);
   name="robots"
   content={`${SITE_METADATA.robots.index ? 'index' : 'noindex'}, ${SITE_METADATA.robots.follow ? 'follow' : 'nofollow'}`}
 />
-<meta name="keywords" content={SITE_METADATA.keywords.join(', ')} />
-<meta name="author" content={SITE_METADATA.authors[0].name} />
-<meta name="creator" content={SITE_METADATA.creator} />
-<meta name="publisher" content={SITE_METADATA.publisher} />
+<meta name="author" content={SITE_METADATA.author} />
 
 <!-- Theme Script -->
 <script is:inline>
@@ -54,8 +75,23 @@ const imageURL = new URL(finalImage, Astro.site);
 <link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Canonical URL -->
+<!-- Canonical URL and language versions -->
 <link rel="canonical" href={canonicalURL} />
+{
+  alternates &&
+    Object.entries(alternates).map(([hreflang, path]) => (
+      <link rel="alternate" hreflang={hreflang} href={absolute(path)} />
+    ))
+}
+{
+  alternates?.[defaultLang] && (
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={absolute(alternates[defaultLang])}
+    />
+  )
+}
 
 <!-- Primary Meta Tags -->
 <title>{finalTitle}</title>
@@ -64,28 +100,37 @@ const imageURL = new URL(finalImage, Astro.site);
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:site_name" content={SITE_METADATA.openGraph.siteName} />
+<meta property="og:locale" content={OG_LOCALES[lang]} />
+{
+  otherLocales.map((l) => (
+    <meta property="og:locale:alternate" content={OG_LOCALES[l]} />
+  ))
+}
 <meta property="og:title" content={finalTitle} />
 <meta property="og:description" content={finalDescription} />
 <meta property="og:image" content={imageURL} />
-<meta
-  property="og:image:width"
-  content={SITE_METADATA.openGraph.images[0].width.toString()}
-/>
-<meta
-  property="og:image:height"
-  content={SITE_METADATA.openGraph.images[0].height.toString()}
-/>
-<meta property="og:image:alt" content={SITE_METADATA.openGraph.images[0].alt} />
+<meta property="og:image:width" content={image.width.toString()} />
+<meta property="og:image:height" content={image.height.toString()} />
+<meta property="og:image:alt" content={image.alt} />
 
 <!-- Twitter -->
-<meta property="twitter:card" content={SITE_METADATA.twitter.card} />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={finalTitle} />
-<meta property="twitter:description" content={finalDescription} />
-<meta property="twitter:image" content={imageURL} />
-<meta property="twitter:creator" content={SITE_METADATA.twitter.creator} />
+<meta name="twitter:card" content={SITE_METADATA.twitter.card} />
+<meta name="twitter:title" content={finalTitle} />
+<meta name="twitter:description" content={finalDescription} />
+<meta name="twitter:image" content={imageURL} />
+<meta name="twitter:image:alt" content={image.alt} />
+
+<!-- Structured data -->
+{
+  jsonLd && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+    />
+  )
+}
 
 <!-- Fonts -->
 <Font cssVariable="--font-geist-sans" preload />

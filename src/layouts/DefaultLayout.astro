@@ -3,23 +3,41 @@ import BaseHead from '@/components/BaseHead.astro';
 import Banner from '@/components/layout/banner';
 import Navbar from '@/components/layout/navbar';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
+import type { Lang } from '@/i18n';
+import type { SeoImage } from '@/lib/seo';
 import { StyleGlideProvider } from '@/components/providers/styleglide-provider';
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
-  lang?: 'es' | 'en';
+  image?: SeoImage;
+  lang?: Lang;
+  alternates?: Partial<Record<Lang, string>>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, image, lang = 'en' } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  lang = 'en',
+  alternates,
+  jsonLd,
+} = Astro.props;
 const pathname = Astro.url.pathname;
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      lang={lang}
+      alternates={alternates}
+      jsonLd={jsonLd}
+    />
   </head>
   <body class="flex min-h-screen flex-col">
     <StyleGlideProvider client:only="react" />
