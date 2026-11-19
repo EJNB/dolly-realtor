@@ -47,7 +47,8 @@ type Service = {
 
 const EASE_LAYOUT = 'cubic-bezier(0, 0, 0.2, 1)';
 
-// Verdict's expanding "volumes" with Dolly's five services, on navy.
+// Verdict's expanding "volumes" with Dolly's five services: ivory spines and a
+// photo for the open one, with navy only as a soft fade under its text.
 function HomeServices({
   lang,
   photos,
@@ -106,7 +107,7 @@ function HomeServices({
           }
         />
 
-        <div className="dark bg-dt-navy mt-12 hidden overflow-hidden rounded-xl text-white md:mt-16 md:block lg:mt-20">
+        <div className="bg-dt-silver/50 border-dt-silver/60 mt-12 hidden overflow-hidden rounded-xl border md:mt-16 md:block lg:mt-20">
           <ul
             role="tablist"
             aria-label={t(lang, 'home.services.listLabel')}
@@ -139,27 +140,26 @@ function HomeServices({
                     <span
                       aria-hidden
                       className={cn(
-                        'bg-navy-gradient absolute inset-0 z-10 transition-opacity duration-300 ease-out',
+                        'bg-ivory-gradient absolute inset-0 z-10 transition-opacity duration-300 ease-out',
                         isShown
                           ? 'pointer-events-none opacity-0'
                           : 'opacity-100',
                       )}
                     >
-                      <span className="bg-dt-gold/20 absolute inset-y-0 left-0 w-px" />
-                      <span className="bg-dt-gold/20 absolute inset-x-2 top-10 h-px" />
-                      <span className="bg-dt-gold/20 absolute inset-x-2 top-12 h-px" />
-                      <span className="bg-dt-gold/20 absolute inset-x-2 bottom-10 h-px" />
-                      <span className="bg-dt-gold/20 absolute inset-x-2 bottom-12 h-px" />
+                      <span className="bg-dt-gold/40 absolute inset-x-2 top-10 h-px" />
+                      <span className="bg-dt-gold/40 absolute inset-x-2 top-12 h-px" />
+                      <span className="bg-dt-gold/40 absolute inset-x-2 bottom-10 h-px" />
+                      <span className="bg-dt-gold/40 absolute inset-x-2 bottom-12 h-px" />
 
-                      <span className="text-dt-gold absolute top-16 left-1/2 -translate-x-1/2 text-xl font-light tracking-widest md:text-2xl">
+                      <span className="text-dt-gold-text absolute top-16 left-1/2 -translate-x-1/2 text-xl font-light tracking-widest md:text-2xl">
                         {s.roman}
                       </span>
 
-                      <span className="text-dt-silver-bright absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-180 text-sm font-light tracking-[0.25em] whitespace-nowrap uppercase [writing-mode:vertical-rl] md:text-base">
+                      <span className="text-dt-navy absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-180 text-sm font-light tracking-[0.25em] whitespace-nowrap uppercase [writing-mode:vertical-rl] md:text-base">
                         {s.title}
                       </span>
 
-                      <span className="text-dt-silver/50 absolute bottom-16 left-1/2 -translate-x-1/2 font-mono text-[0.625rem] tracking-widest whitespace-nowrap">
+                      <span className="text-dt-graphite/70 absolute bottom-16 left-1/2 -translate-x-1/2 font-mono text-[0.625rem] tracking-widest whitespace-nowrap">
                         TD &middot; {String(i + 1).padStart(2, '0')}
                       </span>
                     </span>
@@ -176,7 +176,11 @@ function HomeServices({
                       />
                       <span
                         aria-hidden
-                        className="from-dt-navy/90 via-dt-navy/40 absolute inset-0 bg-linear-to-t via-35% to-transparent"
+                        className="from-dt-navy/70 via-dt-navy/35 absolute inset-0 bg-linear-to-t via-18% to-transparent to-38%"
+                      />
+                      <span
+                        aria-hidden
+                        className="from-dt-navy/35 absolute inset-0 bg-linear-to-t to-transparent to-55%"
                       />
                       <span className="absolute inset-x-0 bottom-0 overflow-hidden">
                         <span
@@ -202,7 +206,7 @@ function HomeServices({
                           </span>
                           <span
                             className={cn(
-                              'block text-xl leading-tight font-light tracking-tight transition-[opacity,transform] duration-500 ease-out md:text-3xl',
+                              'block text-xl leading-tight font-light tracking-tight text-white transition-[opacity,transform] duration-500 ease-out md:text-3xl',
                               isShown
                                 ? 'translate-y-0 opacity-100'
                                 : 'opacity-0 motion-safe:translate-y-8',
@@ -243,7 +247,7 @@ function HomeServices({
           />
         </div>
 
-        <div className="dark bg-dt-navy mt-12 overflow-hidden rounded-xl text-white md:hidden">
+        <div className="bg-card border-dt-silver/60 text-dt-navy mt-12 overflow-hidden rounded-xl border md:hidden">
           <ServicesAccordion
             lang={lang}
             services={services}
@@ -315,14 +319,16 @@ function ServicesAccordion({
       className="rounded-none border-0"
     >
       {services.map((s) => (
-        <AccordionItem key={s.key} value={s.key} className="border-white/10">
+        <AccordionItem
+          key={s.key}
+          value={s.key}
+          className="border-dt-silver/50"
+        >
           <AccordionTrigger className="items-center gap-4 px-5 py-5 text-base font-light tracking-tight hover:no-underline">
-            <span className="text-dt-gold inline-block min-w-[1.75rem] shrink-0 font-mono text-xs tracking-widest">
+            <span className="text-dt-gold-text inline-block min-w-[1.75rem] shrink-0 font-mono text-xs tracking-widest">
               {s.roman}
             </span>
-            <span className="text-dt-silver-bright flex-1 text-left">
-              {s.title}
-            </span>
+            <span className="text-dt-navy flex-1 text-left">{s.title}</span>
           </AccordionTrigger>
           <AccordionContent className="px-0 pb-0">
             <div className="relative aspect-[16/10] w-full">
@@ -330,10 +336,10 @@ function ServicesAccordion({
               <ServiceLink lang={lang} service={s} className="top-4 right-4" />
             </div>
             <div className="space-y-3 p-5">
-              <span className="text-dt-gold block font-mono text-[0.625rem] tracking-widest uppercase">
+              <span className="text-dt-gold-text block font-mono text-[0.625rem] tracking-widest uppercase">
                 {t(lang, 'home.services.selected')} &middot; {s.roman}
               </span>
-              <p className="text-dt-silver-bright/85 text-sm leading-relaxed">
+              <p className="text-dt-graphite text-sm leading-relaxed">
                 {s.summary}
               </p>
             </div>
