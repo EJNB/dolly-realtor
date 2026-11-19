@@ -338,6 +338,13 @@ export const en = {
   'home.testimonials.scene.family': 'One more family home',
   'home.testimonials.sceneAlt':
     '{caption}: clients of {name} celebrate their closing',
+  'home.videos.badge': 'YouTube',
+  'home.videos.title': 'New videos every month.',
+  'home.videos.description':
+    'Trends, tips and everything about real estate and mortgages, in plain words.',
+  'home.videos.subscribe': 'Subscribe to the channel',
+  'home.videos.play': 'Play: {title}',
+  'home.videos.spanish': 'In Spanish',
 } as const;
 
 export type UiKey = keyof typeof en;

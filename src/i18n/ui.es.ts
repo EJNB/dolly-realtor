@@ -342,4 +342,11 @@ export const es: Record<UiKey, string> = {
   'home.testimonials.scene.family': 'Una familia más en casa',
   'home.testimonials.sceneAlt':
     '{caption}: clientes de {name} celebran su cierre',
+  'home.videos.badge': 'YouTube',
+  'home.videos.title': 'Nuevos videos cada mes.',
+  'home.videos.description':
+    'Tendencias, consejos y todo sobre bienes raíces e hipotecas, hablado claro.',
+  'home.videos.subscribe': 'Suscríbete al canal',
+  'home.videos.play': 'Reproducir: {title}',
+  'home.videos.spanish': 'En español',
 };
