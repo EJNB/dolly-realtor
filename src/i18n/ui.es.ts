@@ -324,4 +324,22 @@ export const es: Record<UiKey, string> = {
     'Clientes de {name} con un letrero de "Sold by Dolly"',
   'home.process.keys.photoAlt':
     'Clientes de {name} celebran su cierre junto a un letrero de neón de "Closed"',
+  'home.testimonials.badge': 'Testimonios',
+  'home.testimonials.title': 'Lo que dicen mis clientes.',
+  'home.testimonials.description':
+    'Nada me hace más feliz que ver a mis clientes cumplir sus metas. Estas son algunas de sus palabras y de sus días de cierre.',
+  'home.testimonials.open': 'Leer el testimonio de {author}',
+  'home.testimonials.close': 'Cerrar',
+  'home.testimonials.translated': 'Traducido del inglés',
+  'home.testimonials.google': 'Más reseñas en Google',
+  'home.testimonials.googleCta': 'Ver perfil',
+  'home.testimonials.awardsSub': 'Industria y prensa',
+  'home.testimonials.scene.firstHome': 'Nuestra primera casa',
+  'home.testimonials.scene.homeSweetHome': 'Hogar, dulce hogar',
+  'home.testimonials.scene.newHome': 'Bienvenidos a casa',
+  'home.testimonials.scene.closingDay': 'Día de cierre',
+  'home.testimonials.scene.titleOffice': 'Firmado y celebrado',
+  'home.testimonials.scene.family': 'Una familia más en casa',
+  'home.testimonials.sceneAlt':
+    '{caption}: clientes de {name} celebran su cierre',
 };

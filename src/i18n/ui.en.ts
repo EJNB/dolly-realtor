@@ -320,6 +320,24 @@ export const en = {
     'Clients of {name} with a "Sold by Dolly" sign',
   'home.process.keys.photoAlt':
     'Clients of {name} celebrate their closing next to a neon "Closed" sign',
+  'home.testimonials.badge': 'Testimonials',
+  'home.testimonials.title': 'What my clients say.',
+  'home.testimonials.description':
+    'Nothing makes me happier than seeing my clients reach their goals. Here are some of their words and their closing days.',
+  'home.testimonials.open': 'Read the review from {author}',
+  'home.testimonials.close': 'Close',
+  'home.testimonials.translated': 'Translated from Spanish',
+  'home.testimonials.google': 'More reviews on Google',
+  'home.testimonials.googleCta': 'View profile',
+  'home.testimonials.awardsSub': 'Industry and press',
+  'home.testimonials.scene.firstHome': 'Our first home',
+  'home.testimonials.scene.homeSweetHome': 'Home sweet home',
+  'home.testimonials.scene.newHome': 'Welcome home',
+  'home.testimonials.scene.closingDay': 'Closing day',
+  'home.testimonials.scene.titleOffice': 'Signed and celebrated',
+  'home.testimonials.scene.family': 'One more family home',
+  'home.testimonials.sceneAlt':
+    '{caption}: clients of {name} celebrate their closing',
 } as const;
 
 export type UiKey = keyof typeof en;
