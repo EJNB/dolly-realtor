@@ -10,6 +10,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { isHomePath } from '@/data/routes';
 import { site } from '@/data/site';
 import { useBannerVisibility } from '@/hooks/use-banner-visibility';
 import { cn } from '@/lib/utils';
@@ -35,7 +36,7 @@ function Navbar({
   const { scrollY } = useScroll();
   const { isBannerVisible } = useBannerVisibility(initialBannerVisible);
   const lastY = useRef(0);
-  const isDarkHero = pathname === '/';
+  const isDarkHero = isHomePath(pathname);
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(href + '/');
   const activeHref = navItems.find((item) => isActive(item.href))?.href;

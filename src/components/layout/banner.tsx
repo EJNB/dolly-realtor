@@ -3,6 +3,7 @@
 import { X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { isHomePath } from '@/data/routes';
 import { useBannerVisibility } from '@/hooks/use-banner-visibility';
 import { cn } from '@/lib/utils';
 
@@ -15,8 +16,9 @@ function Banner({
   initialVisible?: boolean;
   pathname?: string;
 }) {
-  const { isBannerVisible, dismissBanner } = useBannerVisibility(initialVisible);
-  const isLight = pathname === '/';
+  const { isBannerVisible, dismissBanner } =
+    useBannerVisibility(initialVisible);
+  const isLight = isHomePath(pathname);
 
   return (
     <div

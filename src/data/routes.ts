@@ -38,6 +38,7 @@ export const routes = {
   faq: { es: '/preguntas-frecuentes/', en: '/en/faq/' },
   testimonials: { es: '/testimonios/', en: '/en/testimonials/' },
   consultation: { es: '/agendar-cita/', en: '/en/book-a-consultation/' },
+  vipList: { es: '/propiedades-vip/', en: '/en/vip-properties/' },
   sitemap: { es: '/mapa-del-sitio/', en: '/en/sitemap/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
@@ -45,4 +46,9 @@ export type RouteKey = keyof typeof routes;
 
 export function routePath(key: RouteKey, lang: Lang): string {
   return routes[key][lang];
+}
+
+/** True on the Home page in any language (it has a dark hero). */
+export function isHomePath(pathname: string): boolean {
+  return (Object.values(routes.home) as string[]).includes(pathname);
 }
