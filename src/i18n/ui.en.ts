@@ -240,6 +240,26 @@ export const en = {
   'home.hero.stat.experience': 'Years of experience',
   'home.hero.stat.markets': 'Cities in FL and KY',
   'home.hero.stat.awards': 'Awards',
+  'home.intro.badge': 'Meet Dolly',
+  'home.intro.title':
+    'Real estate and mortgages with one person you can trust.',
+  'home.intro.body':
+    "I'm {name}. Since 2018 I have helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky. I explain every step clearly and defend your interests as if they were my own.",
+  'home.intro.more': 'Read my story',
+  'home.intro.cardTitle': 'Broker, REALTOR® and mortgage loan originator',
+  'home.intro.cardCta': 'Read what my clients say',
+  'home.intro.realEstate.eyebrow': 'Real estate',
+  'home.intro.realEstate.body':
+    'I represent you when you buy or sell, from the first showing to the day you get the keys.',
+  'home.intro.realEstate.point1': 'Buying and selling homes',
+  'home.intro.realEstate.point2': 'Free home valuation',
+  'home.intro.realEstate.point3': 'Luxury and investment properties',
+  'home.intro.mortgage.eyebrow': 'Mortgages',
+  'home.intro.mortgage.body':
+    'I help you find the loan that fits you, without handing you off to someone else.',
+  'home.intro.mortgage.point1': 'Pre-approval',
+  'home.intro.mortgage.point2': 'Purchase and refinance loans',
+  'home.intro.mortgage.point3': 'Conventional, FHA, VA, USDA, Jumbo and Non-QM',
 } as const;
 
 export type UiKey = keyof typeof en;

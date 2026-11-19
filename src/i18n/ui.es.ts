@@ -243,4 +243,24 @@ export const es: Record<UiKey, string> = {
   'home.hero.stat.experience': 'Años de experiencia',
   'home.hero.stat.markets': 'Ciudades en FL y KY',
   'home.hero.stat.awards': 'Reconocimientos',
+  'home.intro.badge': 'Conoce a Dolly',
+  'home.intro.title':
+    'Bienes raíces e hipotecas con una sola persona de confianza.',
+  'home.intro.body':
+    'Soy {name}. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su casa en Florida y Kentucky. Te explico cada paso con claridad y defiendo tus intereses como si fueran míos.',
+  'home.intro.more': 'Conoce mi historia',
+  'home.intro.cardTitle': 'Broker, REALTOR® y originadora hipotecaria',
+  'home.intro.cardCta': 'Lee lo que dicen mis clientes',
+  'home.intro.realEstate.eyebrow': 'Bienes raíces',
+  'home.intro.realEstate.body':
+    'Te represento al comprar o vender, desde la primera visita hasta la entrega de llaves.',
+  'home.intro.realEstate.point1': 'Compra y venta de casas',
+  'home.intro.realEstate.point2': 'Valoración gratis de tu casa',
+  'home.intro.realEstate.point3': 'Propiedades de lujo e inversión',
+  'home.intro.mortgage.eyebrow': 'Hipotecas',
+  'home.intro.mortgage.body':
+    'Te ayudo a encontrar el préstamo que se ajusta a ti, sin pasar a manos de otra persona.',
+  'home.intro.mortgage.point1': 'Preaprobación',
+  'home.intro.mortgage.point2': 'Préstamos para comprar y refinanciar',
+  'home.intro.mortgage.point3': 'Conventional, FHA, VA, USDA, Jumbo y Non-QM',
 };
