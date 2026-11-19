@@ -26,7 +26,10 @@ function AboutAwards({ lang, items }: { lang: Lang; items: AwardItem[] }) {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="section-padding bg-ivory-fade overflow-x-clip">
+    <section
+      id="awards"
+      className="section-padding bg-ivory-fade scroll-mt-24 overflow-x-clip"
+    >
       <div className="container">
         <SectionHeader
           badge={t(lang, 'about.awards.badge')}
