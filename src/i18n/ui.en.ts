@@ -346,6 +346,30 @@ export const en = {
   'home.videos.play': 'Play: {title}',
   'home.videos.spanish': 'In Spanish',
   'home.awards.more': 'See all',
+  'home.faq.badge': 'FAQ',
+  'home.faq.title': 'Answers before you take the first step.',
+  'home.faq.description':
+    'The questions I hear most before someone buys, sells or finances a home.',
+  'home.faq.bridgeLead': "Don't see your question?",
+  'home.faq.bridgeCta': 'Ask me directly',
+  'home.faq.q1': 'How much does it cost to work with you as a buyer?',
+  'home.faq.a1':
+    'Before we start, we sign a written agreement that explains how my commission is paid. In many cases the seller covers it, and it is always negotiable. We talk about it openly from our first meeting, with no surprises.',
+  'home.faq.q2': 'Can you also help me with the mortgage?',
+  'home.faq.a2':
+    'Yes. I offer mortgages through {mortgage} (NMLS {companyNmls}), licensed in {states}. Not all programs are available in all states.',
+  'home.faq.q3': 'Which cities do you work in?',
+  'home.faq.a3':
+    'In Florida I work in Tampa and Brandon, Miami, Jacksonville, Orlando and Sarasota. In Kentucky, in Louisville. I have offices in Tampa and Louisville.',
+  'home.faq.q4': 'What do I need to start buying a home?',
+  'home.faq.a4':
+    'The first step is a conversation to understand your goals and your budget. Then I help you get pre-approved, so you know what you can spend before you tour homes and your offers carry more weight.',
+  'home.faq.q5': 'What is my home worth?',
+  'home.faq.a5':
+    'I prepare a free valuation with recent sales of similar homes in your area. Then we choose the right price together, to sell in good time and for the best value.',
+  'home.faq.q6': 'Can you work with me in Spanish?',
+  'home.faq.a6':
+    'Of course. I work in Spanish and English, and I explain every document in the language you prefer.',
 } as const;
 
 export type UiKey = keyof typeof en;

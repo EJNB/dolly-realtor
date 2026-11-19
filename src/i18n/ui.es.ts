@@ -350,4 +350,28 @@ export const es: Record<UiKey, string> = {
   'home.videos.play': 'Reproducir: {title}',
   'home.videos.spanish': 'En español',
   'home.awards.more': 'Ver todos',
+  'home.faq.badge': 'Preguntas frecuentes',
+  'home.faq.title': 'Respuestas antes de dar el primer paso.',
+  'home.faq.description':
+    'Las preguntas que más me hacen antes de comprar, vender o financiar una casa.',
+  'home.faq.bridgeLead': '¿No ves tu pregunta?',
+  'home.faq.bridgeCta': 'Pregúntame directamente',
+  'home.faq.q1': '¿Cuánto cuesta trabajar contigo si voy a comprar?',
+  'home.faq.a1':
+    'Antes de empezar firmamos un acuerdo por escrito que explica cómo se paga mi comisión. En muchos casos la cubre el vendedor, y siempre es negociable. Lo hablamos con claridad desde la primera reunión, sin sorpresas.',
+  'home.faq.q2': '¿También me ayudas con la hipoteca?',
+  'home.faq.a2':
+    'Sí. Ofrezco hipotecas a través de {mortgage} (NMLS {companyNmls}), con licencia en {states}. No todos los programas están disponibles en todos los estados.',
+  'home.faq.q3': '¿En qué ciudades trabajas?',
+  'home.faq.a3':
+    'En Florida trabajo en Tampa y Brandon, Miami, Jacksonville, Orlando y Sarasota. En Kentucky, en Louisville. Tengo oficinas en Tampa y en Louisville.',
+  'home.faq.q4': '¿Qué necesito para empezar a comprar casa?',
+  'home.faq.a4':
+    'El primer paso es una conversación para entender tus metas y tu presupuesto. Luego te ayudo con la preaprobación, para que sepas cuánto puedes gastar antes de ver casas y tus ofertas tengan más fuerza.',
+  'home.faq.q5': '¿Cuánto vale mi casa?',
+  'home.faq.a5':
+    'Te preparo una valoración gratis con ventas recientes de casas parecidas en tu zona. Así decidimos juntos el precio correcto para vender en buen tiempo y al mejor valor.',
+  'home.faq.q6': '¿Me puedes atender en español?',
+  'home.faq.a6':
+    'Claro. Trabajo en español y en inglés, y te explico cada documento en el idioma que prefieras.',
 };
