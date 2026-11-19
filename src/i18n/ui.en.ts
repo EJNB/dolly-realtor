@@ -345,6 +345,7 @@ export const en = {
   'home.videos.subscribe': 'Subscribe to the channel',
   'home.videos.play': 'Play: {title}',
   'home.videos.spanish': 'In Spanish',
+  'home.awards.more': 'See all',
 } as const;
 
 export type UiKey = keyof typeof en;

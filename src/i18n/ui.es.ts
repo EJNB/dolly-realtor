@@ -349,4 +349,5 @@ export const es: Record<UiKey, string> = {
   'home.videos.subscribe': 'Suscríbete al canal',
   'home.videos.play': 'Reproducir: {title}',
   'home.videos.spanish': 'En español',
+  'home.awards.more': 'Ver todos',
 };
