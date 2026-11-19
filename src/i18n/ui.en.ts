@@ -226,6 +226,20 @@ export const en = {
   'contactPage.offices.state.kentucky': 'Kentucky',
   'seo.home': 'Home',
   'seo.jobTitle': 'Real Estate Broker, REALTOR® and Mortgage Loan Originator',
+  'home.hero.eyebrow': 'Real estate & mortgages in Florida and Kentucky',
+  'home.hero.titleLead': 'The perfect home',
+  'home.hero.titleEmphasis': 'for the life you dream of.',
+  'home.hero.point1': 'An expert who is always there for you',
+  'home.hero.point2': 'Real estate and mortgages with one person',
+  'home.hero.point3': 'Service in Spanish and English',
+  'home.hero.buy': 'Buy with me',
+  'home.hero.sell': 'Sell with me',
+  'home.hero.vip': 'Join the VIP property list',
+  'home.hero.trustLead': 'Happy families',
+  'home.hero.trustBody': 'already in their new home',
+  'home.hero.stat.experience': 'Years of experience',
+  'home.hero.stat.markets': 'Cities in FL and KY',
+  'home.hero.stat.awards': 'Awards',
 } as const;
 
 export type UiKey = keyof typeof en;

@@ -229,4 +229,18 @@ export const es: Record<UiKey, string> = {
   'seo.home': 'Inicio',
   'seo.jobTitle':
     'Broker de bienes raíces, REALTOR® y originadora de préstamos hipotecarios',
+  'home.hero.eyebrow': 'Bienes raíces e hipotecas en Florida y Kentucky',
+  'home.hero.titleLead': 'El hogar perfecto',
+  'home.hero.titleEmphasis': 'para la vida que sueñas.',
+  'home.hero.point1': 'Una experta siempre disponible',
+  'home.hero.point2': 'Bienes raíces e hipotecas con una sola persona',
+  'home.hero.point3': 'Atención en español y en inglés',
+  'home.hero.buy': 'Compra conmigo',
+  'home.hero.sell': 'Vende conmigo',
+  'home.hero.vip': 'Únete a la lista VIP de propiedades',
+  'home.hero.trustLead': 'Familias felices',
+  'home.hero.trustBody': 'que ya están en su nuevo hogar',
+  'home.hero.stat.experience': 'Años de experiencia',
+  'home.hero.stat.markets': 'Ciudades en FL y KY',
+  'home.hero.stat.awards': 'Reconocimientos',
 };
