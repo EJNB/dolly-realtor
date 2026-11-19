@@ -299,4 +299,18 @@ export const es: Record<UiKey, string> = {
     '{name} con chaqueta blanca y lentes de sol, trabajando en su laptop',
   'home.services.luxury.photoAlt':
     '{name} con vestido rosado en su oficina, frente a una pared negra con molduras doradas',
+  'home.markets.badge': 'Dónde trabajo',
+  'home.markets.title': 'Seis ciudades, dos estados, la misma atención.',
+  'home.markets.description':
+    'Conozco cada mercado de cerca: sus barrios, sus precios y lo que hace especial vivir ahí.',
+  'home.markets.office': 'Oficina',
+  'home.markets.cta': 'Hablemos de {city}',
+  'home.markets.city.tampa': 'Tampa y Brandon, donde está mi oficina principal',
+  'home.markets.city.miami': 'Vida de ciudad, playa e inversión internacional',
+  'home.markets.city.jacksonville':
+    'Espacio, playas y comunidades en el norte de Florida',
+  'home.markets.city.orlando': 'Familias, crecimiento y casas para invertir',
+  'home.markets.city.sarasota': 'La Costa del Golfo, con calma y estilo',
+  'home.markets.city.louisville':
+    'Donde empezó todo, con mi oficina de Kentucky',
 };

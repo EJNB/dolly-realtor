@@ -296,6 +296,19 @@ export const en = {
     '{name} in a white jacket and sunglasses, working on her laptop',
   'home.services.luxury.photoAlt':
     '{name} in a pink dress in her office, in front of a black wall with gold moldings',
+  'home.markets.badge': 'Where I work',
+  'home.markets.title': 'Six cities, two states, the same care.',
+  'home.markets.description':
+    'I know each market up close: its neighborhoods, its prices and what makes living there special.',
+  'home.markets.office': 'Office',
+  'home.markets.cta': "Let's talk about {city}",
+  'home.markets.city.tampa': 'Tampa and Brandon, home of my main office',
+  'home.markets.city.miami': 'City life, beaches and international investment',
+  'home.markets.city.jacksonville':
+    'Space, beaches and communities in North Florida',
+  'home.markets.city.orlando': 'Families, growth and investment homes',
+  'home.markets.city.sarasota': 'The Gulf Coast, calm and stylish',
+  'home.markets.city.louisville': 'Where it all began, with my Kentucky office',
 } as const;
 
 export type UiKey = keyof typeof en;
