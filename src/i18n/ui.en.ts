@@ -309,6 +309,17 @@ export const en = {
   'home.markets.city.orlando': 'Families, growth and investment homes',
   'home.markets.city.sarasota': 'The Gulf Coast, calm and stylish',
   'home.markets.city.louisville': 'Where it all began, with my Kentucky office',
+  'home.process.step': 'Step {n} of {total}',
+  'home.process.stepShort': 'Step {n}',
+  'home.process.listen.photoAlt':
+    '{name} seated in her office, in a pink dress',
+  'home.process.strategy.photoAlt': '{name} smiles with her laptop in hand',
+  'home.process.financing.photoAlt':
+    'Clients sign their loan documents at the closing table',
+  'home.process.negotiate.photoAlt':
+    'Clients of {name} with a "Sold by Dolly" sign',
+  'home.process.keys.photoAlt':
+    'Clients of {name} celebrate their closing next to a neon "Closed" sign',
 } as const;
 
 export type UiKey = keyof typeof en;

@@ -313,4 +313,15 @@ export const es: Record<UiKey, string> = {
   'home.markets.city.sarasota': 'La Costa del Golfo, con calma y estilo',
   'home.markets.city.louisville':
     'Donde empezó todo, con mi oficina de Kentucky',
+  'home.process.step': 'Paso {n} de {total}',
+  'home.process.stepShort': 'Paso {n}',
+  'home.process.listen.photoAlt':
+    '{name} sentada en su oficina, con vestido rosado',
+  'home.process.strategy.photoAlt': '{name} sonríe con su laptop en la mano',
+  'home.process.financing.photoAlt':
+    'Clientes firman los documentos de su préstamo en la mesa de cierre',
+  'home.process.negotiate.photoAlt':
+    'Clientes de {name} con un letrero de "Sold by Dolly"',
+  'home.process.keys.photoAlt':
+    'Clientes de {name} celebran su cierre junto a un letrero de neón de "Closed"',
 };
