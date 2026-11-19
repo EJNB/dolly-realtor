@@ -3,7 +3,6 @@ import type { LucideIcon } from 'lucide-react';
 
 import ResponsivePicture from '@/components/elements/responsive-picture';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { routePath } from '@/data/routes';
 import { site } from '@/data/site';
 import { t, type Lang, type UiKey } from '@/i18n';
@@ -53,33 +52,39 @@ function HomeIntro({ lang, photo }: { lang: Lang; photo: ResponsivePhoto }) {
         </div>
 
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_2.6fr] md:gap-16">
-          <div className="bg-navy-gradient relative flex flex-col overflow-hidden rounded-xl text-white">
-            <div className="relative aspect-[4/3]">
-              <ResponsivePicture
-                photo={photo}
-                sizes="(min-width: 768px) 28vw, 100vw"
-              />
-              <div className="from-dt-navy via-dt-navy/30 absolute inset-0 bg-linear-to-t to-transparent" />
-            </div>
-            <div className="space-y-6 p-6">
+          {/* Her photo fills the card; a soft navy rises only through the
+              bottom third, under the text. */}
+          <div className="relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-xl text-white md:aspect-auto md:min-h-[26rem]">
+            <ResponsivePicture
+              photo={photo}
+              sizes="(min-width: 768px) 28vw, 100vw"
+              className="-z-10"
+            />
+            <div
+              aria-hidden
+              className="from-dt-navy/70 via-dt-navy/40 absolute inset-0 -z-10 bg-linear-to-t via-15% to-transparent to-32%"
+            />
+            <div
+              aria-hidden
+              className="from-dt-navy/40 absolute inset-0 -z-10 bg-linear-to-t to-transparent to-50%"
+            />
+            <div className="flex items-end justify-between gap-4 p-5 md:p-6">
               <div>
-                <p className="text-gold-gradient text-lg font-medium">
+                <p className="text-gold-gradient text-base leading-snug font-medium md:text-lg">
                   {t(lang, 'home.intro.cardTitle')}
                 </p>
-                <p className="text-dt-silver mt-1 text-sm">
+                <p className="text-dt-silver-bright mt-1 text-sm">
                   {t(lang, 'about.story.licensed')}
                 </p>
               </div>
-              <Button
-                asChild
-                size="lg"
-                className="text-dt-navy w-full bg-[image:var(--dt-gold-gradient)] hover:brightness-105"
+              <a
+                href="#testimonials"
+                aria-label={t(lang, 'home.intro.cardCta')}
+                title={t(lang, 'home.intro.cardCta')}
+                className="text-dt-navy grid size-11 shrink-0 place-items-center rounded-full bg-[image:var(--dt-gold-gradient)] transition hover:brightness-105"
               >
-                <a href="#testimonials">
-                  {t(lang, 'home.intro.cardCta')}
-                  <MoveUpRight className="size-4" strokeWidth={1.5} />
-                </a>
-              </Button>
+                <MoveUpRight aria-hidden className="size-4" strokeWidth={1.5} />
+              </a>
             </div>
           </div>
 
