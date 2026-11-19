@@ -229,6 +229,9 @@ export const es: Record<UiKey, string> = {
   'seo.home': 'Inicio',
   'seo.jobTitle':
     'Broker de bienes raíces, REALTOR® y originadora de préstamos hipotecarios',
+  'home.meta.title': '{name} | REALTOR® e hipotecas en Tampa y Louisville',
+  'home.meta.description':
+    'Compra, vende o financia tu casa en Florida y Kentucky con {name}, broker, REALTOR® y originadora hipotecaria. Atención bilingüe en Tampa y Louisville.',
   'home.hero.eyebrow': 'Bienes raíces e hipotecas en Florida y Kentucky',
   'home.hero.titleLead': 'El hogar perfecto',
   'home.hero.titleEmphasis': 'para la vida que sueñas.',

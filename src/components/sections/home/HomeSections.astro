@@ -1,0 +1,180 @@
+---
+// Optimizes every Home photo with astro:assets and renders the sections in order.
+// Backgrounds: navy hero, then white and ivory alternating (as on /nosotros/).
+import type { ImageMetadata } from 'astro';
+
+import AboutContact from '@/components/sections/about-page/contact';
+import HomeAwardsStrip from '@/components/sections/home/awards-strip';
+import HomeFaq from '@/components/sections/home/faq';
+import HomeHero from '@/components/sections/home/hero';
+import HomeIntro from '@/components/sections/home/intro';
+import HomeMarkets from '@/components/sections/home/markets';
+import HomeProcess, { type StepKey } from '@/components/sections/home/process';
+import HomeServices, {
+  type ServiceKey,
+} from '@/components/sections/home/services';
+import HomeTestimonials, {
+  type Scene,
+} from '@/components/sections/home/testimonials';
+import HomeVideos, { type VideoItem } from '@/components/sections/home/videos';
+import { awards } from '@/data/awards';
+import { site } from '@/data/site';
+import { videos } from '@/data/videos';
+import { t, type Lang, type UiKey } from '@/i18n';
+import { responsivePhoto, type ResponsivePhoto } from '@/lib/photos';
+import dolly4 from '@/assets/about/dolly-4.webp';
+import dolly5 from '@/assets/about/dolly-5.webp';
+import dolly16 from '@/assets/about/dolly-16.webp';
+import dolly17 from '@/assets/about/dolly-17.webp';
+import dolly18 from '@/assets/about/dolly-18.webp';
+import dolly22 from '@/assets/about/dolly-22.webp';
+// 16:9 version of dolly-6.webp: the wall extended to the left for the hero.
+import heroWide from '@/assets/home/dolly-torres-office-hero.webp';
+import closedCelebration from '@/assets/home/dolly-torres-clients-closed-celebration.webp';
+import closingAcuityTitle from '@/assets/home/dolly-torres-clients-closing-acuity-title.webp';
+import closingDay from '@/assets/home/dolly-torres-clients-closing-day.webp';
+import closingTitleOffice from '@/assets/home/dolly-torres-clients-closing-title-office.webp';
+import familyNewHome from '@/assets/home/dolly-torres-clients-family-new-home.webp';
+import firstHomeSign from '@/assets/home/dolly-torres-clients-first-home-sign.webp';
+import homeSweetHome from '@/assets/home/dolly-torres-clients-home-sweet-home.webp';
+import newHomeFront from '@/assets/home/dolly-torres-clients-new-home-front.webp';
+import ourFirstHome from '@/assets/home/dolly-torres-clients-our-first-home.webp';
+import soldSign from '@/assets/home/dolly-torres-clients-sold-sign.webp';
+import mortgageSigning from '@/assets/home/dolly-torres-mortgage-closing-signing.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const fill = (key: UiKey) => t(lang, key).replaceAll('{name}', site.name);
+const wide = [640, 960, 1280, 1600, 2000];
+
+// Hero: Dolly's portrait, plus four client faces for the trust strip.
+const [heroPhoto, ...clients] = await Promise.all([
+  responsivePhoto(heroWide, {
+    alt: fill('about.mission.photoAlt'),
+    position: '68% 30%',
+    widths: [960, 1280, 1920, 2560, 3840],
+  }),
+  ...[firstHomeSign, homeSweetHome, ourFirstHome, soldSign].map((src) =>
+    responsivePhoto(src, { alt: '', widths: [96] }),
+  ),
+]);
+
+const introPhoto = await responsivePhoto(dolly18, {
+  alt: fill('about.stats.photo18.alt'),
+  position: '50% 18%',
+  widths: [480, 800],
+});
+
+// [photo, object-position] per service and per process step.
+const serviceSources: Record<ServiceKey, [ImageMetadata, string]> = {
+  buy: [firstHomeSign, '50% 50%'],
+  sell: [soldSign, '50% 45%'],
+  valuation: [dolly22, '50% 20%'],
+  mortgage: [dolly16, '50% 30%'],
+  luxury: [dolly5, '50% 25%'],
+};
+const stepSources: Record<StepKey, [ImageMetadata, string]> = {
+  listen: [dolly4, '50% 28%'],
+  strategy: [dolly17, '50% 25%'],
+  financing: [mortgageSigning, '50% 50%'],
+  negotiate: [closingDay, '50% 30%'],
+  keys: [closedCelebration, '50% 55%'],
+};
+
+async function photoMap<K extends string>(
+  sources: Record<K, [ImageMetadata, string]>,
+  altKey: (key: K) => UiKey,
+  widths: number[],
+): Promise<Record<K, ResponsivePhoto>> {
+  const keys = Object.keys(sources) as K[];
+  const photos = await Promise.all(
+    keys.map((key) => {
+      const [src, position] = sources[key];
+      return responsivePhoto(src, { alt: fill(altKey(key)), position, widths });
+    }),
+  );
+  return Object.fromEntries(keys.map((key, i) => [key, photos[i]])) as Record<
+    K,
+    ResponsivePhoto
+  >;
+}
+
+const servicePhotos = await photoMap(
+  serviceSources,
+  (key) => `home.services.${key}.photoAlt` as UiKey,
+  [480, 800, 1200],
+);
+const stepPhotos = await photoMap(
+  stepSources,
+  (key) => `home.process.${key}.photoAlt` as UiKey,
+  wide,
+);
+
+// Closing-day photos for the testimonials wall.
+const sceneSources: [ImageMetadata, UiKey, string][] = [
+  [ourFirstHome, 'home.testimonials.scene.firstHome', '50% 40%'],
+  [homeSweetHome, 'home.testimonials.scene.homeSweetHome', '50% 50%'],
+  [newHomeFront, 'home.testimonials.scene.newHome', '60% 60%'],
+  [closingTitleOffice, 'home.testimonials.scene.titleOffice', '50% 35%'],
+  [familyNewHome, 'home.testimonials.scene.family', '50% 35%'],
+  [closingAcuityTitle, 'home.testimonials.scene.closingDay', '50% 35%'],
+];
+const scenes: Scene[] = await Promise.all(
+  sceneSources.map(async ([src, captionKey, position]) => {
+    const caption = t(lang, captionKey);
+    const alt = fill('home.testimonials.sceneAlt').replace(
+      '{caption}',
+      caption,
+    );
+    return {
+      caption,
+      photo: await responsivePhoto(src, {
+        alt,
+        position,
+        widths: [320, 480, 640],
+      }),
+    };
+  }),
+);
+
+const videoItems: VideoItem[] = await Promise.all(
+  videos.map(async ({ youtubeId, title, thumbnail }) => ({
+    youtubeId,
+    title: title[lang],
+    thumbnail: await responsivePhoto(thumbnail, {
+      alt: title[lang],
+      widths: [480, 800],
+    }),
+  })),
+);
+
+const awardLogos = await Promise.all(
+  awards
+    .filter((award) => award.logo)
+    .map((award) =>
+      responsivePhoto(award.logo!, {
+        alt: t(lang, 'about.awards.logoAlt')
+          .replace('{name}', site.name)
+          .replace('{title}', award.title[lang])
+          .replace('{org}', award.org ?? '')
+          .replace('{year}', String(award.year)),
+        widths: [240, 420],
+      }),
+    ),
+);
+---
+
+<HomeHero lang={lang} photo={heroPhoto} clients={clients} client:load />
+<HomeIntro lang={lang} photo={introPhoto} />
+<HomeServices lang={lang} photos={servicePhotos} client:visible />
+<HomeMarkets lang={lang} />
+<HomeProcess lang={lang} photos={stepPhotos} client:visible />
+<HomeTestimonials lang={lang} scenes={scenes} client:visible />
+<HomeVideos lang={lang} videos={videoItems} client:visible />
+<HomeAwardsStrip lang={lang} logos={awardLogos} />
+<HomeFaq lang={lang} client:visible />
+<AboutContact lang={lang} client:visible />

@@ -226,6 +226,9 @@ export const en = {
   'contactPage.offices.state.kentucky': 'Kentucky',
   'seo.home': 'Home',
   'seo.jobTitle': 'Real Estate Broker, REALTOR® and Mortgage Loan Originator',
+  'home.meta.title': '{name} | REALTOR® & Mortgages in Tampa and Louisville',
+  'home.meta.description':
+    'Buy, sell or finance your home in Florida and Kentucky with {name}, broker, REALTOR® and mortgage loan originator. Bilingual service in Tampa and Louisville.',
   'home.hero.eyebrow': 'Real estate & mortgages in Florida and Kentucky',
   'home.hero.titleLead': 'The perfect home',
   'home.hero.titleEmphasis': 'for the life you dream of.',

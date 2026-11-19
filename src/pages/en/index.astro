@@ -1,0 +1,59 @@
+---
+import HomeSections from '@/components/sections/home/HomeSections.astro';
+import { homeFaqs } from '@/components/sections/home/faq';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import aboutOg from '@/assets/og/dolly-torres-about-og.jpg';
+import {
+  alternatesFor,
+  fillSite,
+  graph,
+  mortgageSchema,
+  officeSchema,
+  ogImage,
+  personSchema,
+} from '@/lib/seo';
+
+const lang: Lang = 'en';
+
+// The page shares the brand image (default og-image.jpg); Dolly's portrait
+// still goes in the Person entity.
+const portrait = await ogImage(
+  aboutOg,
+  fillSite(t(lang, 'about.mission.photoAlt')),
+);
+const person = personSchema(lang, portrait.url);
+const jsonLd = graph(
+  {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    inLanguage: ['es', 'en'],
+    publisher: { '@id': person['@id'] },
+  },
+  person,
+  ...site.contact.offices.map((office) => officeSchema(lang, office)),
+  mortgageSchema(),
+  {
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: homeFaqs(lang).map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+);
+---
+
+<DefaultLayout
+  title={fillSite(t(lang, 'home.meta.title'))}
+  description={fillSite(t(lang, 'home.meta.description'))}
+  lang={lang}
+  alternates={alternatesFor('home')}
+  jsonLd={jsonLd}
+>
+  <HomeSections lang={lang} />
+</DefaultLayout>
