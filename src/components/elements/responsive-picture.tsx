@@ -7,11 +7,14 @@ function ResponsivePicture({
   sizes,
   className,
   decorative = false,
+  eager = false,
 }: {
   photo: ResponsivePhoto;
   sizes: string;
   className?: string;
   decorative?: boolean;
+  // Above-the-fold photos (the LCP image) load right away.
+  eager?: boolean;
 }) {
   return (
     <picture>
@@ -20,7 +23,8 @@ function ResponsivePicture({
       <img
         src={photo.fallback}
         alt={decorative ? '' : photo.alt}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : undefined}
         decoding="async"
         style={{ objectPosition: photo.position }}
         className={cn('absolute inset-0 size-full object-cover', className)}
