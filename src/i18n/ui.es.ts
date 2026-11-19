@@ -263,4 +263,40 @@ export const es: Record<UiKey, string> = {
   'home.intro.mortgage.point1': 'Preaprobación',
   'home.intro.mortgage.point2': 'Préstamos para comprar y refinanciar',
   'home.intro.mortgage.point3': 'Conventional, FHA, VA, USDA, Jumbo y Non-QM',
+  'home.services.badge': 'Servicios',
+  'home.services.titleLead': 'Todo lo que necesitas para',
+  'home.services.titleAccent': 'comprar, vender y financiar',
+  'home.services.titleTail': 'tu casa.',
+  'home.services.description':
+    'Cinco formas en que te acompaño, con la misma atención personal de principio a fin.',
+  'home.services.listLabel': 'Servicios',
+  'home.services.hint': 'Pasa el cursor para ver. Haz clic para elegir.',
+  'home.services.hintMobile': 'Toca para elegir.',
+  'home.services.selected': 'Seleccionado',
+  'home.services.more': 'Más sobre {service}',
+  'home.services.buy.title': 'Comprar casa',
+  'home.services.buy.summary':
+    'De tu primera casa a tu próxima inversión: busco, negocio y te acompaño hasta el cierre.',
+  'home.services.sell.title': 'Vender tu casa',
+  'home.services.sell.summary':
+    'Precio correcto, presentación impecable y marketing pensado para vender al mejor valor.',
+  'home.services.valuation.title': 'Valoración gratis',
+  'home.services.valuation.summary':
+    '¿Cuánto vale tu casa hoy? Te preparo un análisis con ventas recientes de tu zona, sin compromiso.',
+  'home.services.mortgage.title': 'Hipotecas',
+  'home.services.mortgage.summary':
+    'Preaprobación, compra y refinanciamiento a través de {mortgage}, NMLS {nmls}.',
+  'home.services.luxury.title': 'Luxury Collection',
+  'home.services.luxury.summary':
+    'Para influencers, artistas, profesionales, políticos e inversionistas internacionales, con total discreción.',
+  'home.services.buy.photoAlt':
+    'Clientes de {name} sostienen un letrero de "Nuestra primera casa"',
+  'home.services.sell.photoAlt':
+    'Clientes de {name} celebran la venta de su casa con un letrero de "Sold"',
+  'home.services.valuation.photoAlt':
+    '{name} sonríe y señala hacia arriba con un lápiz, con una tablet en la mano',
+  'home.services.mortgage.photoAlt':
+    '{name} con chaqueta blanca y lentes de sol, trabajando en su laptop',
+  'home.services.luxury.photoAlt':
+    '{name} con vestido rosado en su oficina, frente a una pared negra con molduras doradas',
 };

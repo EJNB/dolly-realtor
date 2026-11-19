@@ -260,6 +260,42 @@ export const en = {
   'home.intro.mortgage.point1': 'Pre-approval',
   'home.intro.mortgage.point2': 'Purchase and refinance loans',
   'home.intro.mortgage.point3': 'Conventional, FHA, VA, USDA, Jumbo and Non-QM',
+  'home.services.badge': 'Services',
+  'home.services.titleLead': 'Everything you need to',
+  'home.services.titleAccent': 'buy, sell and finance',
+  'home.services.titleTail': 'your home.',
+  'home.services.description':
+    'Five ways I can help, with the same personal attention from start to finish.',
+  'home.services.listLabel': 'Services',
+  'home.services.hint': 'Hover to preview. Click to select.',
+  'home.services.hintMobile': 'Tap to select.',
+  'home.services.selected': 'Selected',
+  'home.services.more': 'More about {service}',
+  'home.services.buy.title': 'Buy a home',
+  'home.services.buy.summary':
+    'From your first home to your next investment: I search, negotiate and stay with you until closing.',
+  'home.services.sell.title': 'Sell your home',
+  'home.services.sell.summary':
+    'The right price, a polished presentation and marketing built to sell for the best value.',
+  'home.services.valuation.title': 'Free home valuation',
+  'home.services.valuation.summary':
+    'What is your home worth today? I prepare an analysis with recent sales in your area, with no obligation.',
+  'home.services.mortgage.title': 'Mortgages',
+  'home.services.mortgage.summary':
+    'Pre-approval, purchase loans and refinancing through {mortgage}, NMLS {nmls}.',
+  'home.services.luxury.title': 'Luxury Collection',
+  'home.services.luxury.summary':
+    'For influencers, artists, professionals, public figures and international investors, with complete discretion.',
+  'home.services.buy.photoAlt':
+    'Clients of {name} hold an "Our first home" sign',
+  'home.services.sell.photoAlt':
+    'Clients of {name} celebrate their home sale with a "Sold" sign',
+  'home.services.valuation.photoAlt':
+    '{name} smiles and points up with a stylus, holding a tablet',
+  'home.services.mortgage.photoAlt':
+    '{name} in a white jacket and sunglasses, working on her laptop',
+  'home.services.luxury.photoAlt':
+    '{name} in a pink dress in her office, in front of a black wall with gold moldings',
 } as const;
 
 export type UiKey = keyof typeof en;
