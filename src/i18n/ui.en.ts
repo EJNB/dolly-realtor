@@ -422,6 +422,14 @@ export const en = {
   'home.faq.q6': 'Can you work with me in Spanish?',
   'home.faq.a6':
     'Of course. I work in Spanish and English, and I explain every document in the language you prefer.',
+  'mortgage.cta.preApproval': 'Start your pre-approval',
+  'mortgage.wire.title': 'Protect your money from wire fraud',
+  'mortgage.wire.body':
+    'Before you send money for closing, confirm the wire instructions by phone, using a number you already know. Never rely on an email alone.',
+  'mortgage.wire.link': 'Read the full notice',
+  'mortgage.disclaimer':
+    'This information is educational. It is not an offer or a commitment to lend. All loans are subject to credit approval and program guidelines. Rates and terms may change without notice.',
+  'mortgage.equalHousingLender': 'Equal Housing Lender',
 } as const;
 
 export type UiKey = keyof typeof en;

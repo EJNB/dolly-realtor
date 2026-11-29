@@ -1,0 +1,109 @@
+---
+// Closing block for every mortgage page: a next-step CTA, the wire fraud
+// notice and the Torres & Co. Lending licensing line (both NMLS numbers).
+import { MoveUpRight, ShieldAlert } from 'lucide-react';
+
+import EqualHousingIcon from '@/components/icons/EqualHousingIcon.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { getLegalDocs, legalPath } from '@/lib/legal';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  body: string;
+}
+
+const { lang, title, body } = Astro.props;
+const { mortgage } = site.licenses;
+
+// TODO(es): Spanish legal pages are not built yet; fall back to English.
+const legalLang: Lang = (await getLegalDocs(lang)).length > 0 ? lang : 'en';
+
+// shadcn's Button can't wrap a link from .astro (asChild needs a React
+// child), so the links take its classes directly.
+const goldButton = cn(
+  buttonVariants({ size: 'lg' }),
+  'text-dt-navy bg-[image:var(--dt-gold-gradient)] hover:brightness-105',
+);
+const outlineButton = cn(
+  buttonVariants({ size: 'lg', variant: 'outline' }),
+  'border-dt-navy/25 text-dt-navy hover:border-dt-navy/50 bg-white',
+);
+---
+
+<section class="pb-16 md:pb-20 lg:pb-28">
+  <div class="container grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <div
+      class="border-dt-silver/70 flex flex-col justify-between gap-8 rounded-xl border bg-white p-8 md:p-10"
+    >
+      <div>
+        <h2 class="text-dt-navy text-2xl font-light tracking-tight md:text-3xl">
+          {title}
+        </h2>
+        <p class="text-dt-graphite mt-4 max-w-xl text-base">{body}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href={routePath('preApproval', lang)} class={goldButton}>
+          {t(lang, 'mortgage.cta.preApproval')}
+          <MoveUpRight className="size-4" strokeWidth={1.5} />
+        </a>
+        <a href={routePath('consultation', lang)} class={outlineButton}>
+          {t(lang, 'nav.cta')}
+        </a>
+      </div>
+    </div>
+
+    <aside
+      aria-labelledby="wire-fraud-title"
+      class="border-dt-gold/60 flex flex-col gap-4 rounded-xl border bg-white p-8 md:p-10"
+    >
+      <ShieldAlert
+        aria-hidden="true"
+        className="text-dt-gold-text size-7"
+        strokeWidth={1.5}
+      />
+      <h2
+        id="wire-fraud-title"
+        class="text-dt-navy text-xl font-normal tracking-tight"
+      >
+        {t(lang, 'mortgage.wire.title')}
+      </h2>
+      <p class="text-dt-graphite text-sm leading-relaxed">
+        {t(lang, 'mortgage.wire.body')}
+      </p>
+      <a
+        href={legalPath('wire-fraud-warning', legalLang)}
+        class="text-dt-gold-text inline-flex items-center gap-2 text-sm hover:underline"
+      >
+        {t(lang, 'mortgage.wire.link')}
+        <MoveUpRight aria-hidden="true" className="size-3.5" />
+      </a>
+    </aside>
+  </div>
+
+  <div class="container mt-10">
+    <div
+      class="border-dt-silver text-dt-graphite flex flex-col gap-3 border-t pt-6 text-xs leading-relaxed"
+    >
+      <p>
+        <span class="text-dt-navy font-medium">{mortgage.company}</span>
+        · {t(lang, 'license.originatorNmls')}
+        {mortgage.originatorNmls} · {t(lang, 'license.companyNmls')}
+        {mortgage.companyNmls} · {t(lang, 'license.mortgageStates')}
+        {mortgage.states.join(', ')}
+      </p>
+      <p>
+        {t(lang, 'mortgage.disclaimer')}
+        {t(lang, 'license.mortgageNote')}
+      </p>
+      <p class="text-dt-navy inline-flex items-center gap-2">
+        <EqualHousingIcon class="size-6" />
+        {t(lang, 'mortgage.equalHousingLender')}
+      </p>
+    </div>
+  </div>
+</section>

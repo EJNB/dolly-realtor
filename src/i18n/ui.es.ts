@@ -426,4 +426,12 @@ export const es: Record<UiKey, string> = {
   'home.faq.q6': '¿Me puedes atender en español?',
   'home.faq.a6':
     'Claro. Trabajo en español y en inglés, y te explico cada documento en el idioma que prefieras.',
+  'mortgage.cta.preApproval': 'Empieza tu preaprobación',
+  'mortgage.wire.title': 'Protege tu dinero del fraude electrónico',
+  'mortgage.wire.body':
+    'Antes de enviar dinero para tu cierre, confirma las instrucciones de transferencia por teléfono, con un número que ya conozcas. Nunca confíes solo en un email.',
+  'mortgage.wire.link': 'Lee el aviso completo',
+  'mortgage.disclaimer':
+    'Esta información es educativa. No es una oferta ni un compromiso de préstamo. Todos los préstamos están sujetos a aprobación de crédito y a las guías de cada programa. Las tasas y los términos pueden cambiar sin aviso.',
+  'mortgage.equalHousingLender': 'Equal Housing Lender',
 };
