@@ -1,0 +1,79 @@
+---
+// Calculators: the five tools hosted on elitekyhomes.com, each opening in a
+// new tab.
+import {
+  Calculator,
+  ChartNoAxesColumnDecreasing,
+  HandCoins,
+  Scale,
+  Wallet,
+} from 'lucide-react';
+
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import ExternalLinkCard from '@/components/mortgage/ExternalLinkCard.astro';
+import MortgagePageClosing from '@/components/mortgage/MortgagePageClosing.astro';
+import { calculators, type CalculatorKey } from '@/data/calculators';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const icons: Record<CalculatorKey, typeof Calculator> = {
+  mortgage: Calculator,
+  amortization: ChartNoAxesColumnDecreasing,
+  affordability: Wallet,
+  debtToIncome: Scale,
+  saleProceeds: HandCoins,
+};
+---
+
+<div class="bg-dt-ivory">
+  <section class="hero-padding pb-0 md:pb-0 lg:pb-0">
+    <div class="container">
+      <header class="max-w-4xl">
+        <LegalEyebrow>{t(lang, 'calculators.hero.eyebrow')}</LegalEyebrow>
+        <h1
+          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
+        >
+          {t(lang, 'calculators.hero.title')}
+        </h1>
+        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
+          {t(lang, 'calculators.hero.intro')}
+        </p>
+        <p class="text-dt-graphite mt-6 text-sm">
+          {t(lang, 'calculators.externalNote')}
+        </p>
+      </header>
+    </div>
+  </section>
+
+  <section class="pt-14 pb-16 md:pt-20 md:pb-20 lg:pb-28">
+    <div class="container">
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          calculators.map((calculator) => (
+            <li>
+              <ExternalLinkCard
+                lang={lang}
+                href={calculator.url[lang]}
+                title={calculator.name[lang]}
+                description={calculator.description[lang]}
+                cta={t(lang, 'calculators.card.cta')}
+                icon={icons[calculator.key]}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <MortgagePageClosing
+    lang={lang}
+    title={t(lang, 'calculators.cta.title')}
+    body={t(lang, 'calculators.cta.body')}
+  />
+</div>

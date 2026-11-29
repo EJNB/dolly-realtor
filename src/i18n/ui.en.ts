@@ -446,6 +446,19 @@ export const en = {
   'mortgage.disclaimer':
     'This information is educational. It is not an offer or a commitment to lend. All loans are subject to credit approval and program guidelines. Rates and terms may change without notice.',
   'mortgage.equalHousingLender': 'Equal Housing Lender',
+  'calculators.meta.title': 'Mortgage Calculators | {name}',
+  'calculators.meta.description':
+    'Free calculators to estimate your mortgage payment, amortization, how much home you can afford, your debt-to-income ratio and what you keep when you sell.',
+  'calculators.hero.eyebrow': 'Mortgages · Tools',
+  'calculators.hero.title': 'Calculators',
+  'calculators.hero.intro':
+    'Run your numbers before you buy, refinance or sell. These calculators give you a quick estimate of your payment, your budget and your proceeds.',
+  'calculators.externalNote':
+    'Each calculator opens in a new tab on elitekyhomes.com.',
+  'calculators.card.cta': 'Open calculator',
+  'calculators.cta.title': 'Want a number made for you?',
+  'calculators.cta.body':
+    'A calculator gives you a general idea. A pre-approval reviews your credit, income and debts to show how much you could borrow.',
 } as const;
 
 export type UiKey = keyof typeof en;

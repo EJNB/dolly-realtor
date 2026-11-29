@@ -1,0 +1,52 @@
+---
+import CalculatorsPage from '@/components/sections/calculators/CalculatorsPage.astro';
+import { calculators } from '@/data/calculators';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  mortgageSchema,
+} from '@/lib/seo';
+
+const lang: Lang = 'en';
+
+const pageTitle = fillSite(t(lang, 'calculators.meta.title'));
+const jsonLd = graph(
+  {
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: new URL(routePath('calculators', lang), site.url).href,
+    inLanguage: lang,
+    about: { '@id': mortgageSchema()['@id'] },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: calculators.map((calculator, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: calculator.name[lang],
+        url: calculator.url[lang],
+      })),
+    },
+  },
+  mortgageSchema(),
+  breadcrumbSchema(lang, {
+    name: t(lang, 'calculators.hero.title'),
+    route: 'calculators',
+  }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={t(lang, 'calculators.meta.description')}
+  lang={lang}
+  alternates={alternatesFor('calculators')}
+  jsonLd={jsonLd}
+>
+  <CalculatorsPage lang={lang} />
+</DefaultLayout>

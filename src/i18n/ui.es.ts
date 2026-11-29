@@ -450,4 +450,17 @@ export const es: Record<UiKey, string> = {
   'mortgage.disclaimer':
     'Esta información es educativa. No es una oferta ni un compromiso de préstamo. Todos los préstamos están sujetos a aprobación de crédito y a las guías de cada programa. Las tasas y los términos pueden cambiar sin aviso.',
   'mortgage.equalHousingLender': 'Equal Housing Lender',
+  'calculators.meta.title': 'Calculadoras de hipoteca | {name}',
+  'calculators.meta.description':
+    'Calculadoras gratis para estimar tu pago de hipoteca, la amortización, cuánta casa puedes pagar, tu relación deuda-ingreso y lo que te queda al vender tu casa.',
+  'calculators.hero.eyebrow': 'Hipotecas · Herramientas',
+  'calculators.hero.title': 'Calculadoras',
+  'calculators.hero.intro':
+    'Haz tus números antes de comprar, refinanciar o vender. Estas calculadoras te dan una estimación rápida de tu pago, tu presupuesto y tus ganancias.',
+  'calculators.externalNote':
+    'Cada calculadora se abre en una pestaña nueva, en elitekyhomes.com.',
+  'calculators.card.cta': 'Abrir calculadora',
+  'calculators.cta.title': '¿Quieres una cifra hecha a tu medida?',
+  'calculators.cta.body':
+    'Una calculadora te da una idea general. Una preaprobación revisa tu crédito, tus ingresos y tus deudas para mostrarte cuánto podrías pedir prestado.',
 };
