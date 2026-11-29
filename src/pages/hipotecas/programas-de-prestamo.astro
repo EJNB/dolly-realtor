@@ -1,0 +1,55 @@
+---
+import LoanProgramsPage from '@/components/sections/loan-programs/LoanProgramsPage.astro';
+import { loanProgramGroups } from '@/data/loan-programs';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  graph,
+  mortgageSchema,
+} from '@/lib/seo';
+
+const lang: Lang = 'es';
+
+const withCompany = (text: string) =>
+  text.replaceAll('{company}', site.licenses.mortgage.company);
+const pageTitle = withCompany(t(lang, 'loanPrograms.meta.title'));
+const jsonLd = graph(
+  {
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: new URL(routePath('loanPrograms', lang), site.url).href,
+    inLanguage: lang,
+    about: { '@id': mortgageSchema()['@id'] },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: loanProgramGroups
+        .flatMap((group) => group.programs)
+        .map((program, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: program.name[lang],
+          url: program.url,
+        })),
+    },
+  },
+  mortgageSchema(),
+  breadcrumbSchema(lang, {
+    name: t(lang, 'loanPrograms.hero.title'),
+    route: 'loanPrograms',
+  }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={withCompany(t(lang, 'loanPrograms.meta.description'))}
+  lang={lang}
+  alternates={alternatesFor('loanPrograms')}
+  jsonLd={jsonLd}
+>
+  <LoanProgramsPage lang={lang} />
+</DefaultLayout>

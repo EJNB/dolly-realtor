@@ -1,0 +1,131 @@
+---
+// Loan programs: every Torres & Co. Lending program grouped like
+// torresnc.com/loan-programs/, each card opening its detail page there in a
+// new tab.
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import ExternalLinkCard from '@/components/mortgage/ExternalLinkCard.astro';
+import MortgagePageClosing from '@/components/mortgage/MortgagePageClosing.astro';
+import { loanProgramGroups } from '@/data/loan-programs';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { mortgage } = site.licenses;
+const withCompany = (text: string) =>
+  text.replaceAll('{company}', mortgage.company);
+
+const programCount = loanProgramGroups.reduce(
+  (sum, group) => sum + group.programs.length,
+  0,
+);
+---
+
+<div class="bg-dt-ivory">
+  <section class="hero-padding pb-0 md:pb-0 lg:pb-0">
+    <div class="container">
+      <header class="max-w-4xl">
+        <LegalEyebrow
+          >{withCompany(t(lang, 'loanPrograms.hero.eyebrow'))}</LegalEyebrow
+        >
+        <h1
+          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
+        >
+          {t(lang, 'loanPrograms.hero.title')}
+        </h1>
+        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
+          {t(lang, 'loanPrograms.hero.intro')}
+        </p>
+        <p class="text-dt-graphite mt-6 text-sm">
+          <span class="text-dt-navy font-medium">
+            {
+              t(lang, 'loanPrograms.hero.count')
+                .replace('{programs}', String(programCount))
+                .replace('{groups}', String(loanProgramGroups.length))
+            }
+          </span>
+          · {withCompany(t(lang, 'loanPrograms.externalNote'))}
+        </p>
+      </header>
+
+      <nav aria-labelledby="loan-programs-jump" class="mt-10 md:mt-14">
+        <h2
+          id="loan-programs-jump"
+          class="text-dt-gold-text font-mono text-[0.6875rem] tracking-[0.25em] uppercase"
+        >
+          {t(lang, 'loanPrograms.jump')}
+        </h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {
+            loanProgramGroups.map((group) => (
+              <li>
+                <a
+                  href={`#${group.id}`}
+                  class="border-dt-silver/80 text-dt-navy hover:border-dt-gold focus-visible:border-dt-gold inline-flex items-center rounded-full border bg-white px-4 py-2 text-sm transition-colors"
+                >
+                  {group.title[lang]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="pt-14 pb-16 md:pt-20 md:pb-20 lg:pb-28">
+    <div class="container flex flex-col gap-16 md:gap-20">
+      {
+        loanProgramGroups.map((group) => (
+          <section
+            id={group.id}
+            aria-labelledby={`${group.id}-title`}
+            class="scroll-mt-28"
+          >
+            <div class="border-dt-silver flex flex-col gap-2 border-b pb-4 md:flex-row md:items-end md:justify-between md:gap-8">
+              <div>
+                <h2
+                  id={`${group.id}-title`}
+                  class="text-dt-navy text-2xl font-light tracking-tight md:text-3xl"
+                >
+                  {group.title[lang]}
+                </h2>
+                <p class="text-dt-graphite mt-2 max-w-2xl text-sm md:text-base">
+                  {group.summary[lang]}
+                </p>
+              </div>
+              <p class="text-dt-graphite shrink-0 font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
+                {t(lang, 'loanPrograms.programCount').replace(
+                  '{count}',
+                  String(group.programs.length),
+                )}
+              </p>
+            </div>
+            <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {group.programs.map((program) => (
+                <li>
+                  <ExternalLinkCard
+                    lang={lang}
+                    href={program.url}
+                    title={program.name[lang]}
+                    description={program.description[lang]}
+                    cta={t(lang, 'loanPrograms.card.cta')}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <MortgagePageClosing
+    lang={lang}
+    title={t(lang, 'loanPrograms.cta.title')}
+    body={t(lang, 'loanPrograms.cta.body')}
+  />
+</div>

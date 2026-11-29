@@ -422,6 +422,22 @@ export const en = {
   'home.faq.q6': 'Can you work with me in Spanish?',
   'home.faq.a6':
     'Of course. I work in Spanish and English, and I explain every document in the language you prefer.',
+  'loanPrograms.meta.title': 'Mortgage Loan Programs | {company}',
+  'loanPrograms.meta.description':
+    'Explore the loan programs offered through {company}: first-time buyer, conventional, FHA, VA, USDA, jumbo, non-QM, refinance, reverse mortgages and down payment assistance.',
+  'loanPrograms.hero.eyebrow': 'Mortgages · {company}',
+  'loanPrograms.hero.title': 'Loan programs',
+  'loanPrograms.hero.intro':
+    'Options for every stage: buying your first home, moving up, refinancing, investing or planning for retirement. Pick a category and open any program to see the full details.',
+  'loanPrograms.hero.count': '{programs} programs in {groups} categories',
+  'loanPrograms.jump': 'Categories',
+  'loanPrograms.programCount': '{count} programs',
+  'loanPrograms.card.cta': 'View program',
+  'loanPrograms.externalNote':
+    'Each program opens on torresnc.com, the {company} website.',
+  'loanPrograms.cta.title': 'Not sure which program fits you?',
+  'loanPrograms.cta.body':
+    'Tell us about your situation and we will help you compare options. The first step is usually a pre-approval, so you know your budget before you start looking.',
   'mortgage.cta.preApproval': 'Start your pre-approval',
   'mortgage.wire.title': 'Protect your money from wire fraud',
   'mortgage.wire.body':

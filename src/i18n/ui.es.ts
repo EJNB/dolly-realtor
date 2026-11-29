@@ -426,6 +426,22 @@ export const es: Record<UiKey, string> = {
   'home.faq.q6': '¿Me puedes atender en español?',
   'home.faq.a6':
     'Claro. Trabajo en español y en inglés, y te explico cada documento en el idioma que prefieras.',
+  'loanPrograms.meta.title': 'Programas de préstamo hipotecario | {company}',
+  'loanPrograms.meta.description':
+    'Conoce los programas de préstamo de {company}: primera casa, convencional, FHA, VA, USDA, Jumbo, Non-QM, refinanciamiento, hipotecas inversas y ayuda para el pago inicial.',
+  'loanPrograms.hero.eyebrow': 'Hipotecas · {company}',
+  'loanPrograms.hero.title': 'Programas de préstamo',
+  'loanPrograms.hero.intro':
+    'Opciones para cada etapa: comprar tu primera casa, mudarte a una más grande, refinanciar, invertir o planear tu retiro. Elige una categoría y abre el programa que te interesa para ver todos los detalles.',
+  'loanPrograms.hero.count': '{programs} programas en {groups} categorías',
+  'loanPrograms.jump': 'Categorías',
+  'loanPrograms.programCount': '{count} programas',
+  'loanPrograms.card.cta': 'Ver programa',
+  'loanPrograms.externalNote':
+    'Cada programa se abre en torresnc.com, el sitio de {company}.',
+  'loanPrograms.cta.title': '¿No sabes qué programa es para ti?',
+  'loanPrograms.cta.body':
+    'Cuéntanos tu situación y te ayudamos a comparar opciones. El primer paso suele ser la preaprobación: así conoces tu presupuesto antes de buscar casa.',
   'mortgage.cta.preApproval': 'Empieza tu preaprobación',
   'mortgage.wire.title': 'Protege tu dinero del fraude electrónico',
   'mortgage.wire.body':
