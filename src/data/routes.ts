@@ -8,6 +8,7 @@ export const routes = {
   about: { es: '/nosotros/', en: '/en/about/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
   buyers: { es: '/compradores/', en: '/en/buyers/' },
+  firstHome: { es: '/primera-casa/', en: '/en/first-time-buyers/' },
   sellers: { es: '/vendedores/', en: '/en/sellers/' },
   homeValuation: { es: '/valoracion-de-casa/', en: '/en/home-valuation/' },
   luxury: { es: '/luxury-collection/', en: '/en/luxury-collection/' },
@@ -36,7 +37,8 @@ export const routes = {
   guides: { es: '/guias/', en: '/en/guides/' },
   events: { es: '/eventos/', en: '/en/events/' },
   faq: { es: '/preguntas-frecuentes/', en: '/en/faq/' },
-  testimonials: { es: '/testimonios/', en: '/en/testimonials/' },
+  // Clients and testimonials share one page, on the old /clientes/ slug.
+  clients: { es: '/clientes/', en: '/en/clients/' },
   consultation: { es: '/agendar-cita/', en: '/en/book-a-consultation/' },
   vipList: { es: '/propiedades-vip/', en: '/en/vip-properties/' },
   sitemap: { es: '/mapa-del-sitio/', en: '/en/sitemap/' },
