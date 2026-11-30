@@ -530,6 +530,26 @@ export const en = {
   'nav.feature.resources.eyebrow': 'YouTube',
   'nav.feature.resources.title': 'Learn real estate in my videos.',
   'nav.feature.resources.cta': 'Watch the channel',
+  'services.meta.title':
+    'Real Estate Services in Florida and Kentucky | {name}',
+  'services.meta.description':
+    'Buying, selling, first homes, new construction, investment properties and free home valuations with {name}, in English or Spanish.',
+  'services.badge': 'Services',
+  'services.title': 'How I help.',
+  'services.intro':
+    'Buying, selling, building or investing: every service with the same close guidance, in English or Spanish.',
+  'service.highlights': 'What is included',
+  'service.advisor': 'Your advisor',
+  'service.advisorRole': 'Broker, REALTOR® and mortgage loan originator',
+  'service.formLink.buyer': 'Tell me what you need',
+  'service.formLink.seller': 'Request your free valuation',
+  'service.form.eyebrow': 'Start here',
+  'service.form.buyer.title': 'Tell me about your plan.',
+  'service.form.seller.title': 'What is your home worth today?',
+  'service.form.intro':
+    'Leave your details and I will reach out to talk about your situation, with no obligation.',
+  'service.more': 'Other services',
+  'service.viewAll': 'View all',
 } as const;
 
 export type UiKey = keyof typeof en;

@@ -1,0 +1,253 @@
+---
+// Verdict's service article: breadcrumb, header, wide photo with the MDX body
+// and a sidebar card, then a lead form and the other services.
+import { Picture } from 'astro:assets';
+import { MoveUpRight } from 'lucide-react';
+
+import BuyerLeadForm from '@/components/sections/guides/buyer-lead-form';
+import SellerLeadForm from '@/components/sections/guides/seller-lead-form';
+import { serviceIcon } from '@/components/sections/services/icons';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { goldLinkButton } from '@/lib/link-buttons';
+import { serviceHref, type ServiceEntry } from '@/lib/services';
+
+interface Props {
+  lang: Lang;
+  entry: ServiceEntry;
+  others: ServiceEntry[];
+}
+
+const { lang, entry, others } = Astro.props;
+const service = entry.data;
+const Icon = serviceIcon(service.icon);
+const groupLabel = t(
+  lang,
+  service.group === 'buy' ? 'nav.group.buy' : 'nav.group.sell',
+);
+const { mortgage } = site.licenses;
+---
+
+<div class="bg-dt-ivory">
+  <article class="hero-padding">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="text-dt-graphite flex items-center gap-2 text-sm">
+          <li>
+            <a
+              href={routePath('services', lang)}
+              class="hover:text-dt-navy transition-colors"
+            >
+              {t(lang, 'services.badge')}
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li class="text-dt-navy min-w-0 truncate" aria-current="page">
+            {service.name}
+          </li>
+        </ol>
+      </nav>
+
+      <header class="mt-10 max-w-4xl md:mt-14">
+        <div
+          class="text-dt-gold-text flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase"
+        >
+          <span
+            class="text-dt-navy grid size-9 place-items-center rounded-full bg-white"
+          >
+            <Icon className="size-4" strokeWidth={1.5} />
+          </span>
+          {groupLabel}
+        </div>
+        <h1
+          class="text-dt-navy mt-6 text-3xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-[3.5rem]"
+        >
+          {service.name}
+        </h1>
+        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
+          {service.tagline}
+        </p>
+      </header>
+
+      <div
+        class="mt-10 grid grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_22rem] lg:gap-6"
+      >
+        <div class="min-w-0">
+          <figure class="relative aspect-[16/9] overflow-hidden rounded-xl">
+            <Picture
+              src={service.image}
+              alt={service.imageAlt}
+              formats={['avif', 'webp']}
+              widths={[640, 960, 1280, 1600]}
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              loading="eager"
+              class="absolute inset-0 size-full object-cover"
+              style={`object-position: ${service.imagePosition}`}
+            />
+          </figure>
+
+          <div
+            class="prose prose-neutral md:prose-lg prose-headings:font-light prose-headings:tracking-tight prose-headings:text-dt-navy prose-p:leading-relaxed prose-p:text-dt-graphite prose-li:text-dt-graphite prose-li:marker:text-dt-gold prose-strong:font-medium prose-strong:text-dt-navy prose-a:text-dt-navy prose-a:decoration-dt-gold prose-a:underline-offset-4 prose-em:text-sm prose-em:text-dt-graphite mt-14 max-w-2xl md:mt-20"
+          >
+            <slot />
+          </div>
+        </div>
+
+        <aside class="lg:sticky lg:top-28">
+          <div class="flex flex-col gap-7 rounded-xl bg-white p-7 md:p-8">
+            <div>
+              <p class="text-dt-graphite text-xs">
+                {t(lang, 'service.highlights')}
+              </p>
+              <ul class="text-dt-navy mt-4 space-y-2 text-base">
+                {
+                  service.highlights.map((item) => (
+                    <li class="before:bg-dt-gold flex items-baseline gap-2.5 before:block before:size-1 before:shrink-0 before:rounded-full">
+                      {item}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div class="border-dt-silver/70 border-t pt-5">
+              <p class="text-dt-graphite text-xs">
+                {t(lang, 'service.advisor')}
+              </p>
+              <p class="text-dt-navy mt-2 text-base font-light">{site.name}</p>
+              <p class="text-dt-graphite mt-1 text-sm">
+                {t(lang, 'service.advisorRole')}
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <a href={routePath('consultation', lang)} class={goldLinkButton}>
+                {t(lang, 'nav.cta')}
+                <MoveUpRight className="size-4" strokeWidth={1.5} />
+              </a>
+              {
+                service.form && (
+                  <a
+                    href="#form"
+                    class="text-dt-gold-text inline-flex items-center justify-center gap-2 text-sm hover:underline"
+                  >
+                    {t(lang, `service.formLink.${service.form}`)}
+                  </a>
+                )
+              }
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  {
+    service.form && (
+      <section id="form" class="section-padding bg-card scroll-mt-20">
+        <div class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div>
+            <p class="text-dt-gold-text flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase">
+              <span aria-hidden="true" class="bg-dt-gold h-px w-8" />
+              {t(lang, 'service.form.eyebrow')}
+            </p>
+            <h2 class="text-dt-navy mt-6 text-3xl leading-tight font-light tracking-tight md:text-4xl">
+              {t(lang, `service.form.${service.form}.title`)}
+            </h2>
+            <p class="text-dt-graphite mt-5 max-w-md text-base">
+              {t(lang, 'service.form.intro')}
+            </p>
+          </div>
+          <div class="border-dt-silver/70 bg-dt-ivory rounded-xl border p-6 md:p-10">
+            {service.form === 'buyer' ? (
+              <BuyerLeadForm
+                lang={lang}
+                source={service.translationKey}
+                client:visible
+              />
+            ) : (
+              <SellerLeadForm
+                lang={lang}
+                source={service.translationKey}
+                client:visible
+              />
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    others.length > 0 && (
+      <section class="section-padding border-dt-silver/70 border-t">
+        <div class="container">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="text-dt-navy text-2xl leading-tight font-light tracking-tight md:text-3xl">
+              {t(lang, 'service.more')}
+            </h2>
+            <a
+              href={routePath('services', lang)}
+              class="group/all text-dt-graphite hover:text-dt-navy inline-flex items-center gap-2 text-sm transition-colors"
+            >
+              {t(lang, 'service.viewAll')}
+              <MoveUpRight
+                aria-hidden="true"
+                className="size-3.5 transition-transform group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5"
+              />
+            </a>
+          </div>
+
+          <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-5 lg:grid-cols-5">
+            {others.map((other) => {
+              const OtherIcon = serviceIcon(other.data.icon);
+              return (
+                <li>
+                  <a
+                    href={serviceHref(other, lang)}
+                    class="group/card flex h-full flex-col rounded-xl bg-white p-3 transition-shadow hover:shadow-md"
+                  >
+                    <div class="relative aspect-[16/10] overflow-hidden rounded-lg">
+                      <Picture
+                        src={other.data.image}
+                        alt=""
+                        formats={['avif', 'webp']}
+                        widths={[400, 640]}
+                        sizes="(min-width: 1024px) 18vw, (min-width: 640px) 50vw, 100vw"
+                        class="absolute inset-0 size-full object-cover transition duration-500 group-hover/card:scale-[1.04]"
+                        style={`object-position: ${other.data.imagePosition}`}
+                      />
+                    </div>
+                    <div class="flex flex-1 flex-col px-2 pt-5 pb-3">
+                      <span class="text-dt-navy bg-dt-ivory grid size-9 place-items-center rounded-full">
+                        <OtherIcon className="size-4" strokeWidth={1.5} />
+                      </span>
+                      <h3 class="text-dt-navy mt-4 text-lg leading-tight font-light tracking-tight">
+                        {other.data.name}
+                      </h3>
+                      <p class="text-dt-graphite mt-2 text-sm leading-snug">
+                        {other.data.tagline}
+                      </p>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    entry.data.form === 'buyer' && (
+      <p class="text-dt-graphite container pb-12 text-xs leading-relaxed">
+        {t(lang, 'nav.mortgageNote').replace('{company}', mortgage.company)}{' '}
+        {t(lang, 'license.originatorNmls')} {mortgage.originatorNmls} ·{' '}
+        {t(lang, 'license.companyNmls')} {mortgage.companyNmls}.{' '}
+        {t(lang, 'license.mortgageNote')}
+      </p>
+    )
+  }
+</div>

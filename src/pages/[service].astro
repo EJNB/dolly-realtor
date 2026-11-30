@@ -1,0 +1,77 @@
+---
+import { render } from 'astro:content';
+
+import ServiceDetail from '@/components/sections/services/ServiceDetail.astro';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import { alternatesFor, graph, personSchema } from '@/lib/seo';
+import {
+  getServices,
+  serviceHref,
+  serviceRoute,
+  serviceSlug,
+  type ServiceEntry,
+} from '@/lib/services';
+
+export async function getStaticPaths() {
+  const lang: Lang = 'es';
+  const entries = await getServices(lang);
+  return entries
+    .filter((entry) => entry.data.detailPage)
+    .map((entry) => ({
+      params: { service: serviceSlug(entry, lang) },
+      props: { entry, all: entries },
+    }));
+}
+
+interface Props {
+  entry: ServiceEntry;
+  all: ServiceEntry[];
+}
+
+const lang: Lang = 'es';
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const others = all.filter((other) => other.id !== entry.id);
+const service = entry.data;
+
+const url = (path: string) => new URL(path, site.url).href;
+const person = personSchema(lang);
+const jsonLd = graph(
+  {
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    url: url(serviceHref(entry, lang)),
+    inLanguage: lang,
+    provider: { '@id': person['@id'] },
+    areaServed: site.markets.map((city) => ({ '@type': 'City', name: city })),
+  },
+  person,
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: t(lang, 'seo.home'), item: url(routePath('home', lang)) },
+      {
+        name: t(lang, 'services.badge'),
+        item: url(routePath('services', lang)),
+      },
+      { name: service.name, item: url(serviceHref(entry, lang)) },
+    ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+  },
+);
+---
+
+<DefaultLayout
+  title={`${service.name} | ${site.name}`}
+  description={service.description}
+  lang={lang}
+  alternates={alternatesFor(serviceRoute(entry))}
+  jsonLd={jsonLd}
+>
+  <ServiceDetail lang={lang} entry={entry} others={others}>
+    <Content />
+  </ServiceDetail>
+</DefaultLayout>

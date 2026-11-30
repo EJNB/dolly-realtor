@@ -535,4 +535,24 @@ export const es: Record<UiKey, string> = {
   'nav.feature.resources.eyebrow': 'YouTube',
   'nav.feature.resources.title': 'Aprende bienes raíces en mis videos.',
   'nav.feature.resources.cta': 'Ver el canal',
+  'services.meta.title':
+    'Servicios de bienes raíces en Florida y Kentucky | {name}',
+  'services.meta.description':
+    'Compra, venta, primera casa, construcción nueva, propiedades de inversión y valoración gratis con {name}, en español o en inglés.',
+  'services.badge': 'Servicios',
+  'services.title': 'Cómo te ayudo.',
+  'services.intro':
+    'Comprar, vender, construir o invertir: cada servicio con el mismo acompañamiento cercano, en español o en inglés.',
+  'service.highlights': 'Qué incluye',
+  'service.advisor': 'Tu asesora',
+  'service.advisorRole': 'Broker, REALTOR® y originadora de préstamos',
+  'service.formLink.buyer': 'Cuéntame qué buscas',
+  'service.formLink.seller': 'Pide tu valoración gratis',
+  'service.form.eyebrow': 'Empieza aquí',
+  'service.form.buyer.title': 'Cuéntame tu plan.',
+  'service.form.seller.title': '¿Cuánto vale tu casa hoy?',
+  'service.form.intro':
+    'Déjame tus datos y te contacto para conversar sobre tu caso, sin compromiso.',
+  'service.more': 'Otros servicios',
+  'service.viewAll': 'Ver todos',
 };

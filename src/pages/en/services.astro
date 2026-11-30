@@ -1,0 +1,69 @@
+---
+import ServicesGrid from '@/components/sections/services/services-grid';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import { responsivePhoto } from '@/lib/photos';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  personSchema,
+} from '@/lib/seo';
+import { getServices, serviceHref } from '@/lib/services';
+
+const lang: Lang = 'en';
+
+const entries = await getServices(lang);
+const services = await Promise.all(
+  entries.map(async (entry) => ({
+    key: entry.data.translationKey,
+    name: entry.data.name,
+    tagline: entry.data.tagline,
+    href: serviceHref(entry, lang),
+    photo: await responsivePhoto(entry.data.image, {
+      alt: '',
+      position: entry.data.imagePosition,
+      widths: [480, 800, 1200],
+    }),
+  })),
+);
+
+const pageTitle = fillSite(t(lang, 'services.meta.title'));
+const person = personSchema(lang);
+const jsonLd = graph(
+  {
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: new URL(routePath('services', lang), site.url).href,
+    inLanguage: lang,
+    about: { '@id': person['@id'] },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: services.map((service, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: service.name,
+        url: new URL(service.href, site.url).href,
+      })),
+    },
+  },
+  person,
+  breadcrumbSchema(lang, {
+    name: t(lang, 'services.badge'),
+    route: 'services',
+  }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={fillSite(t(lang, 'services.meta.description'))}
+  lang={lang}
+  alternates={alternatesFor('services')}
+  jsonLd={jsonLd}
+>
+  <ServicesGrid lang={lang} services={services} client:visible />
+</DefaultLayout>

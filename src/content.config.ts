@@ -7,26 +7,6 @@ const isoDate = z
   .or(z.date())
   .transform((val) => new Date(val).toISOString().slice(0, 10));
 
-const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    excerpt: z.string(),
-    date: isoDate,
-    image: z.string(),
-    category: z.string(),
-    tags: z.array(z.string()).optional(),
-    author: z.object({
-      name: z.string(),
-      role: z.string(),
-      avatar: z.string().optional(),
-    }),
-    readTime: z.string().optional(),
-    pinned: z.boolean().optional(),
-  }),
-});
-
 const caseStudies = defineCollection({
   loader: glob({
     base: './src/content/case-studies',
@@ -58,28 +38,57 @@ const caseStudies = defineCollection({
   }),
 });
 
+// Real estate services: the /servicios/ grid and one detail page per entry.
+// Each Spanish entry has an English twin with the same translationKey.
 const services = defineCollection({
   loader: glob({ base: './src/content/services', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    slug: z.string(),
-    id: z.string(),
-    name: z.string(),
-    tagline: z.string(),
-    description: z.string(),
-    icon: z.string(),
-    order: z.number(),
-    image: z.string(),
-    subAreas: z.array(z.string()),
-    partner: z.object({
+  schema: ({ image }) =>
+    z.object({
+      lang: z.enum(['es', 'en']),
+      translationKey: z.string(),
+      // Key in src/data/routes.ts; the detail page is served there.
+      route: z.string(),
+      group: z.enum(['buy', 'sell']),
+      order: z.number(),
+      icon: z.string(),
       name: z.string(),
-      role: z.string(),
+      tagline: z.string(),
+      description: z.string(),
+      image: image(),
+      imageAlt: z.string(),
+      imagePosition: z.string().default('50% 50%'),
+      highlights: z.array(z.string()),
+      // Guides already have their own page, so they only appear in the grid.
+      detailPage: z.boolean().default(true),
+      form: z.enum(['buyer', 'seller']).optional(),
     }),
-    representativeCase: z.object({
-      title: z.string(),
-      metric: z.string(),
-      metricLabel: z.string(),
-      slug: z.string(),
-    }),
+});
+
+// Seminars and workshops. Upcoming vs. past is decided at build time, so
+// the site must be rebuilt after an event date passes.
+const events = defineCollection({
+  loader: glob({ base: './src/content/events', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    lang: z.enum(['es', 'en']),
+    translationKey: z.string(),
+    title: z.string(),
+    // Local start and end, e.g. 2026-04-07T18:00 (Eastern time).
+    start: z.string(),
+    end: z.string().optional(),
+    audience: z.enum(['investors', 'firstTimeBuyers', 'general']),
+    format: z.enum(['inPerson', 'virtual', 'hybrid']),
+    venue: z
+      .object({
+        name: z.string(),
+        address: z.string(),
+        mapUrl: z.url().optional(),
+      })
+      .optional(),
+    summary: z.string(),
+    topics: z.array(z.string()).default([]),
+    // Ticket or RSVP page; opens in a new tab.
+    registrationUrl: z.url().optional(),
+    priceNote: z.string().optional(),
   }),
 });
 
@@ -99,8 +108,8 @@ const legal = defineCollection({
 });
 
 export const collections = {
-  blog,
   'case-studies': caseStudies,
   services,
+  events,
   legal,
 };
