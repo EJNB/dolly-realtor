@@ -634,4 +634,7 @@ export const es: Record<UiKey, string> = {
   'videos.ctaTitle': '¿Tienes una pregunta que no está aquí?',
   'videos.ctaBody':
     'Agenda una consulta y la resolvemos juntos, o déjamela en YouTube para un próximo video.',
+  'leadForm.step': 'Paso {n} de {total}',
+  'leadForm.next': 'Siguiente',
+  'leadForm.back': 'Atrás',
 };

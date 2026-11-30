@@ -627,6 +627,9 @@ export const en = {
   'videos.ctaTitle': 'Have a question that is not here?',
   'videos.ctaBody':
     'Book a consultation and we will work it out together, or leave it on YouTube for a future video.',
+  'leadForm.step': 'Step {n} of {total}',
+  'leadForm.next': 'Next',
+  'leadForm.back': 'Back',
 } as const;
 
 export type UiKey = keyof typeof en;
