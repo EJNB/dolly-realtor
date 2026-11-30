@@ -581,4 +581,37 @@ export const es: Record<UiKey, string> = {
     'Cuéntanos del evento: fecha aproximada, público, tema e idioma.',
   'eventForm.submit': 'Avísame',
   'eventForm.submit.speaking': 'Enviar invitación',
+  'clients.meta.title':
+    'Clientes y testimonios | {name}, REALTOR® en Tampa y Louisville',
+  'clients.meta.description':
+    'Lo que dicen los clientes de {name}: reseñas en Google, testimonios de compradores y vendedores, y artistas, periodistas e inversionistas que confiaron en ella.',
+  'clients.eyebrow': 'Clientes y testimonios',
+  'clients.title':
+    'Familias, artistas e inversionistas que confiaron en Dolly.',
+  'clients.intro':
+    'Cada cierre es una historia distinta: una primera casa, una venta a tiempo, una inversión bien pensada. Estas son algunas de las personas que confiaron en {name}.',
+  'clients.googleCount': '{count} reseñas en Google',
+  'clients.testimonialsTitle': 'Lo que dicen mis clientes',
+  'clients.translatedFrom.en': 'Traducido del inglés',
+  'clients.translatedFrom.es': 'Traducido del español',
+  'clients.notableEyebrow': 'Clientes destacados',
+  'clients.notableTitle':
+    'Artistas, periodistas y líderes que confiaron en Dolly.',
+  'clients.notableIntro':
+    'Personas conocidas que eligieron a Dolly para comprar, vender o invertir, con la discreción que su vida pública exige.',
+  'clients.photoAlt': '{name} junto a {client}',
+  'clients.closingsTitle': 'Días de cierre',
+  'clients.ctaTitle': '¿Quieres ser la próxima historia?',
+  'clients.ctaBody': 'Cuéntame qué buscas y empezamos con un plan claro.',
+  'clients.avatarAlt': '{author}, cliente de {name}',
+  'clients.stars': '{rating} de 5 estrellas',
+  'clients.carousel.label': 'Testimonios de clientes',
+  'clients.carousel.roledescription': 'carrusel',
+  'clients.carousel.slide': 'testimonio',
+  'clients.carousel.position': '{n} de {total}',
+  'clients.carousel.goTo': 'Ir al testimonio {n}',
+  'clients.carousel.previous': 'Testimonio anterior',
+  'clients.carousel.next': 'Siguiente testimonio',
+  'clients.carousel.pause': 'Pausar el carrusel',
+  'clients.carousel.play': 'Reanudar el carrusel',
 };

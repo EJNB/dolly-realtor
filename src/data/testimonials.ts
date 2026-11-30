@@ -1,4 +1,5 @@
-// Client reviews, copied from the testimonials on the current dolly.realtor home.
+// Client reviews, copied from the testimonials on the current dolly.realtor
+// home (the first three, used by the Home wall) and elitekyhomes.com.
 // On the old site the quotes used another surname: {name} keeps them on site.name.
 // Each quote keeps its original language; the other one is our translation.
 // TODO: confirm with Dolly before launch and add her Google and Zillow reviews.
@@ -8,6 +9,8 @@ export type Testimonial = {
   id: string;
   author: string;
   location?: string;
+  // Stars the client gave, out of 5.
+  rating: number;
   // Language the client wrote in; the other one is shown as a translation.
   original: Lang;
   // Short line for the wall tile.
@@ -18,6 +21,8 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     id: 'alexis-molina',
+    // The review itself says "Five stars all the way!".
+    rating: 5,
     author: 'Alexis Molina',
     location: 'Tampa, FL',
     original: 'en',
@@ -32,6 +37,8 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 'libertad-labastida',
+    // TODO: confirm the star count with Dolly (her Google average is 5.0).
+    rating: 5,
     author: 'Libertad Labastida',
     location: 'Brandon, FL',
     original: 'es',
@@ -46,6 +53,8 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 'balaguer-mayli',
+    // TODO: confirm the star count with Dolly (her Google average is 5.0).
+    rating: 5,
     author: 'Balaguer Mayli',
     original: 'en',
     excerpt: {
@@ -55,6 +64,37 @@ export const testimonials: Testimonial[] = [
     quote: {
       en: '{name} was extremely responsive to my initial inquiry about our home for sale and followed up with a very nice in person meeting. Dolly walked through their process and answered any and all questions we had about the process. The process of getting our house listed was very simple and straightforward. Being a bilingual realtor helped us a lot to fully understand and streamline the process. Without a doubt best realtor we could have chosen to sell our house. We are beyond thankful. Thank you Dolly.',
       es: '{name} respondió muy rápido a mi primera consulta sobre la venta de nuestra casa y luego nos reunimos en persona, una reunión muy agradable. Dolly nos explicó su proceso y respondió todas las preguntas que teníamos. Poner nuestra casa a la venta fue muy simple y claro. Que sea una realtor bilingüe nos ayudó mucho a entender todo y a agilizar el proceso. Sin duda, la mejor realtor que pudimos elegir para vender nuestra casa. Estamos más que agradecidos. Gracias, Dolly.',
+    },
+  },
+  // From the testimonials on elitekyhomes.com (no rating shown there).
+  {
+    id: 'berytt-perez-hernandez',
+    // TODO: confirm the star count with Dolly (her Google average is 5.0).
+    rating: 5,
+    author: 'Berytt Perez Hernandez',
+    original: 'es',
+    excerpt: {
+      es: '“En menos de un mes hicimos realidad nuestro sueño.”',
+      en: '“In less than a month we made our dream come true.”',
+    },
+    quote: {
+      es: 'Muy satisfecha con Elite KY Homes. {name}, excelente profesional: en menos de un mes hicimos realidad nuestro sueño. Se las recomiendo al 100 %. Muchas gracias.',
+      en: 'Very happy with Elite KY Homes. {name} is an excellent professional: in less than a month we made our dream come true. I recommend her 100%. Thank you so much.',
+    },
+  },
+  {
+    id: 'monica-robles',
+    // TODO: confirm the star count with Dolly (her Google average is 5.0).
+    rating: 5,
+    author: 'Mónica Robles',
+    original: 'en',
+    excerpt: {
+      en: '“One of the best realtors that I ever worked with.”',
+      es: '“Una de las mejores realtors con las que he trabajado.”',
+    },
+    quote: {
+      en: 'Awesome experience, great help. Dolly has been one of the best realtors that I ever worked with. We found the house of our dreams.',
+      es: 'Una experiencia increíble y una gran ayuda. Dolly ha sido una de las mejores realtors con las que he trabajado. Encontramos la casa de nuestros sueños.',
     },
   },
 ];

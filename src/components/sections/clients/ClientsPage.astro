@@ -1,0 +1,272 @@
+---
+// Clients & testimonials: Google rating, client quotes, the notable-clients
+// gallery and closing-day photos.
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import { MoveUpRight, Star } from 'lucide-react';
+
+import closingAcuityTitle from '@/assets/home/dolly-torres-clients-closing-acuity-title.webp';
+import closingTitleOffice from '@/assets/home/dolly-torres-clients-closing-title-office.webp';
+import familyNewHome from '@/assets/home/dolly-torres-clients-family-new-home.webp';
+import homeSweetHome from '@/assets/home/dolly-torres-clients-home-sweet-home.webp';
+import newHomeFront from '@/assets/home/dolly-torres-clients-new-home-front.webp';
+import ourFirstHome from '@/assets/home/dolly-torres-clients-our-first-home.webp';
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import TestimonialsCarousel, {
+  type TestimonialSlide,
+} from '@/components/sections/clients/testimonials-carousel';
+import { notableClients, roleLabels } from '@/data/notable-clients';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { testimonialPhotos } from '@/data/testimonial-photos';
+import { testimonials } from '@/data/testimonials';
+import { t, type Lang, type UiKey } from '@/i18n';
+import type { GoogleRating } from '@/lib/google-rating';
+import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
+import { responsivePhoto } from '@/lib/photos';
+
+interface Props {
+  lang: Lang;
+  rating: GoogleRating | null;
+}
+
+const { lang, rating } = Astro.props;
+const fill = (text: string) => text.replaceAll('{name}', site.name);
+const locale = lang === 'es' ? 'es-US' : 'en-US';
+
+// Closing-day photos, the same ones as the Home testimonials wall.
+const scenes: [ImageMetadata, UiKey, string][] = [
+  [ourFirstHome, 'home.testimonials.scene.firstHome', '50% 40%'],
+  [homeSweetHome, 'home.testimonials.scene.homeSweetHome', '50% 50%'],
+  [newHomeFront, 'home.testimonials.scene.newHome', '60% 60%'],
+  [closingTitleOffice, 'home.testimonials.scene.titleOffice', '50% 35%'],
+  [familyNewHome, 'home.testimonials.scene.family', '50% 35%'],
+  [closingAcuityTitle, 'home.testimonials.scene.closingDay', '50% 35%'],
+];
+const slides: TestimonialSlide[] = await Promise.all(
+  testimonials.map(async (item) => {
+    const photo = testimonialPhotos[item.id];
+    return {
+      id: item.id,
+      author: item.author,
+      location: item.location,
+      rating: item.rating,
+      quote: fill(item.quote[lang]),
+      translatedNote:
+        item.original === lang
+          ? undefined
+          : t(lang, `clients.translatedFrom.${item.original}`),
+      avatar: photo
+        ? await responsivePhoto(photo[0], {
+            alt: fill(t(lang, 'clients.avatarAlt')).replace(
+              '{author}',
+              item.author,
+            ),
+            position: photo[1],
+            widths: [160, 240],
+          })
+        : undefined,
+      avatarZoom: photo?.[2],
+    };
+  }),
+);
+
+// Bento gallery: explicit tiles that fill the grid exactly, 2 columns × 12
+// rows on mobile and 4 columns × 6 rows from lg. One entry per client, in
+// notableClients order; big tiles get the landscape photos.
+const CLIENT_TILES = [
+  'col-[1/3] row-[1/3] lg:col-[1/3] lg:row-[1/3]',
+  'col-[1/2] row-[3/5] lg:col-[3/4] lg:row-[1/3]',
+  'col-[2/3] row-[3/4] lg:col-[4/5] lg:row-[1/2]',
+  'col-[2/3] row-[4/5] lg:col-[4/5] lg:row-[2/3]',
+  'col-[1/2] row-[5/6] lg:col-[1/2] lg:row-[3/4]',
+  'col-[2/3] row-[5/7] lg:col-[2/3] lg:row-[3/5]',
+  'col-[1/3] row-[7/9] lg:col-[3/5] lg:row-[3/5]',
+  'col-[1/2] row-[6/7] lg:col-[1/2] lg:row-[4/5]',
+  'col-[1/2] row-[9/11] lg:col-[1/2] lg:row-[5/7]',
+  'col-[2/3] row-[9/10] lg:col-[2/4] lg:row-[5/6]',
+  'col-[2/3] row-[11/13] lg:col-[4/5] lg:row-[5/7]',
+  'col-[2/3] row-[10/11] lg:col-[2/3] lg:row-[6/7]',
+  'col-[1/2] row-[11/13] lg:col-[3/4] lg:row-[6/7]',
+];
+
+const sceneAlt = (caption: string) =>
+  fill(t(lang, 'home.testimonials.sceneAlt')).replace('{caption}', caption);
+---
+
+<div class="bg-dt-ivory">
+  <section class="hero-padding">
+    <div class="container">
+      <header class="max-w-4xl">
+        <LegalEyebrow>{t(lang, 'clients.eyebrow')}</LegalEyebrow>
+        <h1
+          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
+        >
+          {t(lang, 'clients.title')}
+        </h1>
+        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
+          {fill(t(lang, 'clients.intro'))}
+        </p>
+      </header>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        {
+          rating && (
+            <a
+              href={rating.mapsUrl}
+              target="_blank"
+              rel="noopener"
+              class="border-dt-silver/70 hover:border-dt-gold group/rating inline-flex items-center gap-4 rounded-full border bg-white py-2 pr-5 pl-3 transition-colors"
+            >
+              <span class="flex" aria-hidden="true">
+                {Array.from({ length: 5 }, () => (
+                  <Star className="fill-dt-gold text-dt-gold size-4" />
+                ))}
+              </span>
+              <span class="text-dt-navy text-sm">
+                <strong class="font-medium">
+                  {rating.rating.toLocaleString(locale, {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })}
+                </strong>{' '}
+                ·{' '}
+                {t(lang, 'clients.googleCount').replace(
+                  '{count}',
+                  rating.count.toLocaleString(locale),
+                )}
+              </span>
+              <MoveUpRight
+                aria-hidden="true"
+                className="text-dt-gold-text size-3.5"
+              />
+              <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-card" aria-labelledby="testimonials-title">
+    <div class="container">
+      <h2
+        id="testimonials-title"
+        class="text-dt-navy max-w-3xl text-3xl leading-tight font-light tracking-tight md:text-4xl"
+      >
+        {t(lang, 'clients.testimonialsTitle')}
+      </h2>
+      <div class="mt-10">
+        <TestimonialsCarousel lang={lang} slides={slides} client:visible />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding" aria-labelledby="notable-title">
+    <div class="container">
+      <LegalEyebrow>{t(lang, 'clients.notableEyebrow')}</LegalEyebrow>
+      <h2
+        id="notable-title"
+        class="text-dt-navy mt-6 max-w-3xl text-3xl leading-tight font-light tracking-tight md:text-4xl"
+      >
+        {t(lang, 'clients.notableTitle')}
+      </h2>
+      <p class="text-dt-graphite mt-5 max-w-2xl text-base md:text-lg">
+        {t(lang, 'clients.notableIntro')}
+      </p>
+      <ul
+        class="mt-10 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] md:gap-4 lg:auto-rows-[13.5rem] lg:grid-cols-4"
+      >
+        {
+          notableClients.map((client, i) => (
+            <li class:list={['group/tile', CLIENT_TILES[i]]}>
+              <figure class="relative size-full overflow-hidden rounded-xl">
+                <Picture
+                  src={client.photo}
+                  alt={fill(t(lang, 'clients.photoAlt')).replace(
+                    '{client}',
+                    client.name,
+                  )}
+                  formats={['avif', 'webp']}
+                  widths={[320, 480, 800, 1100]}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  class="absolute inset-0 size-full object-cover transition duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/tile:scale-[1.04]"
+                  style={`object-position: ${client.position ?? '50% 50%'}`}
+                />
+                <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/35 to-transparent p-3 pt-10 text-white md:p-4 md:pt-12">
+                  <span class="block text-sm leading-tight font-medium md:text-base">
+                    {client.name}
+                  </span>
+                  <span class="text-dt-silver-bright block text-xs">
+                    {roleLabels[client.role][lang]}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-padding bg-card" aria-labelledby="closings-title">
+    <div class="container">
+      <h2
+        id="closings-title"
+        class="text-dt-navy max-w-3xl text-3xl leading-tight font-light tracking-tight md:text-4xl"
+      >
+        {t(lang, 'clients.closingsTitle')}
+      </h2>
+      <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+        {
+          scenes.map(([photo, captionKey, position]) => (
+            <li>
+              <figure>
+                <Picture
+                  src={photo}
+                  alt={sceneAlt(t(lang, captionKey))}
+                  formats={['avif', 'webp']}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 768px) 33vw, 50vw"
+                  class="aspect-[4/3] w-full rounded-xl object-cover"
+                  style={`object-position: ${position}`}
+                />
+                <figcaption class="text-dt-graphite mt-2 text-sm">
+                  {t(lang, captionKey)}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container">
+      <div
+        class="border-dt-silver/70 flex flex-col gap-8 rounded-xl border bg-white p-8 md:flex-row md:items-center md:justify-between md:p-12"
+      >
+        <div>
+          <h2
+            class="text-dt-navy text-2xl font-light tracking-tight md:text-3xl"
+          >
+            {t(lang, 'clients.ctaTitle')}
+          </h2>
+          <p class="text-dt-graphite mt-3 max-w-xl text-base">
+            {t(lang, 'clients.ctaBody')}
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-3">
+          <a href={routePath('buyers', lang)} class={goldLinkButton}>
+            {t(lang, 'nav.buyerGuide')}
+            <MoveUpRight className="size-4" strokeWidth={1.5} />
+          </a>
+          <a href={routePath('sellers', lang)} class={outlineLinkButton}>
+            {t(lang, 'nav.sellerGuide')}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

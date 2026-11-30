@@ -1,0 +1,45 @@
+---
+import ClientsPage from '@/components/sections/clients/ClientsPage.astro';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import { getGoogleRating } from '@/lib/google-rating';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  personSchema,
+} from '@/lib/seo';
+
+const lang: Lang = 'es';
+const rating = await getGoogleRating();
+
+const pageTitle = fillSite(t(lang, 'clients.meta.title'));
+const person = personSchema(lang);
+const jsonLd = graph(
+  {
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: new URL(routePath('clients', lang), site.url).href,
+    inLanguage: lang,
+    about: { '@id': person['@id'] },
+  },
+  person,
+  breadcrumbSchema(lang, {
+    name: t(lang, 'clients.eyebrow'),
+    route: 'clients',
+  }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={fillSite(t(lang, 'clients.meta.description'))}
+  lang={lang}
+  alternates={alternatesFor('clients')}
+  jsonLd={jsonLd}
+>
+  <ClientsPage lang={lang} rating={rating} />
+</DefaultLayout>

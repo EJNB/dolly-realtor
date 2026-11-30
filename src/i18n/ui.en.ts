@@ -576,6 +576,38 @@ export const en = {
     'Tell us about the event: approximate date, audience, topic and language.',
   'eventForm.submit': 'Let me know',
   'eventForm.submit.speaking': 'Send invitation',
+  'clients.meta.title':
+    'Clients & Testimonials | {name}, REALTOR® in Tampa and Louisville',
+  'clients.meta.description':
+    'What clients say about {name}: Google reviews, buyer and seller testimonials, and the artists, journalists and investors who trusted her.',
+  'clients.eyebrow': 'Clients & testimonials',
+  'clients.title': 'Families, artists and investors who trusted Dolly.',
+  'clients.intro':
+    'Every closing is a different story: a first home, a sale on time, a well-planned investment. These are some of the people who trusted {name}.',
+  'clients.googleCount': '{count} Google reviews',
+  'clients.testimonialsTitle': 'What my clients say',
+  'clients.translatedFrom.en': 'Translated from English',
+  'clients.translatedFrom.es': 'Translated from Spanish',
+  'clients.notableEyebrow': 'Notable clients',
+  'clients.notableTitle': 'Artists, journalists and leaders who trusted Dolly.',
+  'clients.notableIntro':
+    'Well-known people who chose Dolly to buy, sell or invest, with the discretion their public life requires.',
+  'clients.photoAlt': '{name} with {client}',
+  'clients.closingsTitle': 'Closing days',
+  'clients.ctaTitle': 'Want to be the next story?',
+  'clients.ctaBody':
+    'Tell me what you are looking for and we will start with a clear plan.',
+  'clients.avatarAlt': '{author}, a client of {name}',
+  'clients.stars': '{rating} out of 5 stars',
+  'clients.carousel.label': 'Client testimonials',
+  'clients.carousel.roledescription': 'carousel',
+  'clients.carousel.slide': 'testimonial',
+  'clients.carousel.position': '{n} of {total}',
+  'clients.carousel.goTo': 'Go to testimonial {n}',
+  'clients.carousel.previous': 'Previous testimonial',
+  'clients.carousel.next': 'Next testimonial',
+  'clients.carousel.pause': 'Pause the carousel',
+  'clients.carousel.play': 'Resume the carousel',
 } as const;
 
 export type UiKey = keyof typeof en;
