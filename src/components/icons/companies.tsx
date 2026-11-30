@@ -7,19 +7,19 @@
 // firm must confirm logo-usage permission for each client displayed.
 
 const companies = [
-  { name: "Shopify", slug: "shopify", href: "https://shopify.com" },
-  { name: "Linear", slug: "linear", href: "https://linear.app" },
-  { name: "Notion", slug: "notion", href: "https://notion.so" },
-  { name: "Vercel", slug: "vercel", href: "https://vercel.com" },
-  { name: "Figma", slug: "figma", href: "https://figma.com" },
-  { name: "Discord", slug: "discord", href: "https://discord.com" },
-]
+  { name: 'Shopify', slug: 'shopify', href: 'https://shopify.com' },
+  { name: 'Linear', slug: 'linear', href: 'https://linear.app' },
+  { name: 'Notion', slug: 'notion', href: 'https://notion.so' },
+  { name: 'Vercel', slug: 'vercel', href: 'https://vercel.com' },
+  { name: 'Figma', slug: 'figma', href: 'https://figma.com' },
+  { name: 'Discord', slug: 'discord', href: 'https://discord.com' },
+];
 
 export function CompanyLogos() {
   return (
     <>
       {companies.map(({ name, slug, href }) => {
-        const maskUrl = `url(https://cdn.simpleicons.org/${slug})`
+        const maskUrl = `url(https://cdn.simpleicons.org/${slug})`;
         return (
           <a
             key={slug}
@@ -36,8 +36,8 @@ export function CompanyLogos() {
             />
             <span className="text-xl font-semibold tracking-tight">{name}</span>
           </a>
-        )
+        );
       })}
     </>
-  )
+  );
 }
