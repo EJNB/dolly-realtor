@@ -514,6 +514,7 @@ export const es: Record<UiKey, string> = {
     'Puedes empezar tu preaprobación en línea con {company} (NMLS {nmls}).',
   'leadForm.submit.buyer': 'Quiero empezar',
   'leadForm.submit.seller': 'Pedir mi valoración',
+  'guide.phase': 'Etapa {n}',
   'nav.menu.services': 'Servicios',
   'nav.menu.resources': 'Recursos',
   'nav.group.buy': 'Comprar',

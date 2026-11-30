@@ -1,0 +1,60 @@
+---
+import GuidePage from '@/components/sections/guides/GuidePage.astro';
+import { buyerGuide } from '@/data/guides/buyer';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import type { Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  personSchema,
+} from '@/lib/seo';
+import { getServiceByKey } from '@/lib/services';
+
+const lang: Lang = 'es';
+const guide = buyerGuide[lang];
+// Same photo as this service's tile on /servicios/.
+const service = (await getServiceByKey('buyer-guide', lang)).data;
+
+const pageTitle = fillSite(guide.meta.title);
+const person = personSchema(lang);
+const jsonLd = graph(
+  {
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: new URL(routePath('buyers', lang), site.url).href,
+    inLanguage: lang,
+    about: { '@id': person['@id'] },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: guide.faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+  person,
+  breadcrumbSchema(lang, { name: guide.hero.eyebrow, route: 'buyers' }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={fillSite(guide.meta.description)}
+  lang={lang}
+  alternates={alternatesFor('buyers')}
+  jsonLd={jsonLd}
+>
+  <GuidePage
+    lang={lang}
+    kind="buyer"
+    guide={guide}
+    photo={service.image}
+    photoAlt={service.imageAlt}
+    photoPosition={service.imagePosition}
+  />
+</DefaultLayout>

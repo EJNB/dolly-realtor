@@ -510,6 +510,7 @@ export const en = {
     'You can start your pre-approval online with {company} (NMLS {nmls}).',
   'leadForm.submit.buyer': 'Get started',
   'leadForm.submit.seller': 'Request my valuation',
+  'guide.phase': 'Stage {n}',
   'nav.menu.services': 'Services',
   'nav.menu.resources': 'Resources',
   'nav.group.buy': 'Buy',
