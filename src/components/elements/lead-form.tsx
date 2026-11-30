@@ -4,7 +4,12 @@
 // submit state, status banners, submit button, TCPA consent and legal note.
 import { AlertCircle, CheckCircle2, Loader2, MoveUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { type SubmitEvent, useCallback, useState } from 'react';
+import {
+  type ComponentProps,
+  type SubmitEvent,
+  useCallback,
+  useState,
+} from 'react';
 
 import { Button } from '@/components/ui/button';
 import { site } from '@/data/site';
@@ -31,6 +36,30 @@ export function useLeadSubmit() {
 
   const locked = status === 'submitting' || status === 'success';
   return { status, onSubmit, locked };
+}
+
+export type LeadKind = 'buyer' | 'seller' | 'event';
+
+// For forms validated with React Hook Form: receives the parsed values.
+// `source` names the page the lead came from (a service's translationKey).
+export function useLeadSend<T>(kind: LeadKind, source?: string) {
+  const [status, setStatus] = useState<LeadStatus>('idle');
+
+  const send = useCallback(
+    async (data: T) => {
+      setStatus('submitting');
+      const payload = { kind, source, ...data };
+      // TODO: post `payload` to the CRM (link.crmvo.com) or an Astro Action
+      // once the destination is decided. Until then nothing is sent.
+      void payload;
+      await new Promise((resolve) => window.setTimeout(resolve, 1200));
+      setStatus('success');
+    },
+    [kind, source],
+  );
+
+  const locked = status === 'submitting' || status === 'success';
+  return { status, send, locked };
 }
 
 export function LeadStatusBanner({
@@ -73,10 +102,12 @@ export function LeadSubmitButton({
   lang,
   status,
   className,
+  label,
 }: {
   lang: Lang;
   status: LeadStatus;
   className?: string;
+  label?: string;
 }) {
   const busy = status === 'submitting';
   return (
@@ -96,7 +127,7 @@ export function LeadSubmitButton({
         </>
       ) : (
         <>
-          {t(lang, 'form.submit')}
+          {label ?? t(lang, 'form.submit')}
           <MoveUpRight />
         </>
       )}
@@ -105,12 +136,15 @@ export function LeadSubmitButton({
 }
 
 // TCPA: optional and unchecked by default; consent is never required.
+// `inputProps` lets React Hook Form register the checkbox.
 export function LeadConsent({
   lang,
   className,
+  inputProps,
 }: {
   lang: Lang;
   className?: string;
+  inputProps?: ComponentProps<'input'>;
 }) {
   return (
     <label
@@ -124,6 +158,7 @@ export function LeadConsent({
         name="smsConsent"
         value="yes"
         className="accent-dt-gold-text mt-0.5 size-4 shrink-0"
+        {...inputProps}
       />
       <span>{t(lang, 'form.consent').replace('{name}', site.name)}</span>
     </label>
