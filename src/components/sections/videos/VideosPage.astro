@@ -1,0 +1,152 @@
+---
+// Videos: regular uploads (16:9) and Shorts (9:16) from Dolly's channel,
+// plus the curated videos already featured on the Home.
+import { MoveUpRight } from 'lucide-react';
+
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import VideoGrid, {
+  type GridVideo,
+} from '@/components/sections/videos/video-grid';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
+
+interface Props {
+  lang: Lang;
+  regular: GridVideo[];
+  shorts: GridVideo[];
+}
+
+const { lang, regular, shorts } = Astro.props;
+const channelUrl = site.social.find((s) => s.network === 'youtube')?.url;
+---
+
+<div class="bg-dt-ivory">
+  <section class="hero-padding pb-0 md:pb-0 lg:pb-0">
+    <div class="container">
+      <header class="max-w-4xl">
+        <LegalEyebrow>{t(lang, 'videos.eyebrow')}</LegalEyebrow>
+        <h1
+          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
+        >
+          {t(lang, 'videos.title')}
+        </h1>
+        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
+          {t(lang, 'videos.intro')}
+        </p>
+        {
+          lang !== 'es' && (
+            <p class="text-dt-graphite mt-3 text-sm">
+              {t(lang, 'videos.languageNote')}
+            </p>
+          )
+        }
+        {
+          channelUrl && (
+            <a
+              href={channelUrl}
+              target="_blank"
+              rel="noopener"
+              class:list={[goldLinkButton, 'mt-8']}
+            >
+              {t(lang, 'videos.subscribe')}
+              <MoveUpRight className="size-4" strokeWidth={1.5} />
+              <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
+            </a>
+          )
+        }
+      </header>
+    </div>
+  </section>
+
+  {
+    regular.length > 0 && (
+      <section
+        class="pt-14 pb-16 md:pt-20 md:pb-20"
+        aria-labelledby="videos-title"
+      >
+        <div class="container">
+          <h2
+            id="videos-title"
+            class="text-dt-navy text-3xl leading-tight font-light tracking-tight md:text-4xl"
+          >
+            {t(lang, 'videos.section.videos')}
+          </h2>
+          <div class="mt-10">
+            <VideoGrid
+              lang={lang}
+              kind="video"
+              videos={regular}
+              client:visible
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    shorts.length > 0 && (
+      <section class="section-padding bg-card" aria-labelledby="shorts-title">
+        <div class="container">
+          <h2
+            id="shorts-title"
+            class="text-dt-navy text-3xl leading-tight font-light tracking-tight md:text-4xl"
+          >
+            {t(lang, 'videos.section.shorts')}
+          </h2>
+          <p class="text-dt-graphite mt-3 text-base">
+            {t(lang, 'videos.shortsIntro')}
+          </p>
+          <div class="mt-10">
+            <VideoGrid
+              lang={lang}
+              kind="short"
+              videos={shorts}
+              client:visible
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section-padding">
+    <div class="container">
+      <div
+        class="border-dt-silver/70 flex flex-col gap-8 rounded-xl border bg-white p-8 md:flex-row md:items-center md:justify-between md:p-12"
+      >
+        <div>
+          <h2
+            class="text-dt-navy text-2xl font-light tracking-tight md:text-3xl"
+          >
+            {t(lang, 'videos.ctaTitle')}
+          </h2>
+          <p class="text-dt-graphite mt-3 max-w-xl text-base">
+            {t(lang, 'videos.ctaBody')}
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-3">
+          <a href={routePath('consultation', lang)} class={goldLinkButton}>
+            {t(lang, 'nav.cta')}
+            <MoveUpRight className="size-4" strokeWidth={1.5} />
+          </a>
+          {
+            channelUrl && (
+              <a
+                href={channelUrl}
+                target="_blank"
+                rel="noopener"
+                class={outlineLinkButton}
+              >
+                {t(lang, 'videos.subscribe')}
+                <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

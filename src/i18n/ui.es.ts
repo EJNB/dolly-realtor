@@ -618,4 +618,20 @@ export const es: Record<UiKey, string> = {
     'Casa de lujo de dos pisos con terraza al atardecer',
   'luxury.financingPhotoAlt':
     'Sala de lujo con muebles blancos y detalles dorados',
+  'videos.meta.title': 'Videos de bienes raíces e hipotecas | {name}',
+  'videos.meta.description':
+    'Videos y Shorts de {name} sobre comprar y vender casa, hipotecas, impuestos e inversión en Florida y Kentucky.',
+  'videos.eyebrow': 'Videos',
+  'videos.title': 'Aprende bienes raíces en minutos.',
+  'videos.intro':
+    'Respuestas claras a las preguntas que más me hacen: cuándo comprar, cómo calificar para una hipoteca, impuestos a la propiedad en Florida y mucho más.',
+  'videos.languageNote': 'Los videos están en español.',
+  'videos.subscribe': 'Suscríbete en YouTube',
+  'videos.section.videos': 'Videos',
+  'videos.section.shorts': 'Shorts',
+  'videos.shortsIntro': 'Respuestas en menos de un minuto.',
+  'videos.play': 'Reproducir: {title}',
+  'videos.ctaTitle': '¿Tienes una pregunta que no está aquí?',
+  'videos.ctaBody':
+    'Agenda una consulta y la resolvemos juntos, o déjamela en YouTube para un próximo video.',
 };

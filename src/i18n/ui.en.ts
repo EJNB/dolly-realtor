@@ -611,6 +611,22 @@ export const en = {
   'luxury.investorsPhotoAlt': 'Two-story luxury home with a terrace at sunset',
   'luxury.financingPhotoAlt':
     'Luxury living room with white furniture and gold accents',
+  'videos.meta.title': 'Real Estate and Mortgage Videos | {name}',
+  'videos.meta.description':
+    'Videos and Shorts by {name} about buying and selling homes, mortgages, taxes and investing in Florida and Kentucky.',
+  'videos.eyebrow': 'Videos',
+  'videos.title': 'Learn real estate in minutes.',
+  'videos.intro':
+    'Clear answers to the questions I hear most: when to buy, how to qualify for a mortgage, property taxes in Florida and much more.',
+  'videos.languageNote': 'The videos are in Spanish.',
+  'videos.subscribe': 'Subscribe on YouTube',
+  'videos.section.videos': 'Videos',
+  'videos.section.shorts': 'Shorts',
+  'videos.shortsIntro': 'Answers in under a minute.',
+  'videos.play': 'Play: {title}',
+  'videos.ctaTitle': 'Have a question that is not here?',
+  'videos.ctaBody':
+    'Book a consultation and we will work it out together, or leave it on YouTube for a future video.',
 } as const;
 
 export type UiKey = keyof typeof en;

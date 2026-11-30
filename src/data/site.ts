@@ -66,6 +66,8 @@ export const site = {
   // Google Business Profile, read at build time for the rating and review
   // count ("Dolly Torres, Mortgage Broker & Real Estate Expert").
   googlePlaceId: 'ChIJWValOwugaYgRn9K7hmTHA_s',
+  // YouTube channel (@LaRealtorDollyTorres), read at build time for /videos/.
+  youtubeChannelId: 'UCtHerJ0pxwWcIYHzFnzDh8g',
   // CRM booking calendar (link.crmvo.com), embedded on the book-a-consultation
   // page; form_embed.js resizes the iframe to its content.
   booking: {

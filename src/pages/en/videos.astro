@@ -1,0 +1,78 @@
+---
+import VideosPage from '@/components/sections/videos/VideosPage.astro';
+import type { GridVideo } from '@/components/sections/videos/video-grid';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { videos as curated } from '@/data/videos';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  personSchema,
+} from '@/lib/seo';
+import { getLatestVideos, videoThumbnail } from '@/lib/youtube';
+
+const lang: Lang = 'en';
+// Channel titles are in Spanish; mark them on this English page.
+const titleLang = 'es' as const;
+
+const latest = await getLatestVideos();
+const toGrid = async (video: (typeof latest)[number]): Promise<GridVideo> => ({
+  id: video.id,
+  title: video.title,
+  titleLang,
+  thumbnail: await videoThumbnail(video.id),
+});
+// Regular uploads from the feed, then the Home's curated videos.
+const regular: GridVideo[] = await Promise.all([
+  ...latest.filter((video) => video.kind === 'video').map(toGrid),
+  ...curated
+    .filter((video) => !latest.some((item) => item.id === video.youtubeId))
+    .map(async (video) => ({
+      id: video.youtubeId,
+      title: video.title[lang],
+      thumbnail: await videoThumbnail(video.youtubeId),
+    })),
+]);
+const shorts = await Promise.all(
+  latest.filter((video) => video.kind === 'short').map(toGrid),
+);
+
+const pageTitle = fillSite(t(lang, 'videos.meta.title'));
+const person = personSchema(lang);
+const jsonLd = graph(
+  {
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: new URL(routePath('videos', lang), site.url).href,
+    inLanguage: lang,
+    about: { '@id': person['@id'] },
+  },
+  ...latest.map((video) => ({
+    '@type': 'VideoObject',
+    name: video.title,
+    thumbnailUrl: [...regular, ...shorts].find((item) => item.id === video.id)
+      ?.thumbnail,
+    uploadDate: video.published,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+    url: `https://www.youtube.com/watch?v=${video.id}`,
+    inLanguage: 'es',
+    author: { '@id': person['@id'] },
+  })),
+  person,
+  breadcrumbSchema(lang, { name: t(lang, 'videos.eyebrow'), route: 'videos' }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={fillSite(t(lang, 'videos.meta.description'))}
+  lang={lang}
+  alternates={alternatesFor('videos')}
+  jsonLd={jsonLd}
+>
+  <VideosPage lang={lang} regular={regular} shorts={shorts} />
+</DefaultLayout>
