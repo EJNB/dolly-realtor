@@ -608,6 +608,9 @@ export const en = {
   'clients.carousel.next': 'Next testimonial',
   'clients.carousel.pause': 'Pause the carousel',
   'clients.carousel.play': 'Resume the carousel',
+  'luxury.investorsPhotoAlt': 'Two-story luxury home with a terrace at sunset',
+  'luxury.financingPhotoAlt':
+    'Luxury living room with white furniture and gold accents',
 } as const;
 
 export type UiKey = keyof typeof en;

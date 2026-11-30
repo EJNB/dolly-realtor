@@ -1,0 +1,55 @@
+---
+import dolly5 from '@/assets/about/dolly-5.webp';
+import LuxuryPage from '@/components/sections/luxury/LuxuryPage.astro';
+import { luxuryPage } from '@/data/luxury-page';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  ogImage,
+  personSchema,
+} from '@/lib/seo';
+
+const lang: Lang = 'es';
+const page = luxuryPage[lang];
+
+const pageTitle = fillSite(page.meta.title);
+const image = await ogImage(
+  dolly5,
+  fillSite(t(lang, 'home.services.luxury.photoAlt')),
+);
+const person = personSchema(lang);
+const jsonLd = graph(
+  {
+    '@type': 'Service',
+    name: page.hero.eyebrow,
+    description: fillSite(page.meta.description),
+    url: new URL(routePath('luxury', lang), site.url).href,
+    inLanguage: lang,
+    provider: { '@id': person['@id'] },
+    areaServed: site.markets.map((city) => ({ '@type': 'City', name: city })),
+    audience: page.segments.map((segment) => ({
+      '@type': 'Audience',
+      audienceType: segment.eyebrow,
+    })),
+  },
+  person,
+  breadcrumbSchema(lang, { name: page.hero.eyebrow, route: 'luxury' }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={fillSite(page.meta.description)}
+  image={image}
+  lang={lang}
+  alternates={alternatesFor('luxury')}
+  jsonLd={jsonLd}
+>
+  <LuxuryPage lang={lang} page={page} />
+</DefaultLayout>

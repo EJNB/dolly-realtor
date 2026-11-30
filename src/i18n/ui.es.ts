@@ -614,4 +614,8 @@ export const es: Record<UiKey, string> = {
   'clients.carousel.next': 'Siguiente testimonio',
   'clients.carousel.pause': 'Pausar el carrusel',
   'clients.carousel.play': 'Reanudar el carrusel',
+  'luxury.investorsPhotoAlt':
+    'Casa de lujo de dos pisos con terraza al atardecer',
+  'luxury.financingPhotoAlt':
+    'Sala de lujo con muebles blancos y detalles dorados',
 };
