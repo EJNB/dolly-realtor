@@ -440,6 +440,21 @@ export const es: Record<UiKey, string> = {
   'calculators.cta.title': '¿Quieres una cifra hecha a tu medida?',
   'calculators.cta.body':
     'Una calculadora te da una idea general. Una preaprobación revisa tu crédito, tus ingresos y tus deudas para mostrarte cuánto podrías pedir prestado.',
+  'booking.meta.title': 'Agenda una consulta con {name}',
+  'booking.meta.description':
+    'Elige el día y la hora para conversar con {name} sobre comprar, vender, financiar o invertir en bienes raíces en Florida y Kentucky.',
+  'booking.eyebrow': 'Agenda una consulta',
+  'booking.title': 'Elige el día y la hora que mejor te queden.',
+  'booking.intro':
+    'Una conversación para conocer tus metas: comprar, vender, financiar o invertir. Te atiendo en español o en inglés.',
+  'booking.stepsTitle': 'Qué esperar',
+  'booking.step1': 'Elige un horario disponible en el calendario.',
+  'booking.step2': 'Recibes la confirmación con los detalles de la cita.',
+  'booking.step3': 'Conversamos sobre tus metas y los próximos pasos.',
+  'booking.contactTitle': '¿Prefieres llamar o escribir?',
+  'booking.widgetTitle': 'Calendario para agendar una consulta con {name}',
+  'booking.fallback': '¿El calendario no carga?',
+  'booking.fallbackLink': 'Ábrelo en una pestaña nueva',
   'nav.menu.services': 'Servicios',
   'nav.menu.resources': 'Recursos',
   'nav.group.buy': 'Comprar',

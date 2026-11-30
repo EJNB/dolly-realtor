@@ -1,0 +1,144 @@
+---
+// Book a consultation: the CRM booking calendar, with what to expect and the
+// direct phone lines beside it.
+import { Clock, Mail, MoveUpRight, Phone } from 'lucide-react';
+
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { booking, contact } = site;
+const fill = (text: string) => text.replaceAll('{name}', site.name);
+
+const steps = [
+  t(lang, 'booking.step1'),
+  t(lang, 'booking.step2'),
+  t(lang, 'booking.step3'),
+];
+const phones = [
+  { label: t(lang, 'contact.realEstate'), phone: contact.realEstatePhone },
+  { label: t(lang, 'contact.mortgage'), phone: contact.mortgagePhone },
+];
+---
+
+<div class="bg-dt-ivory">
+  <section class="hero-padding">
+    <div class="container grid gap-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
+      <div class="lg:col-start-1 lg:row-start-1">
+        <header>
+          <LegalEyebrow>{t(lang, 'booking.eyebrow')}</LegalEyebrow>
+          <h1
+            class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl"
+          >
+            {t(lang, 'booking.title')}
+          </h1>
+          <p class="text-dt-graphite mt-6 max-w-xl text-base md:text-lg">
+            {t(lang, 'booking.intro')}
+          </p>
+        </header>
+      </div>
+
+      {/* Full width: below ~1000px the CRM form step overflows sideways. */}
+      <div class="lg:col-span-2 lg:row-start-2">
+        <div class="overflow-hidden rounded-xl">
+          <iframe
+            src={booking.widgetUrl}
+            id={booking.iframeId}
+            title={fill(t(lang, 'booking.widgetTitle'))}
+            scrolling="no"
+            class="block min-h-[720px] w-full overflow-hidden border-0"
+          ></iframe>
+        </div>
+        <p class="text-dt-graphite mt-4 text-sm">
+          {t(lang, 'booking.fallback')}
+          <a
+            href={booking.widgetUrl}
+            target="_blank"
+            rel="noopener"
+            class="text-dt-gold-text inline-flex items-center gap-1 hover:underline"
+          >
+            {t(lang, 'booking.fallbackLink')}
+            <MoveUpRight aria-hidden="true" className="size-3.5" />
+            <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
+          </a>
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-10 lg:col-start-2 lg:row-start-1">
+        <div>
+          <h2
+            class="text-dt-gold-text font-mono text-[0.6875rem] tracking-[0.25em] uppercase"
+          >
+            {t(lang, 'booking.stepsTitle')}
+          </h2>
+          <ol class="mt-5 flex flex-col gap-4">
+            {
+              steps.map((step, i) => (
+                <li class="flex items-start gap-4">
+                  <span class="border-dt-gold/60 text-dt-gold-text grid size-8 shrink-0 place-items-center rounded-full border font-mono text-xs">
+                    {i + 1}
+                  </span>
+                  <span class="text-dt-navy pt-1 text-base">{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="border-dt-silver/70 rounded-xl border bg-white p-6">
+          <h2 class="text-dt-navy text-lg font-normal tracking-tight">
+            {t(lang, 'booking.contactTitle')}
+          </h2>
+          <ul class="text-dt-graphite mt-4 flex flex-col gap-3 text-sm">
+            {
+              phones.map(({ label, phone }) => (
+                <li>
+                  <a
+                    href={phone.href}
+                    class="hover:text-dt-navy inline-flex items-center gap-3 transition-colors"
+                  >
+                    <Phone
+                      aria-hidden="true"
+                      className="text-dt-gold-text size-4"
+                      strokeWidth={1.5}
+                    />
+                    {label}
+                    <span class="text-dt-navy">{phone.display}</span>
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a
+                href={`mailto:${contact.email}`}
+                class="hover:text-dt-navy inline-flex items-center gap-3 transition-colors"
+              >
+                <Mail
+                  aria-hidden="true"
+                  className="text-dt-gold-text size-4"
+                  strokeWidth={1.5}
+                />
+                <span class="text-dt-navy">{contact.email}</span>
+              </a>
+            </li>
+            <li class="inline-flex items-center gap-3">
+              <Clock
+                aria-hidden="true"
+                className="text-dt-gold-text size-4"
+                strokeWidth={1.5}
+              />
+              {t(lang, 'about.contact.hoursValue')}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline src={booking.embedScript} type="text/javascript"></script>

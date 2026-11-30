@@ -1,0 +1,47 @@
+---
+import BookingPage from '@/components/sections/booking/BookingPage.astro';
+import { routePath } from '@/data/routes';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import {
+  alternatesFor,
+  breadcrumbSchema,
+  fillSite,
+  graph,
+  personSchema,
+} from '@/lib/seo';
+
+const lang: Lang = 'es';
+
+const pageTitle = fillSite(t(lang, 'booking.meta.title'));
+const person = personSchema(lang);
+const jsonLd = graph(
+  {
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: new URL(routePath('consultation', lang), site.url).href,
+    inLanguage: lang,
+    about: { '@id': person['@id'] },
+    potentialAction: {
+      '@type': 'ReserveAction',
+      target: site.booking.widgetUrl,
+    },
+  },
+  person,
+  breadcrumbSchema(lang, {
+    name: t(lang, 'booking.eyebrow'),
+    route: 'consultation',
+  }),
+);
+---
+
+<DefaultLayout
+  title={pageTitle}
+  description={fillSite(t(lang, 'booking.meta.description'))}
+  lang={lang}
+  alternates={alternatesFor('consultation')}
+  jsonLd={jsonLd}
+>
+  <BookingPage lang={lang} />
+</DefaultLayout>

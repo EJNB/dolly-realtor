@@ -436,6 +436,21 @@ export const en = {
   'calculators.cta.title': 'Want a number made for you?',
   'calculators.cta.body':
     'A calculator gives you a general idea. A pre-approval reviews your credit, income and debts to show how much you could borrow.',
+  'booking.meta.title': 'Book a consultation with {name}',
+  'booking.meta.description':
+    'Pick a day and time to talk with {name} about buying, selling, financing or investing in real estate in Florida and Kentucky.',
+  'booking.eyebrow': 'Book a consultation',
+  'booking.title': 'Pick the day and time that work best for you.',
+  'booking.intro':
+    'A conversation about your goals: buying, selling, financing or investing. I work with you in English or Spanish.',
+  'booking.stepsTitle': 'What to expect',
+  'booking.step1': 'Choose an open time on the calendar.',
+  'booking.step2': 'You get a confirmation with the meeting details.',
+  'booking.step3': 'We talk about your goals and the next steps.',
+  'booking.contactTitle': 'Prefer to call or email?',
+  'booking.widgetTitle': 'Calendar to book a consultation with {name}',
+  'booking.fallback': 'Calendar not loading?',
+  'booking.fallbackLink': 'Open it in a new tab',
   'nav.menu.services': 'Services',
   'nav.menu.resources': 'Resources',
   'nav.group.buy': 'Buy',
