@@ -1,0 +1,134 @@
+---
+// One seminar: date, time, place and format; upcoming events are featured
+// with their topics and a registration button.
+import { CalendarDays, Clock, MapPin, MoveUpRight } from 'lucide-react';
+
+import { t, type Lang } from '@/i18n';
+import {
+  formatEventDate,
+  formatEventTime,
+  type EventEntry,
+} from '@/lib/events';
+import { goldLinkButton } from '@/lib/link-buttons';
+
+interface Props {
+  event: EventEntry;
+  lang: Lang;
+  featured?: boolean;
+}
+
+const { event, lang, featured = false } = Astro.props;
+const data = event.data;
+---
+
+<article
+  class:list={[
+    'flex h-full flex-col gap-6 rounded-xl border bg-white p-7 md:p-8',
+    featured
+      ? 'border-dt-gold/60 lg:flex-row lg:gap-12'
+      : 'border-dt-silver/70',
+  ]}
+>
+  <div class:list={['flex flex-col gap-4', featured && 'lg:w-72 lg:shrink-0']}>
+    <div class="flex flex-wrap gap-2">
+      <span
+        class="text-dt-navy bg-dt-ivory rounded-full px-3 py-1 font-mono text-[0.625rem] tracking-[0.15em] uppercase"
+      >
+        {t(lang, `events.audience.${data.audience}`)}
+      </span>
+      <span
+        class="text-dt-gold-text border-dt-gold/50 rounded-full border px-3 py-1 font-mono text-[0.625rem] tracking-[0.15em] uppercase"
+      >
+        {t(lang, `events.format.${data.format}`)}
+      </span>
+    </div>
+    <dl class="text-dt-navy flex flex-col gap-3 text-sm">
+      <div class="flex items-start gap-3">
+        <dt class="sr-only">{t(lang, 'events.when')}</dt>
+        <CalendarDays
+          aria-hidden="true"
+          className="text-dt-gold-text mt-0.5 size-4 shrink-0"
+          strokeWidth={1.5}
+        />
+        <dd class="first-letter:uppercase">
+          <time datetime={data.start}>{formatEventDate(data.start, lang)}</time>
+        </dd>
+      </div>
+      <div class="flex items-start gap-3">
+        <dt class="sr-only">{t(lang, 'events.time')}</dt>
+        <Clock
+          aria-hidden="true"
+          className="text-dt-gold-text mt-0.5 size-4 shrink-0"
+          strokeWidth={1.5}
+        />
+        <dd>{formatEventTime(data.start, data.end, lang)} (ET)</dd>
+      </div>
+      {
+        data.venue && (
+          <div class="flex items-start gap-3">
+            <dt class="sr-only">{t(lang, 'events.where')}</dt>
+            <MapPin
+              aria-hidden="true"
+              className="text-dt-gold-text mt-0.5 size-4 shrink-0"
+              strokeWidth={1.5}
+            />
+            <dd>
+              {data.venue.name}
+              <span class="text-dt-graphite block">{data.venue.address}</span>
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+
+  <div class="flex flex-1 flex-col">
+    <h3
+      class:list={[
+        'text-dt-navy font-light tracking-tight',
+        featured ? 'text-2xl md:text-3xl' : 'text-xl',
+      ]}
+    >
+      {data.title}
+    </h3>
+    <p class="text-dt-graphite mt-3 text-sm leading-relaxed md:text-base">
+      {data.summary}
+    </p>
+    {
+      featured && data.topics.length > 0 && (
+        <ul class="mt-5 grid gap-2 sm:grid-cols-2">
+          {data.topics.map((topic) => (
+            <li class="text-dt-navy flex items-start gap-3 text-sm">
+              <span
+                aria-hidden="true"
+                class="bg-dt-gold mt-2 h-px w-3 shrink-0"
+              />
+              {topic}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      featured && (data.registrationUrl || data.priceNote) && (
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          {data.registrationUrl && (
+            <a
+              href={data.registrationUrl}
+              target="_blank"
+              rel="noopener"
+              class={goldLinkButton}
+            >
+              {t(lang, 'events.register')}
+              <MoveUpRight className="size-4" strokeWidth={1.5} />
+              <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
+            </a>
+          )}
+          {data.priceNote && (
+            <p class="text-dt-graphite text-sm">{data.priceNote}</p>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>

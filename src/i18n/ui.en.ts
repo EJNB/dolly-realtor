@@ -551,6 +551,31 @@ export const en = {
     'Leave your details and I will reach out to talk about your situation, with no obligation.',
   'service.more': 'Other services',
   'service.viewAll': 'View all',
+  'events.audience.investors': 'Investors',
+  'events.audience.firstTimeBuyers': 'First-time buyers',
+  'events.audience.general': 'General public',
+  'events.format.inPerson': 'In person',
+  'events.format.virtual': 'Virtual',
+  'events.format.hybrid': 'In person and on Zoom',
+  'events.when': 'Date',
+  'events.time': 'Time',
+  'events.where': 'Place',
+  'events.register': 'Save my seat',
+  'eventForm.interest': 'What are you interested in?',
+  'eventForm.interest.investorSeminar': 'Investor seminar',
+  'eventForm.interest.firstHomeWorkshop': 'First-time buyer workshop',
+  'eventForm.interest.speaking': 'Invite Dolly to my organization',
+  'eventForm.attendance': 'How would you like to attend?',
+  'eventForm.attendance.inPerson': 'In person',
+  'eventForm.attendance.virtual': 'On Zoom',
+  'eventForm.attendance.either': 'Either',
+  'eventForm.organization': 'Company or organization',
+  'eventForm.messagePlaceholder':
+    'Tell me what you would like to learn or any questions you have.',
+  'eventForm.speakingPlaceholder':
+    'Tell us about the event: approximate date, audience, topic and language.',
+  'eventForm.submit': 'Let me know',
+  'eventForm.submit.speaking': 'Send invitation',
 } as const;
 
 export type UiKey = keyof typeof en;

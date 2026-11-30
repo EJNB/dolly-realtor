@@ -1,0 +1,270 @@
+---
+// Speaking & events: upcoming seminars (or an empty state), the two seminar
+// formats, past events, speaking invitations and the "tell me" form.
+import { Picture } from 'astro:assets';
+import { CalendarDays, Check, Mic, MoveUpRight, Users } from 'lucide-react';
+
+import dolly18 from '@/assets/about/dolly-18.webp';
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import EventCard from '@/components/sections/events/EventCard.astro';
+import EventLeadForm from '@/components/sections/events/event-lead-form';
+import type { EventsPage } from '@/data/events-page';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import type { EventEntry } from '@/lib/events';
+import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
+
+interface Props {
+  lang: Lang;
+  page: EventsPage;
+  upcoming: EventEntry[];
+  past: EventEntry[];
+}
+
+const { lang, page, upcoming, past } = Astro.props;
+const photoAlt = t(lang, 'about.stats.photo18.alt').replaceAll(
+  '{name}',
+  site.name,
+);
+---
+
+<div class="bg-dt-ivory">
+  <section class="hero-padding">
+    <div class="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <header>
+        <LegalEyebrow>{page.hero.eyebrow}</LegalEyebrow>
+        <h1
+          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
+        >
+          {page.hero.title}
+        </h1>
+        <p class="text-dt-graphite mt-6 max-w-xl text-base md:text-lg">
+          {page.hero.intro}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#form" class={goldLinkButton}>
+            {page.hero.formCta}
+            <MoveUpRight className="size-4" strokeWidth={1.5} />
+          </a>
+          <a href="#speaking" class={outlineLinkButton}>
+            {page.hero.speakingCta}
+          </a>
+        </div>
+      </header>
+      <Picture
+        src={dolly18}
+        alt={photoAlt}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="eager"
+        class="aspect-[4/5] w-full rounded-xl object-cover md:aspect-[4/3] lg:aspect-[4/5]"
+        style="object-position: 50% 18%"
+      />
+    </div>
+  </section>
+
+  <section class="section-padding bg-card" aria-labelledby="upcoming-title">
+    <div class="container">
+      <h2
+        id="upcoming-title"
+        class="text-dt-navy text-3xl leading-tight font-light tracking-tight md:text-4xl"
+      >
+        {page.upcoming.title}
+      </h2>
+      {
+        upcoming.length > 0 ? (
+          <ul class="mt-10 flex flex-col gap-6">
+            {upcoming.map((event) => (
+              <li>
+                <EventCard event={event} lang={lang} featured />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="border-dt-gold/50 bg-dt-ivory mt-10 flex flex-col gap-6 rounded-xl border p-8 md:flex-row md:items-center md:justify-between md:p-10">
+            <div class="flex items-start gap-5">
+              <span class="text-dt-navy grid size-12 shrink-0 place-items-center rounded-full bg-[image:var(--dt-gold-gradient)]">
+                <CalendarDays className="size-5" strokeWidth={1.5} />
+              </span>
+              <div>
+                <p class="text-dt-navy text-xl font-normal tracking-tight">
+                  {page.upcoming.emptyTitle}
+                </p>
+                <p class="text-dt-graphite mt-2 max-w-xl text-base">
+                  {page.upcoming.emptyBody}
+                </p>
+              </div>
+            </div>
+            <a href="#form" class:list={[goldLinkButton, 'shrink-0']}>
+              {page.hero.formCta}
+              <MoveUpRight className="size-4" strokeWidth={1.5} />
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section-padding" aria-labelledby="formats-title">
+    <div class="container">
+      <LegalEyebrow>{page.formats.eyebrow}</LegalEyebrow>
+      <h2
+        id="formats-title"
+        class="text-dt-navy mt-6 max-w-3xl text-3xl leading-tight font-light tracking-tight md:text-4xl"
+      >
+        {page.formats.title}
+      </h2>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {
+          page.formats.items.map((format) => (
+            <article class="border-dt-silver/70 flex flex-col rounded-xl border bg-white p-8 md:p-10">
+              <p class="text-dt-gold-text font-mono text-[0.6875rem] tracking-[0.25em] uppercase">
+                {format.eyebrow}
+              </p>
+              <h3 class="text-dt-navy mt-4 text-2xl font-light tracking-tight md:text-3xl">
+                {format.title}
+              </h3>
+              <p class="text-dt-graphite mt-4 text-base">{format.summary}</p>
+              <ul class="mt-6 flex flex-col gap-3">
+                {format.topics.map((topic) => (
+                  <li class="text-dt-navy flex items-start gap-3 text-sm md:text-base">
+                    <Check
+                      aria-hidden="true"
+                      className="text-dt-gold-text mt-1 size-4 shrink-0"
+                      strokeWidth={2}
+                    />
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+              <p class="text-dt-graphite border-dt-silver/70 mt-auto border-t pt-5 text-sm">
+                {format.note}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    past.length > 0 && (
+      <section class="section-padding bg-card" aria-labelledby="past-title">
+        <div class="container">
+          <h2
+            id="past-title"
+            class="text-dt-navy text-3xl leading-tight font-light tracking-tight md:text-4xl"
+          >
+            {page.past.title}
+          </h2>
+          <ul class="mt-10 grid gap-6 lg:grid-cols-2">
+            {past.map((event) => (
+              <li>
+                <EventCard event={event} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section
+    id="speaking"
+    class="section-padding scroll-mt-20"
+    aria-labelledby="speaking-title"
+  >
+    <div
+      class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
+    >
+      <div>
+        <LegalEyebrow>{page.speaking.eyebrow}</LegalEyebrow>
+        <h2
+          id="speaking-title"
+          class="text-dt-navy mt-6 text-3xl leading-tight font-light tracking-tight md:text-4xl"
+        >
+          {page.speaking.title}
+        </h2>
+        <p class="text-dt-graphite mt-5 text-base md:text-lg">
+          {page.speaking.body}
+        </p>
+        <a href="#form" class:list={[outlineLinkButton, 'mt-8']}>
+          {page.hero.speakingCta}
+          <MoveUpRight className="size-4" strokeWidth={1.5} />
+        </a>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="border-dt-silver/70 rounded-xl border bg-white p-7">
+          <Mic
+            aria-hidden="true"
+            className="text-dt-gold-text size-6"
+            strokeWidth={1.5}
+          />
+          <h3 class="text-dt-navy mt-4 text-lg font-normal tracking-tight">
+            {page.speaking.topicsTitle}
+          </h3>
+          <ul class="mt-4 flex flex-col gap-3">
+            {
+              page.speaking.topics.map((topic) => (
+                <li class="text-dt-graphite flex items-start gap-3 text-sm">
+                  <span
+                    aria-hidden="true"
+                    class="bg-dt-gold mt-2 h-px w-3 shrink-0"
+                  />
+                  {topic}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="border-dt-silver/70 rounded-xl border bg-white p-7">
+          <Users
+            aria-hidden="true"
+            className="text-dt-gold-text size-6"
+            strokeWidth={1.5}
+          />
+          <h3 class="text-dt-navy mt-4 text-lg font-normal tracking-tight">
+            {page.speaking.audiencesTitle}
+          </h3>
+          <ul class="mt-4 flex flex-col gap-3">
+            {
+              page.speaking.audiences.map((audience) => (
+                <li class="text-dt-graphite flex items-start gap-3 text-sm">
+                  <span
+                    aria-hidden="true"
+                    class="bg-dt-gold mt-2 h-px w-3 shrink-0"
+                  />
+                  {audience}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="section-padding bg-card scroll-mt-20">
+    <div
+      class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
+    >
+      <div>
+        <LegalEyebrow>{page.form.eyebrow}</LegalEyebrow>
+        <h2
+          class="text-dt-navy mt-6 text-3xl leading-tight font-light tracking-tight md:text-4xl"
+        >
+          {page.form.title}
+        </h2>
+        <p class="text-dt-graphite mt-5 max-w-md text-base">
+          {page.form.intro}
+        </p>
+      </div>
+      <div
+        class="border-dt-silver/70 bg-dt-ivory rounded-xl border p-6 md:p-10"
+      >
+        <EventLeadForm lang={lang} client:visible />
+      </div>
+    </div>
+  </section>
+</div>
