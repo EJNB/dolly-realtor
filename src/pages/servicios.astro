@@ -16,7 +16,7 @@ import { getServices, serviceHref } from '@/lib/services';
 
 const lang: Lang = 'es';
 
-const entries = await getServices(lang);
+const entries = (await getServices(lang)).filter((entry) => entry.data.listed);
 const services = await Promise.all(
   entries.map(async (entry) => ({
     key: entry.data.translationKey,

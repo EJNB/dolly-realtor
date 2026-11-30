@@ -61,6 +61,9 @@ const services = defineCollection({
       // Guides already have their own page, so they only appear in the grid.
       detailPage: z.boolean().default(true),
       form: z.enum(['buyer', 'seller']).optional(),
+      // False for educational pages that reuse the layout (investment
+      // resources): they stay out of the services grid and "other services".
+      listed: z.boolean().default(true),
     }),
 });
 

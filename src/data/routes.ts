@@ -13,6 +13,10 @@ export const routes = {
   sellers: { es: '/vendedores/', en: '/en/sellers/' },
   homeValuation: { es: '/valoracion-de-casa/', en: '/en/home-valuation/' },
   luxury: { es: '/luxury-collection/', en: '/en/luxury-collection/' },
+  investmentResources: {
+    es: '/recursos-para-inversionistas/',
+    en: '/en/investment-resources/',
+  },
   investment: { es: '/inversion/', en: '/en/investment-properties/' },
   newConstruction: { es: '/construccion-nueva/', en: '/en/new-construction/' },
   loanPrograms: {
@@ -63,6 +67,7 @@ const DARK_HERO_ROUTES: RouteKey[] = [
   'newConstruction',
   'investment',
   'homeValuation',
+  'investmentResources',
 ];
 
 /** True on a page with a dark hero, in any language. */

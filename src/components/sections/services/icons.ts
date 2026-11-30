@@ -1,5 +1,6 @@
 // Lucide icons named in each service's `icon` frontmatter field.
 import {
+  BookOpen,
   ChartColumn,
   Hammer,
   Handshake,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
+  BookOpen,
   ChartColumn,
   Hammer,
   House,

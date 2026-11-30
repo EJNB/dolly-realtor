@@ -22,10 +22,10 @@ interface Props {
 const { lang, entry, others } = Astro.props;
 const service = entry.data;
 const Icon = serviceIcon(service.icon);
-const groupLabel = t(
-  lang,
-  service.group === 'buy' ? 'nav.group.buy' : 'nav.group.sell',
-);
+// Unlisted entries are resource pages: they sit under Resources, not Services.
+const groupLabel = !service.listed
+  ? t(lang, 'nav.menu.resources')
+  : t(lang, service.group === 'buy' ? 'nav.group.buy' : 'nav.group.sell');
 const { mortgage } = site.licenses;
 ---
 
@@ -58,12 +58,18 @@ const { mortgage } = site.licenses;
       <nav aria-label="Breadcrumb">
         <ol class="text-dt-silver flex items-center gap-2 text-sm">
           <li>
-          <a
-            href={routePath('services', lang)}
-            class="transition-colors hover:text-white"
-          >
-            {t(lang, 'services.badge')}
-          </a>
+            {
+              service.listed ? (
+                <a
+                  href={routePath('services', lang)}
+                  class="transition-colors hover:text-white"
+                >
+                  {t(lang, 'services.badge')}
+                </a>
+              ) : (
+                t(lang, 'nav.menu.resources')
+              )
+            }
           </li>
           <li aria-hidden="true">/</li>
           <li class="min-w-0 truncate text-white" aria-current="page">
