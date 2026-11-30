@@ -32,7 +32,7 @@ const ROUTES: Record<ServiceKey, RouteKey> = {
   buy: 'buyers',
   sell: 'sellers',
   valuation: 'homeValuation',
-  mortgage: 'mortgage',
+  mortgage: 'loanPrograms',
   luxury: 'luxury',
 };
 

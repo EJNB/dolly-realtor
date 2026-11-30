@@ -28,7 +28,7 @@ const BODY: UiKey[] = [
 const HELP_LINKS: { key: UiKey; route: RouteKey }[] = [
   { key: 'about.story.buy', route: 'buyers' },
   { key: 'about.story.sell', route: 'sellers' },
-  { key: 'about.story.mortgage', route: 'mortgage' },
+  { key: 'about.story.mortgage', route: 'loanPrograms' },
 ];
 
 const containerVariants = {

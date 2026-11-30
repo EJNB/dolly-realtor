@@ -15,7 +15,6 @@ export const routes = {
   luxury: { es: '/luxury-collection/', en: '/en/luxury-collection/' },
   investment: { es: '/inversion/', en: '/en/investment-properties/' },
   newConstruction: { es: '/construccion-nueva/', en: '/en/new-construction/' },
-  mortgage: { es: '/hipotecas/', en: '/en/mortgage/' },
   loanPrograms: {
     es: '/hipotecas/programas-de-prestamo/',
     en: '/en/mortgage/loan-programs/',
@@ -31,7 +30,6 @@ export const routes = {
   clients: { es: '/clientes/', en: '/en/clients/' },
   consultation: { es: '/agendar-cita/', en: '/en/book-a-consultation/' },
   vipList: { es: '/propiedades-vip/', en: '/en/vip-properties/' },
-  sitemap: { es: '/mapa-del-sitio/', en: '/en/sitemap/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;
