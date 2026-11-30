@@ -3,7 +3,12 @@
 // licensing and copyright (see propuesta-header-footer.md).
 import EqualHousingIcon from '@/components/icons/EqualHousingIcon.astro';
 import { SOCIAL_ICON_PATHS } from '@/components/icons/social-icons';
-import { routePath, type RouteKey } from '@/data/routes';
+import {
+  linkAttrs,
+  routePath,
+  type LinkTarget,
+  type RouteKey,
+} from '@/data/routes';
 import { site } from '@/data/site';
 import { getLocalizedPath, t, type Lang } from '@/i18n';
 import type { UiKey } from '@/i18n/ui.en';
@@ -17,15 +22,16 @@ const { lang } = Astro.props;
 const { contact, licenses } = site;
 const year = new Date().getFullYear();
 
-const services: { label: UiKey; route: RouteKey }[] = [
+const services: { label: UiKey; route: LinkTarget }[] = [
   { label: 'service.homeBuying', route: 'buyers' },
   { label: 'service.homeSelling', route: 'sellers' },
   { label: 'service.luxury', route: 'luxury' },
   { label: 'service.investmentProperties', route: 'investment' },
   { label: 'service.newConstruction', route: 'newConstruction' },
-  { label: 'service.relocation', route: 'relocation' },
-  { label: 'service.preApprovals', route: 'preApproval' },
-  { label: 'service.refinancing', route: 'refinance' },
+  {
+    label: 'service.preApprovals',
+    route: { url: licenses.mortgage.preApprovalUrl },
+  },
   { label: 'service.seminars', route: 'events' },
 ];
 
@@ -60,18 +66,16 @@ const legalNav = footerLegal.flatMap(({ slug, label }) => {
 });
 
 const resources: { label: UiKey; route: RouteKey }[] = [
-  { label: 'nav.blog', route: 'blog' },
   { label: 'nav.videos', route: 'videos' },
   { label: 'nav.guides', route: 'guides' },
   { label: 'nav.events', route: 'events' },
-  { label: 'nav.faq', route: 'faq' },
   { label: 'nav.testimonials', route: 'clients' },
 ];
 
 const navColumns: {
   id: string;
   title: UiKey;
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; target?: string; rel?: string }[];
   more?: { label: string; href: string };
 }[] = [
   {
@@ -79,7 +83,7 @@ const navColumns: {
     title: 'footer.col.services',
     links: services.map((l) => ({
       label: t(lang, l.label),
-      href: routePath(l.route, lang),
+      ...linkAttrs(l.route, lang),
     })),
   },
   {
@@ -224,7 +228,12 @@ const labelClass =
             <ul class="mt-5 space-y-3 text-sm">
               {col.links.map((l) => (
                 <li>
-                  <a href={l.href} class={linkClass}>
+                  <a
+                    href={l.href}
+                    target={l.target}
+                    rel={l.rel}
+                    class={linkClass}
+                  >
                     {l.label}
                   </a>
                 </li>

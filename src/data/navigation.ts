@@ -1,15 +1,22 @@
-// Main menu: four panels with link groups and a feature card, plus Luxury
-// Collection as a direct link. Labels are i18n keys; hrefs come from
+// Main menu: Services, Mortgages, Resources and About open panels with link
+// groups and a feature card; Luxury Collection is a direct link. Labels are i18n keys; hrefs come from
 // `routes`, so slugs live in one place.
-import type { RouteKey } from '@/data/routes';
+import type { LinkTarget, RouteKey } from '@/data/routes';
+import { site } from '@/data/site';
 import type { UiKey } from '@/i18n';
 
-export type MenuKey = 'buy' | 'sell' | 'mortgage' | 'about';
+// Every pre-approval link goes to the online application.
+const preApproval: LinkTarget = { url: site.licenses.mortgage.preApprovalUrl };
+
+const youtubeUrl =
+  site.social.find((profile) => profile.network === 'youtube')?.url ?? '';
+
+export type MenuKey = 'services' | 'mortgage' | 'resources' | 'about';
 
 export type NavLink = {
   label: UiKey;
   description?: UiKey;
-  route: RouteKey;
+  route: LinkTarget;
 };
 
 export type NavGroup = {
@@ -23,7 +30,7 @@ export type NavFeature = {
   eyebrow: UiKey;
   title: UiKey;
   cta: UiKey;
-  route: RouteKey;
+  route: LinkTarget;
 };
 
 export type NavMenu = {
@@ -32,6 +39,8 @@ export type NavMenu = {
   label: UiKey;
   groups: NavGroup[];
   feature: NavFeature;
+  // Optional "view all" link under the groups.
+  viewAll?: { label: UiKey; route: RouteKey };
 };
 
 export type NavDirectLink = {
@@ -46,21 +55,16 @@ export type NavEntry = NavMenu | NavDirectLink;
 export const navEntries: NavEntry[] = [
   {
     kind: 'menu',
-    key: 'buy',
-    label: 'nav.menu.buy',
+    key: 'services',
+    label: 'nav.menu.services',
     groups: [
       {
-        title: 'nav.buy',
+        title: 'nav.group.buy',
         links: [
           {
-            label: 'nav.buyers',
-            description: 'nav.desc.buyers',
+            label: 'nav.buyerGuide',
+            description: 'nav.desc.buyerGuide',
             route: 'buyers',
-          },
-          {
-            label: 'nav.vipList',
-            description: 'nav.desc.vipList',
-            route: 'vipList',
           },
           {
             label: 'nav.firstHome',
@@ -68,31 +72,28 @@ export const navEntries: NavEntry[] = [
             route: 'firstHome',
           },
           {
+            label: 'nav.newConstruction',
+            description: 'nav.desc.newConstruction',
+            route: 'newConstruction',
+          },
+          {
             label: 'nav.investment',
             description: 'nav.desc.investment',
             route: 'investment',
           },
+          {
+            label: 'nav.vipList',
+            description: 'nav.desc.vipList',
+            route: 'vipList',
+          },
         ],
       },
-    ],
-    feature: {
-      eyebrow: 'nav.feature.buy.eyebrow',
-      title: 'nav.feature.buy.title',
-      cta: 'nav.feature.buy.cta',
-      route: 'vipList',
-    },
-  },
-  {
-    kind: 'menu',
-    key: 'sell',
-    label: 'nav.menu.sell',
-    groups: [
       {
-        title: 'nav.sell',
+        title: 'nav.group.sell',
         links: [
           {
-            label: 'nav.sellers',
-            description: 'nav.desc.sellers',
+            label: 'nav.sellerGuide',
+            description: 'nav.desc.sellerGuide',
             route: 'sellers',
           },
           {
@@ -103,11 +104,12 @@ export const navEntries: NavEntry[] = [
         ],
       },
     ],
+    viewAll: { label: 'nav.allServices', route: 'services' },
     feature: {
-      eyebrow: 'nav.feature.sell.eyebrow',
-      title: 'nav.feature.sell.title',
-      cta: 'nav.feature.sell.cta',
-      route: 'homeValuation',
+      eyebrow: 'nav.feature.services.eyebrow',
+      title: 'nav.feature.services.title',
+      cta: 'nav.feature.services.cta',
+      route: 'vipList',
     },
   },
   {
@@ -121,17 +123,12 @@ export const navEntries: NavEntry[] = [
           {
             label: 'nav.preApproval',
             description: 'nav.desc.preApproval',
-            route: 'preApproval',
+            route: preApproval,
           },
           {
             label: 'nav.loanPrograms',
             description: 'nav.desc.loanPrograms',
             route: 'loanPrograms',
-          },
-          {
-            label: 'nav.refinance',
-            description: 'nav.desc.refinance',
-            route: 'refinance',
           },
           {
             label: 'nav.calculators',
@@ -145,7 +142,7 @@ export const navEntries: NavEntry[] = [
       eyebrow: 'nav.feature.mortgage.eyebrow',
       title: 'nav.feature.mortgage.title',
       cta: 'nav.feature.mortgage.cta',
-      route: 'preApproval',
+      route: preApproval,
     },
   },
   {
@@ -153,6 +150,34 @@ export const navEntries: NavEntry[] = [
     key: 'luxury',
     label: 'nav.menu.luxury',
     route: 'luxury',
+  },
+  {
+    kind: 'menu',
+    key: 'resources',
+    label: 'nav.menu.resources',
+    groups: [
+      {
+        title: 'nav.group.resources',
+        links: [
+          {
+            label: 'nav.videos',
+            description: 'nav.desc.videos',
+            route: 'videos',
+          },
+          {
+            label: 'nav.guides',
+            description: 'nav.desc.guides',
+            route: 'guides',
+          },
+        ],
+      },
+    ],
+    feature: {
+      eyebrow: 'nav.feature.resources.eyebrow',
+      title: 'nav.feature.resources.title',
+      cta: 'nav.feature.resources.cta',
+      route: { url: youtubeUrl },
+    },
   },
   {
     kind: 'menu',
@@ -182,16 +207,6 @@ export const navEntries: NavEntry[] = [
             description: 'nav.desc.contact',
             route: 'contact',
           },
-        ],
-      },
-      {
-        title: 'nav.group.learn',
-        compact: true,
-        links: [
-          { label: 'nav.blog', route: 'blog' },
-          { label: 'nav.videos', route: 'videos' },
-          { label: 'nav.guides', route: 'guides' },
-          { label: 'nav.faq', route: 'faq' },
         ],
       },
     ],

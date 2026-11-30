@@ -63,6 +63,17 @@ export const site = {
       },
     ] satisfies Office[],
   },
+  // Google Business Profile, read at build time for the rating and review
+  // count ("Dolly Torres, Mortgage Broker & Real Estate Expert").
+  googlePlaceId: 'ChIJWValOwugaYgRn9K7hmTHA_s',
+  // CRM booking calendar (link.crmvo.com), embedded on the book-a-consultation
+  // page; form_embed.js resizes the iframe to its content.
+  booking: {
+    widgetUrl: 'https://link.crmvo.com/widget/booking/JLrpzittDVHW5qZNghqG',
+    embedScript: 'https://link.crmvo.com/js/form_embed.js',
+    // Element id from the CRM's embed code.
+    iframeId: 'Sfev0Q9R8M0ejrQ9qVG4_1709538477236',
+  },
   // From "Website Footer - Dolly.docx" (July 15, 2026).
   licenses: {
     realEstate: {
@@ -79,6 +90,8 @@ export const site = {
       originatorNmls: '434843',
       companyNmls: '2736702',
       states: ['California', 'Florida', 'Indiana', 'Kentucky', 'Texas'],
+      // Online pre-approval application, under Dolly's NMLS ID.
+      preApprovalUrl: 'https://torres.my1003app.com/434843/register',
     },
   },
   social: [

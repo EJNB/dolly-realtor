@@ -16,7 +16,13 @@ import {
   type NavEntry,
   type NavMenu,
 } from '@/data/navigation';
-import { isHomePath, routePath } from '@/data/routes';
+import {
+  isExternal,
+  hasDarkHero,
+  linkAttrs,
+  routePath,
+  type LinkTarget,
+} from '@/data/routes';
 import { site } from '@/data/site';
 import { languages, t, type Lang } from '@/i18n';
 import type { ResponsivePhoto } from '@/lib/photos';
@@ -54,11 +60,11 @@ function Navbar({
   const lastY = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
   const headerRef = useRef<HTMLElement>(null);
-  const isDarkHero = isHomePath(pathname);
+  const isDarkHero = hasDarkHero(pathname);
 
   const current = withSlash(pathname);
-  const isCurrent = (route: Parameters<typeof routePath>[0]) =>
-    withSlash(routePath(route, lang)) === current;
+  const isCurrent = (target: LinkTarget) =>
+    !isExternal(target) && withSlash(routePath(target, lang)) === current;
   const isEntryActive = (entry: NavEntry) =>
     entry.kind === 'link'
       ? isCurrent(entry.route)
@@ -328,66 +334,86 @@ function MenuPanel({
   onNavigate: () => void;
 }) {
   const { mortgage } = site.licenses;
+  // Side-by-side groups (Buy and Sell) get one column each.
+  const linkColumns =
+    menu.groups.filter((group) => !group.compact).length > 1
+      ? 'grid-cols-1'
+      : 'grid-cols-2';
 
   return (
     <div className="bg-dt-navy bg-navy-gradient overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/10">
       <div className="grid grid-cols-[1fr_17rem] xl:grid-cols-[1fr_19rem]">
-        <div className="flex gap-10 p-8 xl:gap-14 xl:p-10">
-          {menu.groups.map((group) =>
-            group.compact ? (
-              <div
-                key={group.title}
-                className="w-56 shrink-0 border-l border-white/10 pl-8 xl:pl-10"
-              >
-                <p className="text-gold-gradient font-mono text-[0.625rem] tracking-[0.2em] whitespace-nowrap uppercase">
-                  {t(lang, group.title)}
-                </p>
-                <ul className="mt-5 flex flex-col gap-3">
-                  {group.links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={routePath(link.route, lang)}
-                        onClick={onNavigate}
-                        className="text-dt-silver-bright text-sm transition-colors hover:text-white focus-visible:text-white"
-                      >
-                        {t(lang, link.label)}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <div key={group.title} className="min-w-0 flex-1">
-                <p className="text-gold-gradient font-mono text-[0.625rem] tracking-[0.2em] uppercase">
-                  {t(lang, group.title)}
-                </p>
-                <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1">
-                  {group.links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={routePath(link.route, lang)}
-                        onClick={onNavigate}
-                        className="group/link focus-visible:ring-dt-gold/60 -mx-3 block rounded-lg px-3 py-2.5 transition-colors outline-none hover:bg-white/5 focus-visible:bg-white/5 focus-visible:ring-1"
-                      >
-                        <span className="flex items-center gap-1.5 text-[0.9375rem] font-medium tracking-tight text-white">
+        <div className="flex flex-col gap-6 p-8 xl:p-10">
+          <div className="flex gap-10 xl:gap-14">
+            {menu.groups.map((group) =>
+              group.compact ? (
+                <div
+                  key={group.title}
+                  className="w-56 shrink-0 border-l border-white/10 pl-8 xl:pl-10"
+                >
+                  <p className="text-gold-gradient font-mono text-[0.625rem] tracking-[0.2em] whitespace-nowrap uppercase">
+                    {t(lang, group.title)}
+                  </p>
+                  <ul className="mt-5 flex flex-col gap-3">
+                    {group.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          {...linkAttrs(link.route, lang)}
+                          onClick={onNavigate}
+                          className="text-dt-silver-bright text-sm transition-colors hover:text-white focus-visible:text-white"
+                        >
                           {t(lang, link.label)}
-                          <MoveUpRight
-                            aria-hidden
-                            strokeWidth={1.5}
-                            className="text-dt-gold size-3.5 -translate-x-1 opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100"
-                          />
-                        </span>
-                        {link.description && (
-                          <span className="text-dt-silver mt-0.5 block text-[0.8125rem] leading-snug">
-                            {t(lang, link.description)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <div key={group.title} className="min-w-0 flex-1">
+                  <p className="text-gold-gradient font-mono text-[0.625rem] tracking-[0.2em] uppercase">
+                    {t(lang, group.title)}
+                  </p>
+                  <ul className={cn('mt-3 grid gap-x-6 gap-y-1', linkColumns)}>
+                    {group.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          {...linkAttrs(link.route, lang)}
+                          onClick={onNavigate}
+                          className="group/link focus-visible:ring-dt-gold/60 -mx-3 block rounded-lg px-3 py-2.5 transition-colors outline-none hover:bg-white/5 focus-visible:bg-white/5 focus-visible:ring-1"
+                        >
+                          <span className="flex items-center gap-1.5 text-[0.9375rem] font-medium tracking-tight text-white">
+                            {t(lang, link.label)}
+                            <MoveUpRight
+                              aria-hidden
+                              strokeWidth={1.5}
+                              className="text-dt-gold size-3.5 -translate-x-1 opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100"
+                            />
                           </span>
-                        )}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ),
+                          {link.description && (
+                            <span className="text-dt-silver mt-0.5 block text-[0.8125rem] leading-snug">
+                              {t(lang, link.description)}
+                            </span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ),
+            )}
+          </div>
+          {menu.viewAll && (
+            <a
+              href={routePath(menu.viewAll.route, lang)}
+              onClick={onNavigate}
+              className="text-dt-gold group/all inline-flex items-center gap-2 self-start border-t border-white/10 pt-5 text-sm transition-colors hover:text-white"
+            >
+              {t(lang, menu.viewAll.label)}
+              <MoveUpRight
+                aria-hidden
+                className="size-3.5 transition-transform group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5"
+              />
+            </a>
           )}
         </div>
 
@@ -455,7 +481,7 @@ function FeatureCard({
           {t(lang, feature.title)}
         </p>
         <Button size="sm" className={cn(goldButton, 'mt-4')} asChild>
-          <a href={routePath(feature.route, lang)} onClick={onNavigate}>
+          <a {...linkAttrs(feature.route, lang)} onClick={onNavigate}>
             {t(lang, feature.cta)}
             <MoveUpRight className="size-3.5" strokeWidth={1.5} />
           </a>
@@ -650,7 +676,7 @@ function MobileMenu({
                                   {group.links.map((link) => (
                                     <li key={link.label}>
                                       <a
-                                        href={routePath(link.route, lang)}
+                                        {...linkAttrs(link.route, lang)}
                                         onClick={onClose}
                                         className={cn(
                                           'text-dt-graphite hover:text-dt-navy block transition-colors',
@@ -664,6 +690,16 @@ function MobileMenu({
                                 </ul>
                               </div>
                             ))}
+                            {menu.viewAll && (
+                              <a
+                                href={routePath(menu.viewAll.route, lang)}
+                                onClick={onClose}
+                                className="text-dt-gold-text inline-flex items-center gap-1.5 text-sm"
+                              >
+                                {t(lang, menu.viewAll.label)}
+                                <MoveUpRight aria-hidden className="size-3.5" />
+                              </a>
+                            )}
                           </div>
                         </motion.div>
                       )}

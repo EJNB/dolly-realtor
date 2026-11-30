@@ -2,9 +2,9 @@
 import type { ImageMetadata } from 'astro';
 
 import dolly16 from '@/assets/about/dolly-16.webp';
+import dolly17 from '@/assets/about/dolly-17.webp';
 import dolly18 from '@/assets/about/dolly-18.webp';
-import firstHomeSign from '@/assets/home/dolly-torres-clients-first-home-sign.webp';
-import soldSign from '@/assets/home/dolly-torres-clients-sold-sign.webp';
+import dolly22 from '@/assets/about/dolly-22.webp';
 import BaseHead from '@/components/BaseHead.astro';
 import Navbar from '@/components/layout/navbar';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
@@ -36,9 +36,9 @@ const pathname = Astro.url.pathname;
 
 // Feature photo per menu panel: [photo, alt key, object-position].
 const menuPhotoSources: Record<MenuKey, [ImageMetadata, UiKey, string]> = {
-  buy: [firstHomeSign, 'home.services.buy.photoAlt', '50% 50%'],
-  sell: [soldSign, 'home.services.sell.photoAlt', '50% 45%'],
+  services: [dolly22, 'about.stats.photo22.alt', '50% 20%'],
   mortgage: [dolly16, 'home.services.mortgage.photoAlt', '50% 30%'],
+  resources: [dolly17, 'about.stats.photo17.alt', '50% 20%'],
   about: [dolly18, 'about.stats.photo18.alt', '50% 18%'],
 };
 const menuPhotos = Object.fromEntries(

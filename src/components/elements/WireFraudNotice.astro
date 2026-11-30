@@ -1,0 +1,43 @@
+---
+// Wire fraud warning card, shown on the buyer and mortgage pages.
+import { MoveUpRight, ShieldAlert } from 'lucide-react';
+
+import { t, type Lang } from '@/i18n';
+import { getLegalDocs, legalPath } from '@/lib/legal';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// TODO(es): Spanish legal pages are not built yet; fall back to English.
+const legalLang: Lang = (await getLegalDocs(lang)).length > 0 ? lang : 'en';
+---
+
+<aside
+  aria-labelledby="wire-fraud-title"
+  class="border-dt-gold/60 flex flex-col gap-4 rounded-xl border bg-white p-8 md:p-10"
+>
+  <ShieldAlert
+    aria-hidden="true"
+    className="text-dt-gold-text size-7"
+    strokeWidth={1.5}
+  />
+  <h2
+    id="wire-fraud-title"
+    class="text-dt-navy text-xl font-normal tracking-tight"
+  >
+    {t(lang, 'mortgage.wire.title')}
+  </h2>
+  <p class="text-dt-graphite text-sm leading-relaxed">
+    {t(lang, 'mortgage.wire.body')}
+  </p>
+  <a
+    href={legalPath('wire-fraud-warning', legalLang)}
+    class="text-dt-gold-text inline-flex items-center gap-2 text-sm hover:underline"
+  >
+    {t(lang, 'mortgage.wire.link')}
+    <MoveUpRight aria-hidden="true" className="size-3.5" />
+  </a>
+</aside>

@@ -7,6 +7,7 @@ export const routes = {
   home: { es: '/', en: '/en/' },
   about: { es: '/nosotros/', en: '/en/about/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
+  services: { es: '/servicios/', en: '/en/services/' },
   buyers: { es: '/compradores/', en: '/en/buyers/' },
   firstHome: { es: '/primera-casa/', en: '/en/first-time-buyers/' },
   sellers: { es: '/vendedores/', en: '/en/sellers/' },
@@ -14,16 +15,7 @@ export const routes = {
   luxury: { es: '/luxury-collection/', en: '/en/luxury-collection/' },
   investment: { es: '/inversion/', en: '/en/investment-properties/' },
   newConstruction: { es: '/construccion-nueva/', en: '/en/new-construction/' },
-  relocation: { es: '/reubicacion/', en: '/en/relocation/' },
   mortgage: { es: '/hipotecas/', en: '/en/mortgage/' },
-  preApproval: {
-    es: '/hipotecas/preaprobacion/',
-    en: '/en/mortgage/pre-approval/',
-  },
-  refinance: {
-    es: '/hipotecas/refinanciamiento/',
-    en: '/en/mortgage/refinance/',
-  },
   loanPrograms: {
     es: '/hipotecas/programas-de-prestamo/',
     en: '/en/mortgage/loan-programs/',
@@ -32,11 +24,9 @@ export const routes = {
     es: '/hipotecas/calculadoras/',
     en: '/en/mortgage/calculators/',
   },
-  blog: { es: '/blog/', en: '/en/blog/' },
   videos: { es: '/videos/', en: '/en/videos/' },
   guides: { es: '/guias/', en: '/en/guides/' },
   events: { es: '/eventos/', en: '/en/events/' },
-  faq: { es: '/preguntas-frecuentes/', en: '/en/faq/' },
   // Clients and testimonials share one page, on the old /clientes/ slug.
   clients: { es: '/clientes/', en: '/en/clients/' },
   consultation: { es: '/agendar-cita/', en: '/en/book-a-consultation/' },
@@ -50,7 +40,27 @@ export function routePath(key: RouteKey, lang: Lang): string {
   return routes[key][lang];
 }
 
-/** True on the Home page in any language (it has a dark hero). */
-export function isHomePath(pathname: string): boolean {
-  return (Object.values(routes.home) as string[]).includes(pathname);
+/** A site route, or an external page that opens in a new tab. */
+export type LinkTarget = RouteKey | { url: string };
+
+export function isExternal(target: LinkTarget): target is { url: string } {
+  return typeof target !== 'string';
+}
+
+/** href, plus target/rel for external pages, ready to spread on an <a>. */
+export function linkAttrs(target: LinkTarget, lang: Lang) {
+  return isExternal(target)
+    ? { href: target.url, target: '_blank', rel: 'noopener' }
+    : { href: routePath(target, lang) };
+}
+
+// Pages whose hero is a dark photo, so the header starts in its light style.
+const DARK_HERO_ROUTES: RouteKey[] = ['home', 'luxury'];
+
+/** True on a page with a dark hero, in any language. */
+export function hasDarkHero(pathname: string): boolean {
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return DARK_HERO_ROUTES.some((key) =>
+    (Object.values(routes[key]) as string[]).includes(path),
+  );
 }
