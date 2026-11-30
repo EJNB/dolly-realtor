@@ -1,5 +1,5 @@
 ---
-// Buying and selling guides: hero, lead form, the process in phases (native
+// Buying and selling guides: full-bleed photo hero, lead form, the process in phases (native
 // <details>, so every step stays in the HTML for search engines), costs,
 // tips, FAQ and a closing CTA.
 import type { ImageMetadata } from 'astro';
@@ -52,16 +52,54 @@ const phases = guide.phases.map((phase) => ({
 ---
 
 <div class="bg-dt-ivory">
-  <section class="hero-padding">
-    <div class="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-      <header>
-        <LegalEyebrow>{guide.hero.eyebrow}</LegalEyebrow>
+  <section class="relative isolate overflow-hidden bg-black">
+    <Picture
+      src={photo}
+      alt={photoAlt}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-10 size-full object-cover"
+      style={`object-position: ${photoPosition}`}
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-linear-to-r from-black/85 via-black/55 to-black/20"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-black/70 to-transparent"
+    >
+    </div>
+    <div
+      class="container flex min-h-[78svh] flex-col justify-end pt-40 pb-14 md:pb-20"
+    >
+      <nav aria-label="Breadcrumb">
+        <ol class="text-dt-silver flex items-center gap-2 text-sm">
+          <li>
+            <a
+              href={routePath('services', lang)}
+              class="transition-colors hover:text-white"
+            >
+              {t(lang, 'services.badge')}
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li class="min-w-0 truncate text-white" aria-current="page">
+            {guide.hero.eyebrow}
+          </li>
+        </ol>
+      </nav>
+      <header class="mt-8 max-w-3xl">
         <h1
-          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
+          class="text-gold-gradient text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
         >
           {guide.hero.title}
         </h1>
-        <p class="text-dt-graphite mt-6 max-w-xl text-base md:text-lg">
+        <p class="text-dt-silver-bright mt-6 max-w-2xl text-base md:text-lg">
           {guide.hero.intro}
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
@@ -69,21 +107,14 @@ const phases = guide.phases.map((phase) => ({
             {guide.hero.formCta}
             <MoveUpRight className="size-4" strokeWidth={1.5} />
           </a>
-          <a href={routePath('consultation', lang)} class={outlineLinkButton}>
+          <a
+            href={routePath('consultation', lang)}
+            class="inline-flex h-12 items-center gap-2 rounded-4xl border border-white/30 px-6 text-sm font-medium text-white transition-colors hover:border-white/60"
+          >
             {t(lang, 'nav.cta')}
           </a>
         </div>
       </header>
-      <Picture
-        src={photo}
-        alt={photoAlt}
-        formats={['avif', 'webp']}
-        widths={[480, 720, 960, 1280]}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        loading="eager"
-        class="aspect-[4/5] w-full rounded-xl object-cover md:aspect-[4/3] lg:aspect-[4/5]"
-        style={`object-position: ${photoPosition}`}
-      />
     </div>
   </section>
 

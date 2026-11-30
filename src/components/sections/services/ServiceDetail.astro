@@ -1,6 +1,6 @@
 ---
-// Verdict's service article: breadcrumb, header, wide photo with the MDX body
-// and a sidebar card, then a lead form and the other services.
+// Service page: full-bleed photo hero with the title over it, then the MDX
+// body with a sidebar card, a lead form and the other services.
 import { Picture } from 'astro:assets';
 import { MoveUpRight } from 'lucide-react';
 
@@ -30,65 +30,77 @@ const { mortgage } = site.licenses;
 ---
 
 <div class="bg-dt-ivory">
-  <article class="hero-padding">
-    <div class="container">
+  <section class="relative isolate overflow-hidden bg-black">
+    <Picture
+      src={service.image}
+      alt={service.imageAlt}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-10 size-full object-cover"
+      style={`object-position: ${service.imagePosition}`}
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-linear-to-r from-black/85 via-black/55 to-black/20"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-black/70 to-transparent"
+    >
+    </div>
+    <div
+      class="container flex min-h-[78svh] flex-col justify-end pt-40 pb-14 md:pb-20"
+    >
       <nav aria-label="Breadcrumb">
-        <ol class="text-dt-graphite flex items-center gap-2 text-sm">
+        <ol class="text-dt-silver flex items-center gap-2 text-sm">
           <li>
-            <a
-              href={routePath('services', lang)}
-              class="hover:text-dt-navy transition-colors"
-            >
-              {t(lang, 'services.badge')}
-            </a>
+          <a
+            href={routePath('services', lang)}
+            class="transition-colors hover:text-white"
+          >
+            {t(lang, 'services.badge')}
+          </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li class="text-dt-navy min-w-0 truncate" aria-current="page">
+          <li class="min-w-0 truncate text-white" aria-current="page">
             {service.name}
           </li>
         </ol>
       </nav>
-
-      <header class="mt-10 max-w-4xl md:mt-14">
+      <header class="mt-8 max-w-3xl">
         <div
-          class="text-dt-gold-text flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase"
+          class="text-dt-gold flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase"
         >
           <span
-            class="text-dt-navy grid size-9 place-items-center rounded-full bg-white"
+            class="text-dt-navy grid size-9 place-items-center rounded-full bg-[image:var(--dt-gold-gradient)]"
           >
             <Icon className="size-4" strokeWidth={1.5} />
           </span>
           {groupLabel}
         </div>
         <h1
-          class="text-dt-navy mt-6 text-3xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-[3.5rem]"
+          class="text-gold-gradient mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
         >
           {service.name}
         </h1>
-        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
+        <p class="text-dt-silver-bright mt-6 max-w-2xl text-base md:text-lg">
           {service.tagline}
         </p>
       </header>
-
+    </div>
+  </section>
+  <article class="section-padding">
+    <div class="container">
       <div
-        class="mt-10 grid grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_22rem] lg:gap-6"
+        class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_22rem] lg:gap-6"
       >
         <div class="min-w-0">
-          <figure class="relative aspect-[16/9] overflow-hidden rounded-xl">
-            <Picture
-              src={service.image}
-              alt={service.imageAlt}
-              formats={['avif', 'webp']}
-              widths={[640, 960, 1280, 1600]}
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              loading="eager"
-              class="absolute inset-0 size-full object-cover"
-              style={`object-position: ${service.imagePosition}`}
-            />
-          </figure>
-
           <div
-            class="prose prose-neutral md:prose-lg prose-headings:font-light prose-headings:tracking-tight prose-headings:text-dt-navy prose-p:leading-relaxed prose-p:text-dt-graphite prose-li:text-dt-graphite prose-li:marker:text-dt-gold prose-strong:font-medium prose-strong:text-dt-navy prose-a:text-dt-navy prose-a:decoration-dt-gold prose-a:underline-offset-4 prose-em:text-sm prose-em:text-dt-graphite mt-14 max-w-2xl md:mt-20"
+            class="prose prose-neutral md:prose-lg prose-headings:font-light prose-headings:tracking-tight prose-headings:text-dt-navy prose-p:leading-relaxed prose-p:text-dt-graphite prose-li:text-dt-graphite prose-li:marker:text-dt-gold prose-strong:font-medium prose-strong:text-dt-navy prose-a:text-dt-navy prose-a:decoration-dt-gold prose-a:underline-offset-4 prose-em:text-sm prose-em:text-dt-graphite max-w-2xl"
           >
             <slot />
           </div>

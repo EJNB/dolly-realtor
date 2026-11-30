@@ -53,7 +53,17 @@ export function linkAttrs(target: LinkTarget, lang: Lang) {
 }
 
 // Pages whose hero is a dark photo, so the header starts in its light style.
-const DARK_HERO_ROUTES: RouteKey[] = ['home', 'luxury'];
+// Every service page (and the buying and selling guides) opens on a photo.
+const DARK_HERO_ROUTES: RouteKey[] = [
+  'home',
+  'luxury',
+  'buyers',
+  'sellers',
+  'firstHome',
+  'newConstruction',
+  'investment',
+  'homeValuation',
+];
 
 /** True on a page with a dark hero, in any language. */
 export function hasDarkHero(pathname: string): boolean {
