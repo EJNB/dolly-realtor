@@ -23,6 +23,13 @@ export default defineConfig({
         access: 'secret',
         optional: true,
       }),
+      // Only the real domain is indexed: test deploys (vercel.app, previews)
+      // and local builds get noindex unless this is set to true.
+      SITE_INDEXABLE: envField.boolean({
+        context: 'server',
+        access: 'public',
+        default: false,
+      }),
     },
   },
 

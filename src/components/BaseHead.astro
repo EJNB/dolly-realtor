@@ -3,6 +3,7 @@
 // all pages through the use of the <BaseHead /> component.
 import '@/styles/global.css';
 import { Font } from 'astro:assets';
+import { SITE_INDEXABLE } from 'astro:env/server';
 
 import { defaultLang, type Lang } from '@/i18n';
 import type { SeoImage } from '@/lib/seo';
@@ -43,7 +44,7 @@ const otherLocales = alternates
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta
   name="robots"
-  content={`${SITE_METADATA.robots.index ? 'index' : 'noindex'}, ${SITE_METADATA.robots.follow ? 'follow' : 'nofollow'}`}
+  content={`${SITE_METADATA.robots.index && SITE_INDEXABLE ? 'index' : 'noindex'}, ${SITE_METADATA.robots.follow ? 'follow' : 'nofollow'}`}
 />
 <meta name="author" content={SITE_METADATA.author} />
 
