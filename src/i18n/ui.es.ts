@@ -117,7 +117,7 @@ export const es: Record<UiKey, string> = {
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Desde 2018',
   'about.stats.experience.eyebrow': 'Experiencia',
-  'about.stats.experience.value': '8+',
+  'about.stats.experience.value': '20+',
   'about.stats.experience.body':
     'Años guiando a familias e inversionistas en cada paso de comprar, vender y financiar.',
   'about.stats.markets.eyebrow': 'Mercados',
@@ -203,7 +203,7 @@ export const es: Record<UiKey, string> = {
   'about.contact.form.eyebrow': 'Privado y seguro',
   'about.contact.form.title': 'Cuéntame qué buscas.',
   'about.contact.point1': 'Atención personal y directa',
-  'about.contact.point2': 'Más de 8 años de experiencia',
+  'about.contact.point2': 'Más de 20 años de experiencia',
   'about.contact.point3': 'Reconocimientos de la industria desde 2018',
   'form.field.name': 'Nombre',
   'form.field.namePlaceholder': 'Tu nombre completo',

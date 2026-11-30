@@ -113,7 +113,7 @@ export const en = {
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Since 2018',
   'about.stats.experience.eyebrow': 'Experience',
-  'about.stats.experience.value': '8+',
+  'about.stats.experience.value': '20+',
   'about.stats.experience.body':
     'Years guiding families and investors through every step of buying, selling and financing a home.',
   'about.stats.markets.eyebrow': 'Markets',
@@ -201,7 +201,7 @@ export const en = {
   'about.contact.form.eyebrow': 'Private & secure',
   'about.contact.form.title': "Tell me what you're looking for.",
   'about.contact.point1': 'Personal, direct attention',
-  'about.contact.point2': 'More than 8 years of experience',
+  'about.contact.point2': 'More than 20 years of experience',
   'about.contact.point3': 'Industry recognition since 2018',
   'form.field.name': 'Name',
   'form.field.namePlaceholder': 'Your full name',

@@ -186,11 +186,11 @@ function TrustStrip({
           </p>
         </div>
 
-        <ul className="grid grid-cols-3 text-center lg:w-fit lg:justify-self-end lg:text-end">
+        <ul className="grid grid-cols-3 text-center lg:w-fit lg:justify-self-end">
           {STATS.map((s, i) => (
             <li
               key={s.label}
-              className="relative px-3 last:pr-0 sm:px-5 md:px-6 lg:px-8"
+              className="relative px-4 sm:px-6 md:px-8 lg:px-10"
             >
               {i > 0 && (
                 <span
