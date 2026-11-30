@@ -160,14 +160,34 @@ export const navEntries: NavEntry[] = [
         title: 'nav.group.resources',
         links: [
           {
+            label: 'nav.res.buyingGuide',
+            description: 'nav.desc.res.buyingGuide',
+            route: 'buyers',
+          },
+          {
+            label: 'nav.res.sellingGuide',
+            description: 'nav.desc.res.sellingGuide',
+            route: 'sellers',
+          },
+          {
+            label: 'nav.res.firstHome',
+            description: 'nav.desc.res.firstHome',
+            route: 'firstHome',
+          },
+          {
+            label: 'nav.res.newConstruction',
+            description: 'nav.desc.res.newConstruction',
+            route: 'newConstruction',
+          },
+          {
+            label: 'nav.res.investment',
+            description: 'nav.desc.res.investment',
+            route: 'investmentResources',
+          },
+          {
             label: 'nav.videos',
             description: 'nav.desc.videos',
             route: 'videos',
-          },
-          {
-            label: 'nav.guides',
-            description: 'nav.desc.guides',
-            route: 'guides',
           },
         ],
       },

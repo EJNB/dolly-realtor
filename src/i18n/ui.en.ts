@@ -50,7 +50,6 @@ export const en = {
   'nav.loanPrograms': 'Loan programs',
   'nav.calculators': 'Calculators',
   'nav.videos': 'Videos',
-  'nav.guides': 'Guides & checklists',
   'nav.events': 'Speaking & events',
   'nav.testimonials': 'Testimonials',
   'nav.fairHousing': 'Fair Housing',
@@ -524,7 +523,6 @@ export const en = {
   'nav.desc.newConstruction':
     'A new or custom home, with someone on your side.',
   'nav.desc.videos': 'Short answers to the most common questions.',
-  'nav.desc.guides': 'Checklists to prepare your purchase or sale.',
   'nav.feature.services.eyebrow': 'VIP list',
   'nav.feature.services.title': 'See new properties before anyone else.',
   'nav.feature.services.cta': 'Join the list',
@@ -630,6 +628,17 @@ export const en = {
   'leadForm.step': 'Step {n} of {total}',
   'leadForm.next': 'Next',
   'leadForm.back': 'Back',
+  'nav.res.buyingGuide': 'Home buying guide',
+  'nav.res.sellingGuide': 'Home selling guide',
+  'nav.res.firstHome': 'First-time home buyers',
+  'nav.res.newConstruction': 'New construction and custom homes',
+  'nav.res.investment': 'Investment resources',
+  'nav.desc.res.buyingGuide': 'The 10 steps, from pre-approval to keys.',
+  'nav.desc.res.sellingGuide': 'How to prepare, price and sell your home.',
+  'nav.desc.res.firstHome': 'What you really need and how to start.',
+  'nav.desc.res.newConstruction': 'Land, builder and financing.',
+  'nav.desc.res.investment':
+    'Strategies, cap rate, cash flow and 1031 exchanges.',
 } as const;
 
 export type UiKey = keyof typeof en;

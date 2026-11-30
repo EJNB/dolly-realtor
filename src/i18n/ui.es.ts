@@ -53,7 +53,6 @@ export const es: Record<UiKey, string> = {
   'nav.loanPrograms': 'Programas de préstamo',
   'nav.calculators': 'Calculadoras',
   'nav.videos': 'Videos',
-  'nav.guides': 'Guías y checklists',
   'nav.events': 'Conferencias y eventos',
   'nav.testimonials': 'Testimonios',
   'nav.fairHousing': 'Vivienda justa',
@@ -528,7 +527,6 @@ export const es: Record<UiKey, string> = {
   'nav.desc.newConstruction':
     'Casa nueva o a tu medida, con alguien de tu lado.',
   'nav.desc.videos': 'Respuestas cortas a las dudas más comunes.',
-  'nav.desc.guides': 'Listas para preparar tu compra o tu venta.',
   'nav.feature.services.eyebrow': 'Lista VIP',
   'nav.feature.services.title':
     'Recibe las propiedades nuevas antes que nadie.',
@@ -637,4 +635,15 @@ export const es: Record<UiKey, string> = {
   'leadForm.step': 'Paso {n} de {total}',
   'leadForm.next': 'Siguiente',
   'leadForm.back': 'Atrás',
+  'nav.res.buyingGuide': 'Guía para comprar casa',
+  'nav.res.sellingGuide': 'Guía para vender casa',
+  'nav.res.firstHome': 'Si compras tu primera casa',
+  'nav.res.newConstruction': 'Construcción nueva y a tu medida',
+  'nav.res.investment': 'Recursos para inversionistas',
+  'nav.desc.res.buyingGuide': 'Los 10 pasos, de la preaprobación a las llaves.',
+  'nav.desc.res.sellingGuide': 'Cómo preparar, poner precio y vender tu casa.',
+  'nav.desc.res.firstHome': 'Cuánto necesitas y cómo empezar.',
+  'nav.desc.res.newConstruction': 'Terreno, constructor y financiamiento.',
+  'nav.desc.res.investment':
+    'Estrategias, cap rate, cash flow y 1031 Exchange.',
 };

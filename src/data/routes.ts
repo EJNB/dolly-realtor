@@ -28,7 +28,6 @@ export const routes = {
     en: '/en/mortgage/calculators/',
   },
   videos: { es: '/videos/', en: '/en/videos/' },
-  guides: { es: '/guias/', en: '/en/guides/' },
   events: { es: '/eventos/', en: '/en/events/' },
   // Clients and testimonials share one page, on the old /clientes/ slug.
   clients: { es: '/clientes/', en: '/en/clients/' },
