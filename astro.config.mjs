@@ -6,8 +6,17 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, envField, fontProviders } from 'astro/config';
 
 // https://astro.build/config
+// Absolute URLs (canonical, share image) follow the domain being served: the
+// Vercel production domain until dolly.realtor points here, then dolly.realtor.
+// SITE_URL overrides both.
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://dolly.realtor');
+
 export default defineConfig({
-  site: 'https://dolly.realtor',
+  site: siteUrl,
   i18n: {
     locales: ['es', 'en'],
     defaultLocale: 'es',

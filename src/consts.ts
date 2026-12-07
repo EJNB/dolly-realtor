@@ -34,13 +34,13 @@ export const SITE_METADATA = {
   manifest: '/favicon/site.webmanifest',
   openGraph: {
     siteName: SITE_NAME,
-    // Default share image (brand lockup on navy) for pages without their own.
+    // Default share image (Dolly's portrait) for pages without their own.
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: `${site.name} | ${site.licenses.realEstate.company} · ${site.licenses.mortgage.company}`,
+        alt: site.name,
       },
     ],
   },

@@ -17,8 +17,7 @@ import {
 
 const lang: Lang = 'en';
 
-// The page shares the brand image (default og-image.jpg); Dolly's portrait
-// still goes in the Person entity.
+// Shared links show Dolly's portrait; it also goes in the Person entity.
 const portrait = await ogImage(
   aboutOg,
   fillSite(t(lang, 'about.mission.photoAlt')),
@@ -53,6 +52,7 @@ const jsonLd = graph(
   description={fillSite(t(lang, 'home.meta.description'))}
   lang={lang}
   alternates={alternatesFor('home')}
+  image={portrait}
   jsonLd={jsonLd}
 >
   <HomeSections lang={lang} />
