@@ -72,7 +72,7 @@ export const luxuryPage: Record<Lang, LuxuryPage> = {
         },
         {
           title: 'Casa y financiamiento, juntos',
-          body: 'Como también soy originadora de préstamos, coordinamos el financiamiento jumbo con Torres & Co. Lending sin cambiar de asesora.',
+          body: 'Como también soy oficial de préstamos hipotecarios, coordinamos el financiamiento jumbo con Torres & Co. Lending sin cambiar de asesora.',
         },
       ],
     },

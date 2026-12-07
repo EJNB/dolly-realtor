@@ -70,7 +70,7 @@ export const buyerGuide: Record<Lang, Guide> = {
               'Tu oferta compite con más fuerza',
               'El cierre avanza más rápido cuando encuentras la casa',
             ],
-            note: 'Como también soy originadora de préstamos, puedo ayudarte con la hipoteca a través de Torres & Co. Lending, sin cambiar de asesora.',
+            note: 'Como también soy oficial de préstamos hipotecarios, puedo ayudarte con la hipoteca a través de Torres & Co. Lending, sin cambiar de asesora.',
           },
         ],
       },
@@ -241,7 +241,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     why: {
       eyebrow: 'Por qué comprar conmigo',
       title: 'Una sola asesora para tu casa y tu hipoteca.',
-      body: 'Soy broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 acompaño a familias e inversionistas en Florida y Kentucky, y te explico cada paso con claridad.',
+      body: 'Soy broker, REALTOR® y oficial de préstamos hipotecarios. Desde 2018 acompaño a familias e inversionistas en Florida y Kentucky, y te explico cada paso con claridad.',
       items: [
         'Bienes raíces e hipotecas con una sola persona',
         'Atención en español y en inglés',

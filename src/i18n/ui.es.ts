@@ -84,7 +84,7 @@ export const es: Record<UiKey, string> = {
   'nav.desc.calculators': 'Calcula tu pago mensual y lo que puedes pagar.',
   'nav.desc.refinance': 'Baja tu pago o usa el valor acumulado de tu casa.',
   'nav.desc.reverseMortgage': 'Para propietarios de 62 años o más.',
-  'nav.desc.meetDolly': 'Broker, REALTOR® y originadora de préstamos.',
+  'nav.desc.meetDolly': 'Broker, REALTOR® y oficial de préstamos hipotecarios.',
   'nav.desc.clients': 'Historias reales de familias que ya tienen su casa.',
   'nav.desc.contact': 'Oficinas en Tampa y Louisville.',
   'nav.feature.mortgage.eyebrow': 'Torres & Co. Lending',
@@ -104,19 +104,19 @@ export const es: Record<UiKey, string> = {
     'Licencia corporativa de bienes raíces de Florida',
   'license.nrds': 'NRDS ID',
   'license.realEstateStates': 'Licenciada para bienes raíces en',
-  'license.originatorNmls': 'NMLS de originadora de préstamos',
+  'license.originatorNmls': 'NMLS de oficial de préstamos',
   'license.companyNmls': 'NMLS de la compañía',
   'license.mortgageStates': 'Licenciada para hipotecas en',
   'license.mortgageNote':
     'No todos los programas o productos de préstamo están disponibles en todos los estados. Los productos hipotecarios, tasas, plazos, cargos, aprobaciones y requisitos de elegibilidad están sujetos a las normas de suscripción y a las leyes federales y estatales aplicables.',
   'about.meta.title': 'Conoce a {name}, REALTOR® en Tampa y Louisville',
   'about.meta.description':
-    '{name} es broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
+    '{name} es broker, REALTOR® y oficial de préstamos hipotecarios. Desde 2018 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
   'about.hero.eyebrow': 'Conoce a Dolly',
   'about.hero.titleLead': 'Bienes raíces y hipotecas con integridad,',
   'about.hero.titleEmphasis': 'de Tampa a Louisville.',
   'about.hero.subtitle':
-    'Soy {name}, broker, REALTOR® y originadora de préstamos hipotecarios. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
+    'Soy {name}, broker, REALTOR® y oficial de préstamos hipotecarios. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Desde 2018',
   'about.stats.experience.eyebrow': 'Experiencia',
@@ -257,10 +257,10 @@ export const es: Record<UiKey, string> = {
   'contactPage.offices.state.kentucky': 'Kentucky',
   'seo.home': 'Inicio',
   'seo.jobTitle':
-    'Broker de bienes raíces, REALTOR® y originadora de préstamos hipotecarios',
+    'Broker de bienes raíces, REALTOR® y oficial de préstamos hipotecarios',
   'home.meta.title': '{name} | REALTOR® e hipotecas en Tampa y Louisville',
   'home.meta.description':
-    'Compra, vende o financia tu casa en Florida y Kentucky con {name}, broker, REALTOR® y originadora hipotecaria. Atención bilingüe en Tampa y Louisville.',
+    'Compra, vende o financia tu casa en Florida y Kentucky con {name}, broker, REALTOR® y oficial de préstamos hipotecarios. Atención bilingüe en Tampa y Louisville.',
   'home.hero.eyebrow': 'Bienes raíces e hipotecas en Florida y Kentucky',
   'home.hero.titleLead': 'El hogar perfecto',
   'home.hero.titleEmphasis': 'para la vida que sueñas.',
@@ -281,7 +281,8 @@ export const es: Record<UiKey, string> = {
   'home.intro.body':
     'Soy {name}. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su casa en Florida y Kentucky. Te explico cada paso con claridad y defiendo tus intereses como si fueran míos.',
   'home.intro.more': 'Conoce mi historia',
-  'home.intro.cardTitle': 'Broker, REALTOR® y originadora hipotecaria',
+  'home.intro.cardTitle':
+    'Broker, REALTOR® y oficial de préstamos hipotecarios',
   'home.intro.cardCta': 'Lee lo que dicen mis clientes',
   'home.intro.realEstate.eyebrow': 'Bienes raíces',
   'home.intro.realEstate.body':
@@ -548,7 +549,7 @@ export const es: Record<UiKey, string> = {
     'Comprar, vender, construir o invertir: cada servicio con el mismo acompañamiento cercano, en español o en inglés.',
   'service.highlights': 'Qué incluye',
   'service.advisor': 'Tu asesora',
-  'service.advisorRole': 'Broker, REALTOR® y originadora de préstamos',
+  'service.advisorRole': 'Broker, REALTOR® y oficial de préstamos hipotecarios',
   'service.formLink.buyer': 'Cuéntame qué buscas',
   'service.formLink.seller': 'Pide tu valoración gratis',
   'service.form.eyebrow': 'Empieza aquí',
