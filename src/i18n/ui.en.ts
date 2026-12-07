@@ -86,7 +86,7 @@ export const en = {
   'nav.desc.contact': 'Offices in Tampa and Louisville.',
   'nav.feature.mortgage.eyebrow': 'Torres & Co. Lending',
   'nav.feature.mortgage.title':
-    'Real estate and mortgages with one trusted advisor.',
+    'Your home and your mortgage, in the same hands.',
   'nav.feature.mortgage.cta': 'Start your pre-approval',
   'nav.feature.about.eyebrow': 'Since 2018',
   'nav.feature.about.title': 'From Tampa to Louisville, one family at a time.',

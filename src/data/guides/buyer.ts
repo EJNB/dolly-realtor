@@ -240,7 +240,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     },
     why: {
       eyebrow: 'Por qué comprar conmigo',
-      title: 'Una sola asesora para tu casa y tu hipoteca.',
+      title: 'Una sola experta para tu casa y tu hipoteca.',
       body: 'Soy broker, REALTOR® y oficial de préstamos hipotecarios. Desde 2018 acompaño a familias e inversionistas en Florida y Kentucky, y te explico cada paso con claridad.',
       items: [
         'Bienes raíces e hipotecas con una sola persona',

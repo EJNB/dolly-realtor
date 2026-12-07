@@ -88,8 +88,7 @@ export const es: Record<UiKey, string> = {
   'nav.desc.clients': 'Historias reales de familias que ya tienen su casa.',
   'nav.desc.contact': 'Oficinas en Tampa y Louisville.',
   'nav.feature.mortgage.eyebrow': 'Torres & Co. Lending',
-  'nav.feature.mortgage.title':
-    'Bienes raíces e hipotecas con una sola asesora.',
+  'nav.feature.mortgage.title': 'Tu casa y tu hipoteca, en las mismas manos.',
   'nav.feature.mortgage.cta': 'Empieza tu preaprobación',
   'nav.feature.about.eyebrow': 'Desde 2018',
   'nav.feature.about.title': 'De Tampa a Louisville, una familia a la vez.',
@@ -134,7 +133,7 @@ export const es: Record<UiKey, string> = {
   'about.stats.service.eyebrow': 'Servicio',
   'about.stats.service.value': '2 en 1',
   'about.stats.service.body':
-    'Bienes raíces y hipotecas con una sola asesora de confianza.',
+    'Bienes raíces e hipotecas con una sola experta de confianza.',
   'about.stats.photo16.alt':
     '{name} con chaqueta blanca y lentes de sol, trabajando en su laptop',
   'about.stats.photo17.alt': '{name} sonríe con su laptop en la mano',
