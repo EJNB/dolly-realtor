@@ -15,7 +15,7 @@ function HomeAwardsStrip({
   logos: ResponsivePhoto[];
 }) {
   return (
-    <section className="bg-card border-dt-gold/20 border-y py-16 md:py-20">
+    <section className="bg-card border-dt-gold/20 border-y py-10 md:py-12">
       <div className="container flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="text-dt-gold-text flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase">

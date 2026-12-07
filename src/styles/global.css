@@ -219,7 +219,7 @@
 
 @layer utilities {
   .section-padding {
-    @apply py-16 md:py-20 lg:py-28;
+    @apply py-10 md:py-12 lg:py-16;
   }
   .hero-padding {
     @apply pt-32 pb-16 md:pt-44 md:pb-20 lg:pt-52 lg:pb-24;
