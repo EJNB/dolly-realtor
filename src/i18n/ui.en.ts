@@ -11,6 +11,9 @@ export const en = {
   'legal.lastUpdated': 'Last updated',
   'legal.onThisPage': 'On this page',
   'legal.read': 'Read',
+  'legal.readEnglish': 'Read in English',
+  'legal.center.englishNote':
+    'For now, the legal documents are available in English only.',
   'contact.email': 'Email',
   'contact.realEstate': 'Real Estate',
   'contact.mortgage': 'Mortgage',

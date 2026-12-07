@@ -13,6 +13,9 @@ export const es: Record<UiKey, string> = {
   'legal.lastUpdated': 'Última actualización',
   'legal.onThisPage': 'En esta página',
   'legal.read': 'Leer',
+  'legal.readEnglish': 'Leer en inglés',
+  'legal.center.englishNote':
+    'Por ahora, los documentos legales están disponibles solo en inglés. Si tienes alguna pregunta sobre ellos, escríbenos y con gusto te la explicamos en español.',
   'contact.email': 'Email',
   'contact.realEstate': 'Bienes raíces',
   'contact.mortgage': 'Hipotecas',
