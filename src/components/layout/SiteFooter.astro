@@ -370,13 +370,16 @@ const labelClass =
       <ul
         class="text-dt-silver mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-xs tracking-wide uppercase"
       >
+        {
+          /* One HUD equal housing logo covers both services: Opportunity for
+            real estate (Elite KY Homes) and Lender for mortgages (Torres & Co.). */
+        }
         <li class="flex items-center gap-2.5">
-          <EqualHousingIcon class="size-7" />
-          Equal Housing Opportunity
-        </li>
-        <li class="flex items-center gap-2.5">
-          <EqualHousingIcon class="size-7" />
-          Equal Housing Lender
+          <EqualHousingIcon class="size-8" />
+          <span class="flex flex-col gap-0.5 leading-tight">
+            <span>Equal Housing Opportunity</span>
+            <span>Equal Housing Lender</span>
+          </span>
         </li>
         <li>
           {/* TODO: swap for the official REALTOR® logo file from Dolly. */}
