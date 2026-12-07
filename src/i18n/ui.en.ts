@@ -34,7 +34,7 @@ export const en = {
   'service.investmentProperties': 'Investment Properties',
   'service.newConstruction': 'New Construction',
   'service.preApprovals': 'Mortgage Pre-Approvals',
-  'service.seminars': 'Homebuyer Seminars',
+  'service.seminars': 'First-Time Homebuyer Seminars',
   'footer.legalMore': 'View all legal documents',
   'footer.col.resources': 'Resources',
   'footer.col.contact': 'Contact',
