@@ -41,18 +41,26 @@ export function routePath(key: RouteKey, lang: Lang): string {
   return routes[key][lang];
 }
 
-/** A site route, or an external page that opens in a new tab. */
-export type LinkTarget = RouteKey | { url: string };
+/**
+ * A site route, a section of one (`hash` is the section id, the same in both
+ * languages), or an external page that opens in a new tab.
+ */
+export type LinkTarget =
+  | RouteKey
+  | { route: RouteKey; hash: string }
+  | { url: string };
 
 export function isExternal(target: LinkTarget): target is { url: string } {
-  return typeof target !== 'string';
+  return typeof target !== 'string' && 'url' in target;
 }
 
 /** href, plus target/rel for external pages, ready to spread on an <a>. */
 export function linkAttrs(target: LinkTarget, lang: Lang) {
-  return isExternal(target)
-    ? { href: target.url, target: '_blank', rel: 'noopener' }
-    : { href: routePath(target, lang) };
+  if (isExternal(target)) {
+    return { href: target.url, target: '_blank', rel: 'noopener' };
+  }
+  if (typeof target === 'string') return { href: routePath(target, lang) };
+  return { href: `${routePath(target.route, lang)}#${target.hash}` };
 }
 
 // Pages whose hero is a dark photo, so the header starts in its light style.

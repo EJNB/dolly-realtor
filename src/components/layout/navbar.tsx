@@ -17,7 +17,6 @@ import {
   type NavMenu,
 } from '@/data/navigation';
 import {
-  isExternal,
   hasDarkHero,
   linkAttrs,
   routePath,
@@ -63,8 +62,10 @@ function Navbar({
   const isDarkHero = hasDarkHero(pathname);
 
   const current = withSlash(pathname);
+  // Only whole pages count; a link to a section of a page never marks it.
   const isCurrent = (target: LinkTarget) =>
-    !isExternal(target) && withSlash(routePath(target, lang)) === current;
+    typeof target === 'string' &&
+    withSlash(routePath(target, lang)) === current;
   const isEntryActive = (entry: NavEntry) =>
     entry.kind === 'link'
       ? isCurrent(entry.route)

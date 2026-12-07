@@ -94,6 +94,8 @@ export const site = {
       states: ['California', 'Florida', 'Indiana', 'Kentucky', 'Texas'],
       // Online pre-approval application, under Dolly's NMLS ID.
       preApprovalUrl: 'https://torres.my1003app.com/434843/register',
+      // Torres & Co. Lending's reverse mortgage site.
+      reverseMortgageUrl: 'https://reversemortgage.torresnc.com/',
     },
   },
   social: [

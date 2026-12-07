@@ -7,6 +7,12 @@ import type { UiKey } from '@/i18n';
 
 // Every pre-approval link goes to the online application.
 const preApproval: LinkTarget = { url: site.licenses.mortgage.preApprovalUrl };
+// Refinance has no page of its own: it opens the refinance group of the loan
+// programs page. Reverse mortgages live on Torres & Co.'s own site.
+const refinance: LinkTarget = { route: 'loanPrograms', hash: 'refinance' };
+const reverseMortgage: LinkTarget = {
+  url: site.licenses.mortgage.reverseMortgageUrl,
+};
 
 const youtubeUrl =
   site.social.find((profile) => profile.network === 'youtube')?.url ?? '';
@@ -129,6 +135,16 @@ export const navEntries: NavEntry[] = [
             label: 'nav.loanPrograms',
             description: 'nav.desc.loanPrograms',
             route: 'loanPrograms',
+          },
+          {
+            label: 'nav.refinance',
+            description: 'nav.desc.refinance',
+            route: refinance,
+          },
+          {
+            label: 'nav.reverseMortgage',
+            description: 'nav.desc.reverseMortgage',
+            route: reverseMortgage,
           },
           {
             label: 'nav.calculators',
