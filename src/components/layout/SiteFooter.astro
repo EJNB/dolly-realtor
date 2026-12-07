@@ -36,14 +36,15 @@ const services: { label: UiKey; route: LinkTarget }[] = [
 ];
 
 // Legal pages in footer order; only slugs that exist in the collection are shown.
-// `label` overrides the page title where the footer uses a shorter name.
-const footerLegal: { slug: string; label?: UiKey }[] = [
-  { slug: 'terms-of-use' },
-  { slug: 'privacy-policy' },
-  { slug: 'cookie-policy' },
-  { slug: 'accessibility-statement' },
-  { slug: 'licensing-disclosures' },
-  { slug: 'mls-disclaimer' },
+// Labels come from i18n, so the Spanish footer reads in Spanish even while the
+// legal pages themselves are only in English.
+const footerLegal: { slug: string; label: UiKey }[] = [
+  { slug: 'terms-of-use', label: 'footer.legal.terms' },
+  { slug: 'privacy-policy', label: 'footer.legal.privacy' },
+  { slug: 'cookie-policy', label: 'footer.legal.cookies' },
+  { slug: 'accessibility-statement', label: 'footer.legal.accessibility' },
+  { slug: 'licensing-disclosures', label: 'footer.legal.licensing' },
+  { slug: 'mls-disclaimer', label: 'footer.legal.mls' },
   { slug: 'fair-housing-statement', label: 'nav.fairHousing' },
 ];
 // TODO(es): Spanish legal pages are not built yet; fall back to English.
@@ -58,7 +59,7 @@ const legalNav = footerLegal.flatMap(({ slug, label }) => {
   return doc
     ? [
         {
-          label: label ? t(lang, label) : doc.data.title,
+          label: t(lang, label),
           href: legalPath(slug, legalLang),
         },
       ]

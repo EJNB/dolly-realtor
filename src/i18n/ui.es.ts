@@ -6,7 +6,7 @@ export const es: Record<UiKey, string> = {
   'legal.center.description':
     'Políticas, divulgaciones y avisos que rigen este sitio web y los servicios de bienes raíces e hipotecas que se ofrecen a través de Elite KY Homes, LLC y Torres & Co. Lending.',
   'legal.group.privacy': 'Privacidad y comunicaciones',
-  'legal.group.licensing': 'Licencias y vivienda justa',
+  'legal.group.licensing': 'Licencias e igualdad en la vivienda',
   'legal.group.transactions': 'Avisos de transacción',
   'legal.group.site-use': 'Uso del sitio',
   'legal.effectiveDate': 'Fecha de vigencia',
@@ -38,6 +38,12 @@ export const es: Record<UiKey, string> = {
   'footer.col.resources': 'Recursos',
   'footer.col.contact': 'Contacto',
   'footer.licensing': 'Licencias',
+  'footer.legal.terms': 'Términos de uso',
+  'footer.legal.privacy': 'Política de privacidad',
+  'footer.legal.cookies': 'Política de cookies',
+  'footer.legal.accessibility': 'Accesibilidad',
+  'footer.legal.licensing': 'Licencias y avisos',
+  'footer.legal.mls': 'Aviso del MLS',
   'footer.rightsReserved': 'Todos los derechos reservados.',
   'footer.servicesNote':
     'Los servicios de bienes raíces se ofrecen a través de Elite KY Homes, LLC. Los servicios hipotecarios se ofrecen a través de Torres & Co. Lending. Los servicios se ofrecen solo donde existe la licencia correspondiente y de acuerdo con las leyes federales y estatales aplicables.',
@@ -52,7 +58,9 @@ export const es: Record<UiKey, string> = {
   'nav.videos': 'Videos',
   'nav.events': 'Conferencias y eventos',
   'nav.testimonials': 'Testimonios',
-  'nav.fairHousing': 'Vivienda justa',
+  // "Fair Housing": HUD's Spanish is "vivienda justa", which reads oddly; this
+  // says what it means (no discrimination when buying, renting or lending).
+  'nav.fairHousing': 'Igualdad en la vivienda',
   'nav.menu.mortgage': 'Hipotecas',
   'nav.menu.luxury': 'Luxury Collection',
   'nav.menu.about': 'Sobre Dolly',
