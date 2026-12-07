@@ -376,6 +376,8 @@ export const en = {
   'home.testimonials.scene.closingDay': 'Closing day',
   'home.testimonials.scene.titleOffice': 'Signed and celebrated',
   'home.testimonials.scene.family': 'One more family home',
+  'home.testimonials.scene.newBeginning': 'A new beginning',
+  'home.testimonials.scene.frontYard': 'In front of their new home',
   'home.testimonials.sceneAlt':
     '{caption}: clients of {name} celebrate their closing',
   'home.videos.badge': 'YouTube',

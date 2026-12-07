@@ -36,7 +36,8 @@ type Stat = {
 
 /*
  * Verdict's 5×3 wall (3 columns on mobile). The three quote tiles open the full
- * review; closing-day photos, Dolly's numbers and a Google link fill the rest.
+ * review; closing-day photos, Dolly's numbers and a Google link fill the rest,
+ * with no empty tiles.
  */
 type Cell =
   | { kind: 'quote'; index: number }
@@ -48,14 +49,14 @@ type Cell =
 const CELLS: Cell[] = [
   { kind: 'scene', index: 0 },
   { kind: 'quote', index: 0 },
-  { kind: 'empty' },
+  { kind: 'scene', index: 7 },
   { kind: 'stat', index: 0 },
   { kind: 'scene', index: 1 },
   { kind: 'stat', index: 1 },
   { kind: 'scene', index: 2 },
   { kind: 'quote', index: 1 },
   { kind: 'scene', index: 3 },
-  { kind: 'empty' },
+  { kind: 'scene', index: 6 },
   { kind: 'scene', index: 4 },
   { kind: 'google' },
   { kind: 'stat', index: 2 },

@@ -381,6 +381,8 @@ export const es: Record<UiKey, string> = {
   'home.testimonials.scene.closingDay': 'Día de cierre',
   'home.testimonials.scene.titleOffice': 'Firmado y celebrado',
   'home.testimonials.scene.family': 'Una familia más en casa',
+  'home.testimonials.scene.newBeginning': 'Un nuevo comienzo',
+  'home.testimonials.scene.frontYard': 'Frente a su nueva casa',
   'home.testimonials.sceneAlt':
     '{caption}: clientes de {name} celebran su cierre',
   'home.videos.badge': 'YouTube',

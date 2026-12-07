@@ -33,7 +33,9 @@ import heroWide from '@/assets/home/dolly-torres-office-hero.webp';
 import closedCelebration from '@/assets/home/dolly-torres-clients-closed-celebration.webp';
 import closingAcuityTitle from '@/assets/home/dolly-torres-clients-closing-acuity-title.webp';
 import closingDay from '@/assets/home/dolly-torres-clients-closing-day.webp';
+import closingOfficeSmiles from '@/assets/home/dolly-torres-clients-closing-office-smiles.webp';
 import closingTitleOffice from '@/assets/home/dolly-torres-clients-closing-title-office.webp';
+import familyFrontYard from '@/assets/home/dolly-torres-clients-family-front-yard.webp';
 import familyNewHome from '@/assets/home/dolly-torres-clients-family-new-home.webp';
 import firstHomeSign from '@/assets/home/dolly-torres-clients-first-home-sign.webp';
 import homeSweetHome from '@/assets/home/dolly-torres-clients-home-sweet-home.webp';
@@ -122,6 +124,8 @@ const sceneSources: [ImageMetadata, UiKey, string][] = [
   [closingTitleOffice, 'home.testimonials.scene.titleOffice', '50% 35%'],
   [familyNewHome, 'home.testimonials.scene.family', '50% 35%'],
   [closingAcuityTitle, 'home.testimonials.scene.closingDay', '50% 35%'],
+  [closingOfficeSmiles, 'home.testimonials.scene.newBeginning', '50% 35%'],
+  [familyFrontYard, 'home.testimonials.scene.frontYard', '50% 50%'],
 ];
 const scenes: Scene[] = await Promise.all(
   sceneSources.map(async ([src, captionKey, position]) => {
