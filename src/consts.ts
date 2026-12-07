@@ -5,7 +5,7 @@ import { site } from '@/data/site';
 export const SITE_NAME = site.name;
 export const SITE_TITLE = `${site.name} | Bienes raíces e hipotecas en Florida y Kentucky`;
 export const SITE_DESCRIPTION =
-  'Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®. Compra, venta y financiamiento de casas en Tampa, Miami, Orlando, Jacksonville, Sarasota y Louisville.';
+  'Broker Hipotecaria y Experta en Bienes Raíces. Compra, venta y financiamiento de casas en Tampa, Miami, Orlando, Jacksonville, Sarasota y Louisville.';
 
 export const SITE_METADATA = {
   title: {

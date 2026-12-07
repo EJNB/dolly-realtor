@@ -241,7 +241,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     why: {
       eyebrow: 'Por qué comprar conmigo',
       title: 'Una sola experta para tu casa y tu hipoteca.',
-      body: 'Soy Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®. Desde 2018 acompaño a familias e inversionistas en Florida y Kentucky, y te explico cada paso con claridad.',
+      body: 'Soy Broker Hipotecaria y Experta en Bienes Raíces. Desde 2018 acompaño a familias e inversionistas en Florida y Kentucky, y te explico cada paso con claridad.',
       items: [
         'Bienes raíces e hipotecas con una sola persona',
         'Atención en español y en inglés',
@@ -489,7 +489,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     why: {
       eyebrow: 'Why buy with me',
       title: 'One advisor for your home and your mortgage.',
-      body: 'I am a Mortgage Broker, Real Estate Expert and REALTOR®. Since 2018 I have guided families and investors in Florida and Kentucky, explaining every step clearly.',
+      body: 'I am a Mortgage Broker and Real Estate Expert. Since 2018 I have guided families and investors in Florida and Kentucky, explaining every step clearly.',
       items: [
         'Real estate and mortgages with one person',
         'Service in English and Spanish',

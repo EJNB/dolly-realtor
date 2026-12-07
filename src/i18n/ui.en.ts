@@ -86,7 +86,7 @@ export const en = {
   'nav.desc.calculators': 'Estimate your monthly payment and budget.',
   'nav.desc.refinance': 'Lower your payment or tap your home equity.',
   'nav.desc.reverseMortgage': 'For homeowners 62 and older.',
-  'nav.desc.meetDolly': 'Mortgage Broker, Real Estate Expert and REALTOR®.',
+  'nav.desc.meetDolly': 'Mortgage Broker and Real Estate Expert.',
   'nav.desc.clients': 'Real stories from families now in their homes.',
   'nav.desc.contact': 'Offices in Tampa and Louisville.',
   'nav.feature.mortgage.eyebrow': 'Torres & Co. Lending',
@@ -110,14 +110,14 @@ export const en = {
   'license.mortgageStates': 'Licensed for mortgage services in',
   'license.mortgageNote':
     'Not all loan programs or products are available in every state. Mortgage products, rates, terms, fees, approvals, and eligibility requirements are subject to underwriting guidelines and applicable federal and state laws.',
-  'about.meta.title': 'Meet {name}, REALTOR® in Tampa and Louisville',
+  'about.meta.title': 'Meet {name}, Mortgage Broker and Real Estate Expert',
   'about.meta.description':
-    '{name} is a Mortgage Broker, Real Estate Expert and REALTOR® helping clients buy, sell and finance homes in Florida and Kentucky since 2018.',
+    '{name} is a Mortgage Broker and Real Estate Expert helping clients buy, sell and finance homes in Florida and Kentucky since 2018.',
   'about.hero.eyebrow': 'Meet Dolly',
   'about.hero.titleLead': 'Real estate and mortgages with integrity,',
   'about.hero.titleEmphasis': 'from Tampa to Louisville.',
   'about.hero.subtitle':
-    "I'm {name}, Mortgage Broker, Real Estate Expert and REALTOR®. Since 2018 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
+    "I'm {name}, Mortgage Broker and Real Estate Expert. Since 2018 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Since 2018',
   'about.stats.experience.eyebrow': 'Experience',
@@ -260,10 +260,10 @@ export const en = {
   'contactPage.offices.state.florida': 'Florida',
   'contactPage.offices.state.kentucky': 'Kentucky',
   'seo.home': 'Home',
-  'seo.jobTitle': 'Mortgage Broker, Real Estate Expert and REALTOR®',
-  'home.meta.title': '{name} | REALTOR® & Mortgages in Tampa and Louisville',
+  'seo.jobTitle': 'Mortgage Broker and Real Estate Expert',
+  'home.meta.title': '{name} | Mortgage Broker and Real Estate Expert',
   'home.meta.description':
-    'Buy, sell or finance your home in Florida and Kentucky with {name}, Mortgage Broker, Real Estate Expert and REALTOR®. Bilingual service in Tampa and Louisville.',
+    'Buy, sell or finance your home in Florida and Kentucky with {name}, Mortgage Broker and Real Estate Expert. Bilingual service in Tampa and Louisville.',
   'home.hero.eyebrow': 'Real estate & mortgages in Florida and Kentucky',
   'home.hero.titleLead': 'The perfect home',
   'home.hero.titleEmphasis': 'for the life you dream of.',
@@ -285,7 +285,7 @@ export const en = {
   'home.intro.body':
     "I'm {name}. Since 2018 I have helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky. I explain every step clearly and defend your interests as if they were my own.",
   'home.intro.more': 'Read my story',
-  'home.intro.cardTitle': 'Mortgage Broker, Real Estate Expert and REALTOR®',
+  'home.intro.cardTitle': 'Mortgage Broker and Real Estate Expert',
   'home.intro.cardCta': 'Read what my clients say',
   'home.intro.realEstate.eyebrow': 'Real estate',
   'home.intro.realEstate.body':
@@ -553,7 +553,7 @@ export const en = {
     'Buying, selling, building or investing: every service with the same close guidance, in English or Spanish.',
   'service.highlights': 'What is included',
   'service.advisor': 'Your advisor',
-  'service.advisorRole': 'Mortgage Broker, Real Estate Expert and REALTOR®',
+  'service.advisorRole': 'Mortgage Broker and Real Estate Expert',
   'service.formLink.buyer': 'Tell me what you need',
   'service.formLink.seller': 'Request your free valuation',
   'service.form.eyebrow': 'Start here',
@@ -588,8 +588,7 @@ export const en = {
     'Tell us about the event: approximate date, audience, topic and language.',
   'eventForm.submit': 'Let me know',
   'eventForm.submit.speaking': 'Send invitation',
-  'clients.meta.title':
-    'Clients & Testimonials | {name}, REALTOR® in Tampa and Louisville',
+  'clients.meta.title': 'Clients & Testimonials | {name}',
   'clients.meta.description':
     'What clients say about {name}: Google reviews, buyer and seller testimonials, and the artists, journalists and investors who trusted her.',
   'clients.eyebrow': 'Clients & testimonials',

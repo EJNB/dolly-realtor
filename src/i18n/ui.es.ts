@@ -90,8 +90,7 @@ export const es: Record<UiKey, string> = {
   'nav.desc.calculators': 'Calcula tu pago mensual y lo que puedes pagar.',
   'nav.desc.refinance': 'Baja tu pago o usa el valor acumulado de tu casa.',
   'nav.desc.reverseMortgage': 'Para propietarios de 62 años o más.',
-  'nav.desc.meetDolly':
-    'Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®.',
+  'nav.desc.meetDolly': 'Broker Hipotecaria y Experta en Bienes Raíces.',
   'nav.desc.clients': 'Historias reales de familias que ya tienen su casa.',
   'nav.desc.contact': 'Oficinas en Tampa y Louisville.',
   'nav.feature.mortgage.eyebrow': 'Torres & Co. Lending',
@@ -115,14 +114,15 @@ export const es: Record<UiKey, string> = {
   'license.mortgageStates': 'Licenciada para hipotecas en',
   'license.mortgageNote':
     'No todos los programas o productos de préstamo están disponibles en todos los estados. Los productos hipotecarios, tasas, plazos, cargos, aprobaciones y requisitos de elegibilidad están sujetos a las normas de suscripción y a las leyes federales y estatales aplicables.',
-  'about.meta.title': 'Conoce a {name}, REALTOR® en Tampa y Louisville',
+  'about.meta.title':
+    'Conoce a {name}, Broker Hipotecaria y Experta en Bienes Raíces',
   'about.meta.description':
-    '{name} es Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®. Desde 2018 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
+    '{name} es Broker Hipotecaria y Experta en Bienes Raíces. Desde 2018 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
   'about.hero.eyebrow': 'Conoce a Dolly',
   'about.hero.titleLead': 'Bienes raíces y hipotecas con integridad,',
   'about.hero.titleEmphasis': 'de Tampa a Louisville.',
   'about.hero.subtitle':
-    'Soy {name}, Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
+    'Soy {name}, Broker Hipotecaria y Experta en Bienes Raíces. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Desde 2018',
   'about.stats.experience.eyebrow': 'Experiencia',
@@ -263,10 +263,10 @@ export const es: Record<UiKey, string> = {
   'contactPage.offices.state.florida': 'Florida',
   'contactPage.offices.state.kentucky': 'Kentucky',
   'seo.home': 'Inicio',
-  'seo.jobTitle': 'Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®',
-  'home.meta.title': '{name} | REALTOR® e hipotecas en Tampa y Louisville',
+  'seo.jobTitle': 'Broker Hipotecaria y Experta en Bienes Raíces',
+  'home.meta.title': '{name} | Broker Hipotecaria y Experta en Bienes Raíces',
   'home.meta.description':
-    'Compra, vende o financia tu casa en Florida y Kentucky con {name}, Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®. Atención bilingüe en Tampa y Louisville.',
+    'Compra, vende o financia tu casa en Florida y Kentucky con {name}, Broker Hipotecaria y Experta en Bienes Raíces. Atención bilingüe en Tampa y Louisville.',
   'home.hero.eyebrow': 'Bienes raíces e hipotecas en Florida y Kentucky',
   'home.hero.titleLead': 'El hogar perfecto',
   'home.hero.titleEmphasis': 'para la vida que sueñas.',
@@ -288,8 +288,7 @@ export const es: Record<UiKey, string> = {
   'home.intro.body':
     'Soy {name}. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su casa en Florida y Kentucky. Te explico cada paso con claridad y defiendo tus intereses como si fueran míos.',
   'home.intro.more': 'Conoce mi historia',
-  'home.intro.cardTitle':
-    'Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®',
+  'home.intro.cardTitle': 'Broker Hipotecaria y Experta en Bienes Raíces',
   'home.intro.cardCta': 'Lee lo que dicen mis clientes',
   'home.intro.realEstate.eyebrow': 'Bienes raíces',
   'home.intro.realEstate.body':
@@ -559,8 +558,7 @@ export const es: Record<UiKey, string> = {
     'Comprar, vender, construir o invertir: cada servicio con el mismo acompañamiento cercano, en español o en inglés.',
   'service.highlights': 'Qué incluye',
   'service.advisor': 'Tu asesora',
-  'service.advisorRole':
-    'Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®',
+  'service.advisorRole': 'Broker Hipotecaria y Experta en Bienes Raíces',
   'service.formLink.buyer': 'Cuéntame qué buscas',
   'service.formLink.seller': 'Pide tu valoración gratis',
   'service.form.eyebrow': 'Empieza aquí',
@@ -595,8 +593,7 @@ export const es: Record<UiKey, string> = {
     'Cuéntanos del evento: fecha aproximada, público, tema e idioma.',
   'eventForm.submit': 'Avísame',
   'eventForm.submit.speaking': 'Enviar invitación',
-  'clients.meta.title':
-    'Clientes y testimonios | {name}, REALTOR® en Tampa y Louisville',
+  'clients.meta.title': 'Clientes y testimonios | {name}',
   'clients.meta.description':
     'Lo que dicen los clientes de {name}: reseñas en Google, testimonios de compradores y vendedores, y artistas, periodistas e inversionistas que confiaron en ella.',
   'clients.eyebrow': 'Clientes y testimonios',
