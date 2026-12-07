@@ -1,0 +1,46 @@
+---
+// 404 content in Dolly's voice, Spanish first with an English line, and links
+// back to the main pages in both languages.
+import { routePath } from '@/data/routes';
+import { t } from '@/i18n';
+import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
+---
+
+<section
+  class="bg-dt-ivory relative flex min-h-[80svh] items-center overflow-hidden"
+>
+  <div class="hero-padding container">
+    <div class="mx-auto max-w-2xl text-center">
+      <p
+        aria-hidden="true"
+        class="text-gold-gradient text-8xl leading-none font-light tracking-tight md:text-9xl"
+      >
+        404
+      </p>
+      <h1
+        class="text-dt-navy mt-8 text-3xl leading-tight font-light tracking-tight text-balance md:text-4xl"
+      >
+        {t('es', 'notFound.title')}
+      </h1>
+      <p class="text-dt-graphite mt-4 text-base md:text-lg">
+        {t('es', 'notFound.body')}
+      </p>
+      <p class="text-dt-graphite mt-2 text-sm" lang="en">
+        {t('en', 'notFound.title')}
+        {' '}
+        {t('en', 'notFound.body')}
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={routePath('home', 'es')} class={goldLinkButton}>
+          {t('es', 'notFound.home')}
+        </a>
+        <a href={routePath('contact', 'es')} class={outlineLinkButton}>
+          {t('es', 'notFound.contact')}
+        </a>
+        <a href={routePath('home', 'en')} lang="en" class={outlineLinkButton}>
+          {t('en', 'notFound.home')}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

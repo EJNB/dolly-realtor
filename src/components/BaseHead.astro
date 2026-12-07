@@ -18,6 +18,8 @@ interface Props {
   alternates?: Partial<Record<Lang, string>>;
   // Schema.org JSON-LD for this page.
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  // Keep this page out of search results (the 404 page).
+  noindex?: boolean;
 }
 
 const {
@@ -27,6 +29,7 @@ const {
   lang = 'en',
   alternates,
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -44,7 +47,7 @@ const otherLocales = alternates
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta
   name="robots"
-  content={`${SITE_METADATA.robots.index && SITE_INDEXABLE ? 'index' : 'noindex'}, ${SITE_METADATA.robots.follow ? 'follow' : 'nofollow'}`}
+  content={`${SITE_METADATA.robots.index && SITE_INDEXABLE && !noindex ? 'index' : 'noindex'}, ${SITE_METADATA.robots.follow ? 'follow' : 'nofollow'}`}
 />
 <meta name="author" content={SITE_METADATA.author} />
 

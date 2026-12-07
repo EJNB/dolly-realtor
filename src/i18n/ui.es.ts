@@ -611,6 +611,14 @@ export const es: Record<UiKey, string> = {
   'clients.notableIntro':
     'Personas conocidas que eligieron a Dolly para comprar, vender o invertir, con la discreción que su vida pública exige.',
   'clients.photoAlt': '{name} junto a {client}',
+  'notFound.meta.title': 'Página no encontrada | {name}',
+  'notFound.meta.description':
+    'La página que buscas no existe o cambió de dirección. Vuelve al inicio o contáctame y te ayudo a encontrar lo que necesitas.',
+  'notFound.title': 'No encontramos esta página.',
+  'notFound.body':
+    'Puede que la dirección haya cambiado. Te ayudo a encontrar lo que buscas.',
+  'notFound.home': 'Ir al inicio',
+  'notFound.contact': 'Contáctame',
   'clients.closingsTitle': 'Días de cierre',
   'clients.closingsMore': 'Ver más fotos',
   'clients.closingAlt': '{name} con sus clientes el día de cierre',

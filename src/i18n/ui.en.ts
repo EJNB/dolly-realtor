@@ -604,6 +604,14 @@ export const en = {
   'clients.notableIntro':
     'Well-known people who chose Dolly to buy, sell or invest, with the discretion their public life requires.',
   'clients.photoAlt': '{name} with {client}',
+  'notFound.meta.title': 'Page not found | {name}',
+  'notFound.meta.description':
+    "The page you're looking for doesn't exist or has moved. Go back home or contact me and I'll help you find what you need.",
+  'notFound.title': "We couldn't find this page.",
+  'notFound.body':
+    "The address may have changed. I'll help you find what you need.",
+  'notFound.home': 'Go to the English site',
+  'notFound.contact': 'Contact me',
   'clients.closingsTitle': 'Closing days',
   'clients.closingsMore': 'See more photos',
   'clients.closingAlt': '{name} with her clients on closing day',
