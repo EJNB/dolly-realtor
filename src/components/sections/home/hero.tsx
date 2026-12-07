@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { routePath } from '@/data/routes';
 import { t, type Lang, type UiKey } from '@/i18n';
 import type { ResponsivePhoto } from '@/lib/photos';
+import { cn } from '@/lib/utils';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -24,6 +25,7 @@ const STATS: { value: UiKey; label: UiKey }[] = [
   },
   { value: 'about.stats.markets.value', label: 'home.hero.stat.markets' },
   { value: 'about.stats.awards.value', label: 'home.hero.stat.awards' },
+  { value: 'about.stats.reviews.value', label: 'home.hero.stat.reviews' },
 ];
 
 // Verdict's hero on Dolly's navy: her portrait on the right (its dark, gold-paneled
@@ -186,19 +188,23 @@ function TrustStrip({
           </p>
         </div>
 
-        <ul className="grid grid-cols-3 text-center lg:w-fit lg:justify-self-end">
+        <ul className="grid grid-cols-2 gap-y-8 text-center sm:grid-cols-4 lg:w-fit lg:justify-self-end">
           {STATS.map((s, i) => (
             <li
               key={s.label}
-              className="relative px-4 sm:px-6 md:px-8 lg:px-10"
+              className="relative px-4 sm:px-5 md:px-7 lg:px-6 xl:px-9"
             >
               {i > 0 && (
                 <span
                   aria-hidden
-                  className="via-dt-gold/60 pointer-events-none absolute inset-y-0 left-0 w-px bg-linear-to-b from-transparent from-15% via-50% to-transparent to-85%"
+                  className={cn(
+                    'via-dt-gold/60 pointer-events-none absolute inset-y-0 left-0 w-px bg-linear-to-b from-transparent from-15% via-50% to-transparent to-85%',
+                    // On mobile the stats wrap 2×2: no line before the third.
+                    i === 2 && 'max-sm:hidden',
+                  )}
                 />
               )}
-              <p className="text-gold-gradient text-3xl font-light tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+              <p className="text-gold-gradient text-4xl font-light tracking-tight sm:text-4xl md:text-5xl xl:text-6xl">
                 {t(lang, s.value)}
               </p>
               <p className="text-dt-silver mt-2 text-xs sm:mt-3 sm:text-sm">

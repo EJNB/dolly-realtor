@@ -125,11 +125,12 @@ export const en = {
   'about.stats.experience.body':
     'Years guiding families and investors through every step of buying, selling and financing a home.',
   'about.stats.markets.eyebrow': 'Markets',
-  'about.stats.markets.value': '6',
+  'about.stats.markets.value': '2',
   'about.stats.markets.body':
-    'Cities across Florida and Kentucky: Tampa, Miami, Jacksonville, Orlando, Sarasota and Louisville.',
+    'States, Florida and Kentucky, with clients in Tampa, Miami, Jacksonville, Orlando, Sarasota and Louisville.',
   'about.stats.awards.eyebrow': 'Recognition',
-  'about.stats.awards.value': '12',
+  'about.stats.awards.value': '12+',
+  'about.stats.reviews.value': '200+',
   'about.stats.awards.body':
     "Awards and honors since 2018, from Louisville Business First to Marquis Who's Who.",
   'about.stats.service.eyebrow': 'Service',
@@ -275,8 +276,9 @@ export const en = {
   'home.hero.trustLead': 'Happy families',
   'home.hero.trustBody': 'already in their new home',
   'home.hero.stat.experience': 'Years of experience',
-  'home.hero.stat.markets': 'Cities in FL and KY',
+  'home.hero.stat.markets': 'States: FL and KY',
   'home.hero.stat.awards': 'Awards',
+  'home.hero.stat.reviews': 'Google reviews',
   'home.intro.badge': 'Meet Dolly',
   'home.intro.title':
     'Real estate and mortgages with one person you can trust.',
@@ -365,7 +367,7 @@ export const en = {
   'home.testimonials.open': 'Read the review from {author}',
   'home.testimonials.close': 'Close',
   'home.testimonials.translated': 'Translated from Spanish',
-  'home.testimonials.google': 'More reviews on Google',
+  'home.testimonials.google': '200+ reviews on Google',
   'home.testimonials.googleCta': 'View profile',
   'home.testimonials.awardsSub': 'Industry and press',
   'home.testimonials.scene.firstHome': 'Our first home',

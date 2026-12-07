@@ -130,11 +130,12 @@ export const es: Record<UiKey, string> = {
   'about.stats.experience.body':
     'Años guiando a familias e inversionistas en cada paso de comprar, vender y financiar.',
   'about.stats.markets.eyebrow': 'Mercados',
-  'about.stats.markets.value': '6',
+  'about.stats.markets.value': '2',
   'about.stats.markets.body':
-    'Ciudades en Florida y Kentucky: Tampa, Miami, Jacksonville, Orlando, Sarasota y Louisville.',
+    'Estados, Florida y Kentucky, con clientes en Tampa, Miami, Jacksonville, Orlando, Sarasota y Louisville.',
   'about.stats.awards.eyebrow': 'Reconocimientos',
-  'about.stats.awards.value': '12',
+  'about.stats.awards.value': '12+',
+  'about.stats.reviews.value': '200+',
   'about.stats.awards.body':
     "Premios y menciones desde 2018, de Louisville Business First a Marquis Who's Who.",
   'about.stats.service.eyebrow': 'Servicio',
@@ -278,8 +279,9 @@ export const es: Record<UiKey, string> = {
   'home.hero.trustLead': 'Familias felices',
   'home.hero.trustBody': 'que ya están en su nuevo hogar',
   'home.hero.stat.experience': 'Años de experiencia',
-  'home.hero.stat.markets': 'Ciudades en FL y KY',
+  'home.hero.stat.markets': 'Estados: FL y KY',
   'home.hero.stat.awards': 'Reconocimientos',
+  'home.hero.stat.reviews': 'Reseñas en Google',
   'home.intro.badge': 'Conoce a Dolly',
   'home.intro.title':
     'Bienes raíces e hipotecas con una sola persona de confianza.',
@@ -370,7 +372,7 @@ export const es: Record<UiKey, string> = {
   'home.testimonials.open': 'Leer el testimonio de {author}',
   'home.testimonials.close': 'Cerrar',
   'home.testimonials.translated': 'Traducido del inglés',
-  'home.testimonials.google': 'Más reseñas en Google',
+  'home.testimonials.google': 'Más de 200 reseñas en Google',
   'home.testimonials.googleCta': 'Ver perfil',
   'home.testimonials.awardsSub': 'Industria y prensa',
   'home.testimonials.scene.firstHome': 'Nuestra primera casa',
