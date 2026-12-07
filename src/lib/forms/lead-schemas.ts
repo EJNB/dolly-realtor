@@ -36,7 +36,7 @@ export const OCCUPANCY = ['owner', 'tenant', 'vacant'] as const;
 
 export const EVENT_INTERESTS = [
   'investorSeminar',
-  'firstHomeWorkshop',
+  'firstHomeSeminar',
   'speaking',
 ] as const;
 

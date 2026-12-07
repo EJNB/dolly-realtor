@@ -67,7 +67,7 @@ const services = defineCollection({
     }),
 });
 
-// Seminars and workshops. Upcoming vs. past is decided at build time, so
+// Seminars. Upcoming vs. past is decided at build time, so
 // the site must be rebuilt after an event date passes.
 const events = defineCollection({
   loader: glob({ base: './src/content/events', pattern: '**/*.{md,mdx}' }),

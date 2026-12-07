@@ -566,7 +566,7 @@ export const es: Record<UiKey, string> = {
   'events.register': 'Reservar mi lugar',
   'eventForm.interest': '¿Qué te interesa?',
   'eventForm.interest.investorSeminar': 'Seminario para inversionistas',
-  'eventForm.interest.firstHomeWorkshop': 'Taller de primera casa',
+  'eventForm.interest.firstHomeSeminar': 'Seminario para primer comprador',
   'eventForm.interest.speaking': 'Invitar a Dolly a mi organización',
   'eventForm.attendance': '¿Cómo prefieres asistir?',
   'eventForm.attendance.inPerson': 'En persona',

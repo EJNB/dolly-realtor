@@ -40,13 +40,13 @@ export const eventsPage: Record<Lang, EventsPage> = {
     meta: {
       title: 'Seminarios de bienes raíces y conferencias | {name}',
       description:
-        'Seminarios para inversionistas y talleres para comprar tu primera casa, en persona y por Zoom. Invita a {name} a dar una conferencia en tu empresa u organización.',
+        'Seminarios para inversionistas y para quienes compran su primera casa, en persona y por Zoom. Invita a {name} a dar una conferencia en tu empresa u organización.',
     },
     hero: {
       eyebrow: 'Conferencias y eventos',
       title: 'Aprende bienes raíces en vivo, con preguntas reales.',
       intro:
-        'De vez en cuando organizo seminarios para inversionistas y talleres para quienes compran su primera casa, con expertos invitados en impuestos, financiamiento y leyes. También doy conferencias en empresas, iglesias y organizaciones.',
+        'De vez en cuando organizo seminarios para inversionistas y para quienes compran su primera casa, con expertos invitados en impuestos, financiamiento y leyes. También doy conferencias en empresas, iglesias y organizaciones.',
       formCta: 'Avísame del próximo evento',
       speakingCta: 'Invita a Dolly a hablar',
     },
@@ -81,7 +81,7 @@ export const eventsPage: Record<Lang, EventsPage> = {
         {
           key: 'firstTimeBuyers',
           eyebrow: 'Para primera casa',
-          title: 'Taller para comprar tu primera casa',
+          title: 'Seminario para primer comprador',
           summary:
             'Para quienes rentan hoy y quieren saber, con calma y sin presión, qué necesitan para comprar.',
           topics: [
@@ -127,13 +127,13 @@ export const eventsPage: Record<Lang, EventsPage> = {
     meta: {
       title: 'Real Estate Seminars and Speaking | {name}',
       description:
-        'Seminars for investors and workshops for first-time buyers, in person and on Zoom. Invite {name} to speak at your company or organization.',
+        'Seminars for investors and for first-time buyers, in person and on Zoom. Invite {name} to speak at your company or organization.',
     },
     hero: {
       eyebrow: 'Speaking & events',
       title: 'Learn real estate live, with real questions.',
       intro:
-        'From time to time I host seminars for investors and workshops for first-time buyers, with guest experts in taxes, financing and law. I also speak at companies, churches and organizations.',
+        'From time to time I host seminars for investors and for first-time buyers, with guest experts in taxes, financing and law. I also speak at companies, churches and organizations.',
       formCta: 'Tell me about the next event',
       speakingCta: 'Invite Dolly to speak',
     },
@@ -169,7 +169,7 @@ export const eventsPage: Record<Lang, EventsPage> = {
         {
           key: 'firstTimeBuyers',
           eyebrow: 'For first-time buyers',
-          title: 'First-time homebuyer workshop',
+          title: 'First-time homebuyer seminar',
           summary:
             'For renters who want to learn, calmly and with no pressure, what they need to buy.',
           topics: [

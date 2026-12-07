@@ -561,7 +561,7 @@ export const en = {
   'events.register': 'Save my seat',
   'eventForm.interest': 'What are you interested in?',
   'eventForm.interest.investorSeminar': 'Investor seminar',
-  'eventForm.interest.firstHomeWorkshop': 'First-time buyer workshop',
+  'eventForm.interest.firstHomeSeminar': 'First-time buyer seminar',
   'eventForm.interest.speaking': 'Invite Dolly to my organization',
   'eventForm.attendance': 'How would you like to attend?',
   'eventForm.attendance.inPerson': 'In person',
