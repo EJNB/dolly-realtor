@@ -211,7 +211,7 @@ export const sellerGuide: Record<Lang, Guide> = {
     why: {
       eyebrow: 'Por qué vender conmigo',
       title: 'Estrategia, marketing y negociación de tu lado.',
-      body: 'Soy broker y REALTOR® desde 2018 en Florida y Kentucky. Te doy consejos honestos, un plan claro y te mantengo al tanto de cada paso.',
+      body: 'Soy Broker Hipotecaria, Experta en Bienes Raíces y REALTOR® desde 2018 en Florida y Kentucky. Te doy consejos honestos, un plan claro y te mantengo al tanto de cada paso.',
       items: [
         'Precio basado en datos reales',
         'Marketing profesional',
@@ -422,7 +422,7 @@ export const sellerGuide: Record<Lang, Guide> = {
     why: {
       eyebrow: 'Why sell with me',
       title: 'Strategy, marketing and negotiation on your side.',
-      body: 'I have been a broker and REALTOR® in Florida and Kentucky since 2018. I give you honest advice, a clear plan and keep you informed at every step.',
+      body: 'I have been a Mortgage Broker, Real Estate Expert and REALTOR® in Florida and Kentucky since 2018. I give you honest advice, a clear plan and keep you informed at every step.',
       items: [
         'Pricing based on real data',
         'Professional marketing',

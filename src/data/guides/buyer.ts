@@ -70,7 +70,7 @@ export const buyerGuide: Record<Lang, Guide> = {
               'Tu oferta compite con más fuerza',
               'El cierre avanza más rápido cuando encuentras la casa',
             ],
-            note: 'Como también soy oficial de préstamos hipotecarios, puedo ayudarte con la hipoteca a través de Torres & Co. Lending, sin cambiar de asesora.',
+            note: 'Como también soy Broker Hipotecaria, puedo ayudarte con la hipoteca a través de Torres & Co. Lending, sin cambiar de asesora.',
           },
         ],
       },
@@ -241,7 +241,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     why: {
       eyebrow: 'Por qué comprar conmigo',
       title: 'Una sola experta para tu casa y tu hipoteca.',
-      body: 'Soy broker, REALTOR® y oficial de préstamos hipotecarios. Desde 2018 acompaño a familias e inversionistas en Florida y Kentucky, y te explico cada paso con claridad.',
+      body: 'Soy Broker Hipotecaria, Experta en Bienes Raíces y REALTOR®. Desde 2018 acompaño a familias e inversionistas en Florida y Kentucky, y te explico cada paso con claridad.',
       items: [
         'Bienes raíces e hipotecas con una sola persona',
         'Atención en español y en inglés',
@@ -320,7 +320,7 @@ export const buyerGuide: Record<Lang, Guide> = {
               'Your offer competes with more strength',
               'Closing moves faster once you find the home',
             ],
-            note: 'Because I am also a mortgage loan originator, I can help with your loan through Torres & Co. Lending without changing advisors.',
+            note: 'Because I am also a Mortgage Broker, I can help with your loan through Torres & Co. Lending without changing advisors.',
           },
         ],
       },
@@ -489,7 +489,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     why: {
       eyebrow: 'Why buy with me',
       title: 'One advisor for your home and your mortgage.',
-      body: 'I am a broker, REALTOR® and mortgage loan originator. Since 2018 I have guided families and investors in Florida and Kentucky, explaining every step clearly.',
+      body: 'I am a Mortgage Broker, Real Estate Expert and REALTOR®. Since 2018 I have guided families and investors in Florida and Kentucky, explaining every step clearly.',
       items: [
         'Real estate and mortgages with one person',
         'Service in English and Spanish',

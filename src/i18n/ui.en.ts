@@ -19,7 +19,7 @@ export const en = {
   'a11y.opensInNewTab': 'opens in a new tab',
   'contact.office.kentucky': 'Kentucky Office',
   'footer.tagline':
-    'Mortgage Broker • Real Estate Broker • REALTOR® • Educator • Speaker',
+    'Mortgage Broker • Real Estate Expert • REALTOR® • Educator • Speaker',
   'footer.description':
     'Helping consumers make informed decisions about buying, selling, financing, and investing in real estate through education, experience, and trusted professional guidance.',
   'footer.followUs': 'Follow Dolly',
@@ -77,7 +77,7 @@ export const en = {
   'nav.desc.calculators': 'Estimate your monthly payment and budget.',
   'nav.desc.refinance': 'Lower your payment or tap your home equity.',
   'nav.desc.reverseMortgage': 'For homeowners 62 and older.',
-  'nav.desc.meetDolly': 'Broker, REALTOR® and mortgage loan originator.',
+  'nav.desc.meetDolly': 'Mortgage Broker, Real Estate Expert and REALTOR®.',
   'nav.desc.clients': 'Real stories from families now in their homes.',
   'nav.desc.contact': 'Offices in Tampa and Louisville.',
   'nav.feature.mortgage.eyebrow': 'Torres & Co. Lending',
@@ -103,12 +103,12 @@ export const en = {
     'Not all loan programs or products are available in every state. Mortgage products, rates, terms, fees, approvals, and eligibility requirements are subject to underwriting guidelines and applicable federal and state laws.',
   'about.meta.title': 'Meet {name}, REALTOR® in Tampa and Louisville',
   'about.meta.description':
-    '{name} is a real estate broker, REALTOR® and mortgage loan originator helping clients buy, sell and finance homes in Florida and Kentucky since 2018.',
+    '{name} is a Mortgage Broker, Real Estate Expert and REALTOR® helping clients buy, sell and finance homes in Florida and Kentucky since 2018.',
   'about.hero.eyebrow': 'Meet Dolly',
   'about.hero.titleLead': 'Real estate and mortgages with integrity,',
   'about.hero.titleEmphasis': 'from Tampa to Louisville.',
   'about.hero.subtitle':
-    "I'm {name}, a real estate broker, REALTOR® and mortgage loan originator. Since 2018 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
+    "I'm {name}, Mortgage Broker, Real Estate Expert and REALTOR®. Since 2018 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
   'about.hero.since': 'Since 2018',
   'about.stats.experience.eyebrow': 'Experience',
@@ -250,10 +250,10 @@ export const en = {
   'contactPage.offices.state.florida': 'Florida',
   'contactPage.offices.state.kentucky': 'Kentucky',
   'seo.home': 'Home',
-  'seo.jobTitle': 'Real Estate Broker, REALTOR® and Mortgage Loan Originator',
+  'seo.jobTitle': 'Mortgage Broker, Real Estate Expert and REALTOR®',
   'home.meta.title': '{name} | REALTOR® & Mortgages in Tampa and Louisville',
   'home.meta.description':
-    'Buy, sell or finance your home in Florida and Kentucky with {name}, broker, REALTOR® and mortgage loan originator. Bilingual service in Tampa and Louisville.',
+    'Buy, sell or finance your home in Florida and Kentucky with {name}, Mortgage Broker, Real Estate Expert and REALTOR®. Bilingual service in Tampa and Louisville.',
   'home.hero.eyebrow': 'Real estate & mortgages in Florida and Kentucky',
   'home.hero.titleLead': 'The perfect home',
   'home.hero.titleEmphasis': 'for the life you dream of.',
@@ -274,7 +274,7 @@ export const en = {
   'home.intro.body':
     "I'm {name}. Since 2018 I have helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky. I explain every step clearly and defend your interests as if they were my own.",
   'home.intro.more': 'Read my story',
-  'home.intro.cardTitle': 'Broker, REALTOR® and mortgage loan originator',
+  'home.intro.cardTitle': 'Mortgage Broker, Real Estate Expert and REALTOR®',
   'home.intro.cardCta': 'Read what my clients say',
   'home.intro.realEstate.eyebrow': 'Real estate',
   'home.intro.realEstate.body':
@@ -539,7 +539,7 @@ export const en = {
     'Buying, selling, building or investing: every service with the same close guidance, in English or Spanish.',
   'service.highlights': 'What is included',
   'service.advisor': 'Your advisor',
-  'service.advisorRole': 'Broker, REALTOR® and mortgage loan originator',
+  'service.advisorRole': 'Mortgage Broker, Real Estate Expert and REALTOR®',
   'service.formLink.buyer': 'Tell me what you need',
   'service.formLink.seller': 'Request your free valuation',
   'service.form.eyebrow': 'Start here',
