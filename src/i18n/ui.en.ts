@@ -39,10 +39,6 @@ export const en = {
   'footer.rightsReserved': 'All rights reserved.',
   'footer.servicesNote':
     'Real estate services are provided through Elite KY Homes, LLC. Mortgage services are provided through Torres & Co. Lending. Services are offered only where properly licensed and in accordance with applicable federal and state laws.',
-  'footer.realtorNote':
-    'REALTOR® is a registered trademark of the National Association of REALTORS® and is used in accordance with membership requirements.',
-  'footer.ipNote':
-    'All logos, trademarks, service marks, website content, graphics, text, videos, educational materials, and other intellectual property appearing on this website are protected by applicable copyright and trademark laws. Unauthorized reproduction, distribution, modification, or commercial use without prior written permission is strictly prohibited.',
   'nav.homeValuation': 'Home valuation',
   'nav.investment': 'Investment properties',
   'nav.newConstruction': 'New construction',

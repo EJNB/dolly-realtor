@@ -41,11 +41,6 @@ export const es: Record<UiKey, string> = {
   'footer.rightsReserved': 'Todos los derechos reservados.',
   'footer.servicesNote':
     'Los servicios de bienes raíces se ofrecen a través de Elite KY Homes, LLC. Los servicios hipotecarios se ofrecen a través de Torres & Co. Lending. Los servicios se ofrecen solo donde existe la licencia correspondiente y de acuerdo con las leyes federales y estatales aplicables.',
-  'footer.realtorNote':
-    'REALTOR® es una marca registrada de la National Association of REALTORS® y se usa de acuerdo con los requisitos de membresía.',
-  // TODO(es): legal text kept in English until the Spanish legal review.
-  'footer.ipNote':
-    'All logos, trademarks, service marks, website content, graphics, text, videos, educational materials, and other intellectual property appearing on this website are protected by applicable copyright and trademark laws. Unauthorized reproduction, distribution, modification, or commercial use without prior written permission is strictly prohibited.',
   'nav.homeValuation': 'Valoración de tu casa',
   'nav.investment': 'Propiedades de inversión',
   'nav.newConstruction': 'Nueva construcción',
