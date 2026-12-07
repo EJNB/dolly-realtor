@@ -30,7 +30,8 @@ export type NotableClient = {
   name: string;
   role: Role;
   photo: ImageMetadata;
-  // CSS object-position that keeps faces inside the crop.
+  // CSS object-position that keeps faces inside a cropped tile (used by the
+  // Luxury Collection page; the /clientes/ masonry shows whole photos).
   position?: string;
 };
 
@@ -45,8 +46,9 @@ export const roleLabels: Record<Role, Record<Lang, string>> = {
   client: { es: 'Cliente', en: 'Client' },
 };
 
-// Order matters: each position maps to a tile of the bento gallery
-// (CLIENT_TILES in ClientsPage.astro), matched to the photo's orientation.
+// Order of the masonry gallery on /clientes/. It fills column by column; on
+// desktop (4 columns) each run of photos below adds up to about the same
+// height, so the columns end level: tall portraits mixed with 4:3 photos.
 export const notableClients: NotableClient[] = [
   {
     name: 'Don Francisco',
@@ -55,50 +57,50 @@ export const notableClients: NotableClient[] = [
     position: '50% 28%',
   },
   {
+    name: 'Alex Otaola',
+    role: 'influencer',
+    photo: alexOtaola,
+    position: '50% 30%',
+  },
+  { name: 'Cimafunk', role: 'artist', photo: cimafunk, position: '50% 35%' },
+  {
     name: 'Matt Bevin',
     role: 'formerGovernor',
     photo: mattBevin,
     position: '50% 25%',
   },
-  { name: 'Darwin', role: 'influencer', photo: darwin, position: '50% 35%' },
+  { name: 'Carlucho', role: 'artist', photo: carlucho, position: '50% 35%' },
   {
     name: 'Mario Pentón',
     role: 'journalist',
     photo: marioPenton,
     position: '50% 40%',
   },
+  { name: 'Robertico', role: 'artist', photo: robertico, position: '50% 30%' },
   {
     name: 'Alexis Molina',
     role: 'client',
     photo: alexisMolina,
     position: '30% 40%',
   },
-  { name: 'Cimafunk', role: 'artist', photo: cimafunk, position: '50% 35%' },
-  { name: 'Carlucho', role: 'artist', photo: carlucho, position: '50% 35%' },
   {
-    name: 'Darwin & Amaury Designs',
-    role: 'influencer',
-    photo: darwinAmaury,
-    position: '50% 40%',
+    name: 'Carlos Otero',
+    role: 'artist',
+    photo: carlosOtero,
+    position: '50% 22%',
   },
-  {
-    name: 'Alex Otaola',
-    role: 'influencer',
-    photo: alexOtaola,
-    position: '50% 30%',
-  },
-  { name: 'Ultrak', role: 'influencer', photo: ultrak, position: '50% 32%' },
-  { name: 'Robertico', role: 'artist', photo: robertico, position: '50% 30%' },
   {
     name: 'La Madrina',
     role: 'influencer',
     photo: laMadrina,
     position: '50% 40%',
   },
+  { name: 'Darwin', role: 'influencer', photo: darwin, position: '50% 35%' },
+  { name: 'Ultrak', role: 'influencer', photo: ultrak, position: '50% 32%' },
   {
-    name: 'Carlos Otero',
-    role: 'artist',
-    photo: carlosOtero,
-    position: '50% 22%',
+    name: 'Darwin & Amaury Designs',
+    role: 'influencer',
+    photo: darwinAmaury,
+    position: '50% 40%',
   },
 ];

@@ -71,25 +71,6 @@ const slides: TestimonialSlide[] = await Promise.all(
   }),
 );
 
-// Bento gallery: explicit tiles that fill the grid exactly, 2 columns × 12
-// rows on mobile and 4 columns × 6 rows from lg. One entry per client, in
-// notableClients order; big tiles get the landscape photos.
-const CLIENT_TILES = [
-  'col-[1/3] row-[1/3] lg:col-[1/3] lg:row-[1/3]',
-  'col-[1/2] row-[3/5] lg:col-[3/4] lg:row-[1/3]',
-  'col-[2/3] row-[3/4] lg:col-[4/5] lg:row-[1/2]',
-  'col-[2/3] row-[4/5] lg:col-[4/5] lg:row-[2/3]',
-  'col-[1/2] row-[5/6] lg:col-[1/2] lg:row-[3/4]',
-  'col-[2/3] row-[5/7] lg:col-[2/3] lg:row-[3/5]',
-  'col-[1/3] row-[7/9] lg:col-[3/5] lg:row-[3/5]',
-  'col-[1/2] row-[6/7] lg:col-[1/2] lg:row-[4/5]',
-  'col-[1/2] row-[9/11] lg:col-[1/2] lg:row-[5/7]',
-  'col-[2/3] row-[9/10] lg:col-[2/4] lg:row-[5/6]',
-  'col-[2/3] row-[11/13] lg:col-[4/5] lg:row-[5/7]',
-  'col-[2/3] row-[10/11] lg:col-[2/3] lg:row-[6/7]',
-  'col-[1/2] row-[11/13] lg:col-[3/4] lg:row-[6/7]',
-];
-
 const sceneAlt = (caption: string) =>
   fill(t(lang, 'home.testimonials.sceneAlt')).replace('{caption}', caption);
 ---
@@ -174,13 +155,14 @@ const sceneAlt = (caption: string) =>
       <p class="text-dt-graphite mt-5 max-w-2xl text-base md:text-lg">
         {t(lang, 'clients.notableIntro')}
       </p>
-      <ul
-        class="mt-10 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] md:gap-4 lg:auto-rows-[13.5rem] lg:grid-cols-4"
-      >
+      {
+        /* Masonry: each photo keeps its own aspect ratio, so no face is cropped. */
+      }
+      <ul class="mt-10 columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4">
         {
-          notableClients.map((client, i) => (
-            <li class:list={['group/tile', CLIENT_TILES[i]]}>
-              <figure class="relative size-full overflow-hidden rounded-xl">
+          notableClients.map((client) => (
+            <li class="group/tile mb-3 break-inside-avoid md:mb-4">
+              <figure class="relative overflow-hidden rounded-xl">
                 <Picture
                   src={client.photo}
                   alt={fill(t(lang, 'clients.photoAlt')).replace(
@@ -189,9 +171,8 @@ const sceneAlt = (caption: string) =>
                   )}
                   formats={['avif', 'webp']}
                   widths={[320, 480, 800, 1100]}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  class="absolute inset-0 size-full object-cover transition duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/tile:scale-[1.04]"
-                  style={`object-position: ${client.position ?? '50% 50%'}`}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  class="block h-auto w-full transition duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/tile:scale-[1.04]"
                 />
                 <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/35 to-transparent p-3 pt-10 text-white md:p-4 md:pt-12">
                   <span class="block text-sm leading-tight font-medium md:text-base">
