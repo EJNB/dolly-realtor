@@ -134,7 +134,7 @@ function TestimonialsCarousel({
         ref={trackRef}
         onScroll={onScroll}
         aria-live={autoplay ? 'off' : 'polite'}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, i) => (
           <li
