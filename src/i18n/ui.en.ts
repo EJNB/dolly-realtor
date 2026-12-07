@@ -2,7 +2,7 @@ export const en = {
   'legal.center.eyebrow': 'Legal & Compliance Center',
   'legal.center.title': 'Legal Center',
   'legal.center.description':
-    'Policies, disclosures and notices that govern this website and the real estate and mortgage services offered through Elite KY Homes, LLC and Torres & Co. Lending.',
+    'Policies, disclosures and notices for this website and the real estate and mortgage services of Elite KY Homes, LLC and Torres & Co. Lending.',
   'legal.group.privacy': 'Privacy & communications',
   'legal.group.licensing': 'Licensing & fair housing',
   'legal.group.transactions': 'Transaction notices',
@@ -414,7 +414,7 @@ export const en = {
     'Of course. I work in Spanish and English, and I explain every document in the language you prefer.',
   'loanPrograms.meta.title': 'Mortgage Loan Programs | {company}',
   'loanPrograms.meta.description':
-    'Explore the loan programs offered through {company}: first-time buyer, conventional, FHA, VA, USDA, jumbo, non-QM, refinance, reverse mortgages and down payment assistance.',
+    'Loan programs through {company}: first-time buyer, conventional, FHA, VA, USDA, jumbo, non-QM, refinance, reverse mortgages and down payment help.',
   'loanPrograms.hero.eyebrow': 'Mortgages · {company}',
   'loanPrograms.hero.title': 'Loan programs',
   'loanPrograms.hero.intro':
@@ -590,7 +590,7 @@ export const en = {
   'eventForm.submit.speaking': 'Send invitation',
   'clients.meta.title': 'Clients & Testimonials | {name}',
   'clients.meta.description':
-    'What clients say about {name}: Google reviews, buyer and seller testimonials, and the artists, journalists and investors who trusted her.',
+    'What clients say about {name}: Google reviews and testimonials from buyers, sellers, artists and investors who trusted her.',
   'clients.eyebrow': 'Clients & testimonials',
   'clients.title': 'Families, artists and investors who trusted Dolly.',
   'clients.intro':

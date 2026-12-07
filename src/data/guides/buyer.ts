@@ -9,7 +9,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     meta: {
       title: 'Guía para comprar casa en Florida y Kentucky | {name}',
       description:
-        'Cómo comprar casa paso a paso: presupuesto, preaprobación, búsqueda, oferta, inspección y cierre. Te acompaño en español o en inglés en Tampa, Miami, Orlando, Jacksonville, Sarasota y Louisville.',
+        'Cómo comprar casa paso a paso: presupuesto, preaprobación, búsqueda, oferta, inspección y cierre. Te acompaño en español o en inglés en Florida y Kentucky.',
     },
     hero: {
       eyebrow: 'Comprar casa',
@@ -259,7 +259,7 @@ export const buyerGuide: Record<Lang, Guide> = {
     meta: {
       title: 'Home Buying Guide for Florida and Kentucky | {name}',
       description:
-        'How to buy a home step by step: budget, pre-approval, search, offer, inspection and closing. I guide you in English or Spanish in Tampa, Miami, Orlando, Jacksonville, Sarasota and Louisville.',
+        'How to buy a home step by step: budget, pre-approval, search, offer, inspection and closing. I guide you in English or Spanish in Florida and Kentucky.',
     },
     hero: {
       eyebrow: 'Buying a home',

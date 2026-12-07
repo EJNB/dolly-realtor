@@ -4,7 +4,7 @@ export const es: Record<UiKey, string> = {
   'legal.center.eyebrow': 'Centro legal y de cumplimiento',
   'legal.center.title': 'Centro legal',
   'legal.center.description':
-    'Políticas, divulgaciones y avisos que rigen este sitio web y los servicios de bienes raíces e hipotecas que se ofrecen a través de Elite KY Homes, LLC y Torres & Co. Lending.',
+    'Políticas, divulgaciones y avisos de este sitio y de los servicios de bienes raíces e hipotecas de Elite KY Homes, LLC y Torres & Co. Lending.',
   'legal.group.privacy': 'Privacidad y comunicaciones',
   'legal.group.licensing': 'Licencias e igualdad en la vivienda',
   'legal.group.transactions': 'Avisos de transacción',
@@ -418,7 +418,7 @@ export const es: Record<UiKey, string> = {
     'Claro. Trabajo en español y en inglés, y te explico cada documento en el idioma que prefieras.',
   'loanPrograms.meta.title': 'Programas de préstamo hipotecario | {company}',
   'loanPrograms.meta.description':
-    'Conoce los programas de préstamo de {company}: primera casa, convencional, FHA, VA, USDA, Jumbo, Non-QM, refinanciamiento, hipotecas inversas y ayuda para el pago inicial.',
+    'Programas de préstamo de {company}: primera casa, convencional, FHA, VA, USDA, Jumbo, Non-QM, refinanciamiento, hipotecas inversas y pago inicial.',
   'loanPrograms.hero.eyebrow': 'Hipotecas · {company}',
   'loanPrograms.hero.title': 'Programas de préstamo',
   'loanPrograms.hero.intro':
@@ -595,7 +595,7 @@ export const es: Record<UiKey, string> = {
   'eventForm.submit.speaking': 'Enviar invitación',
   'clients.meta.title': 'Clientes y testimonios | {name}',
   'clients.meta.description':
-    'Lo que dicen los clientes de {name}: reseñas en Google, testimonios de compradores y vendedores, y artistas, periodistas e inversionistas que confiaron en ella.',
+    'Lo que dicen los clientes de {name}: reseñas en Google y testimonios de compradores, vendedores, artistas e inversionistas que confiaron en ella.',
   'clients.eyebrow': 'Clientes y testimonios',
   'clients.title':
     'Familias, artistas e inversionistas que confiaron en Dolly.',

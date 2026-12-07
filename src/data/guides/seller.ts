@@ -9,7 +9,7 @@ export const sellerGuide: Record<Lang, Guide> = {
     meta: {
       title: 'Guía para vender tu casa en Florida y Kentucky | {name}',
       description:
-        'Cómo vender tu casa paso a paso: valoración, preparación, precio, marketing, ofertas, negociación y cierre. Pide tu valoración gratis con {name}.',
+        'Cómo vender tu casa paso a paso: valoración, preparación, precio, marketing, ofertas, negociación y cierre. Pide tu valoración gratis.',
     },
     hero: {
       eyebrow: 'Vender tu casa',
@@ -229,7 +229,7 @@ export const sellerGuide: Record<Lang, Guide> = {
     meta: {
       title: 'Home Selling Guide for Florida and Kentucky | {name}',
       description:
-        'How to sell your home step by step: valuation, preparation, pricing, marketing, offers, negotiation and closing. Request your free home valuation with {name}.',
+        'How to sell your home step by step: valuation, preparation, pricing, marketing, offers, negotiation and closing. Request your free home valuation.',
     },
     hero: {
       eyebrow: 'Selling a home',

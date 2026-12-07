@@ -40,7 +40,7 @@ export const eventsPage: Record<Lang, EventsPage> = {
     meta: {
       title: 'Seminarios de bienes raíces y conferencias | {name}',
       description:
-        'Seminarios para inversionistas y para quienes compran su primera casa, en persona y por Zoom. Invita a {name} a dar una conferencia en tu empresa u organización.',
+        'Seminarios para inversionistas y para quienes compran su primera casa, en persona y por Zoom. Invita a {name} a dar una conferencia en tu empresa.',
     },
     hero: {
       eyebrow: 'Conferencias y eventos',
@@ -127,7 +127,7 @@ export const eventsPage: Record<Lang, EventsPage> = {
     meta: {
       title: 'Real Estate Seminars and Speaking | {name}',
       description:
-        'Seminars for investors and for first-time buyers, in person and on Zoom. Invite {name} to speak at your company or organization.',
+        'Seminars for investors and for first-time buyers, in person and on Zoom. Invite {name} to speak at your company.',
     },
     hero: {
       eyebrow: 'Speaking & events',

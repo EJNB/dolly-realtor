@@ -44,7 +44,7 @@ export const luxuryPage: Record<Lang, LuxuryPage> = {
     meta: {
       title: 'Luxury Collection: bienes raíces de lujo con discreción | {name}',
       description:
-        'Bienes raíces de lujo en Florida y Kentucky para influencers, artistas, profesionales, figuras públicas e inversionistas internacionales. Búsqueda privada y financiamiento jumbo con {name}.',
+        'Bienes raíces de lujo en Florida y Kentucky para figuras públicas, artistas e inversionistas internacionales. Búsqueda privada y financiamiento jumbo.',
     },
     hero: {
       eyebrow: 'Luxury Collection',
@@ -161,7 +161,7 @@ export const luxuryPage: Record<Lang, LuxuryPage> = {
     meta: {
       title: 'Luxury Collection: Discreet Luxury Real Estate | {name}',
       description:
-        'Luxury real estate in Florida and Kentucky for influencers, artists, professionals, public figures and international investors. Private search and jumbo financing with {name}.',
+        'Luxury real estate in Florida and Kentucky for public figures, artists and international investors. Private search and jumbo financing.',
     },
     hero: {
       eyebrow: 'Luxury Collection',
