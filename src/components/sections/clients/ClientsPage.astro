@@ -6,7 +6,9 @@ import { Picture } from 'astro:assets';
 import { MoveUpRight, Star } from 'lucide-react';
 
 import closingAcuityTitle from '@/assets/home/dolly-torres-clients-closing-acuity-title.webp';
+import closingOfficeSmiles from '@/assets/home/dolly-torres-clients-closing-office-smiles.webp';
 import closingTitleOffice from '@/assets/home/dolly-torres-clients-closing-title-office.webp';
+import familyFrontYard from '@/assets/home/dolly-torres-clients-family-front-yard.webp';
 import familyNewHome from '@/assets/home/dolly-torres-clients-family-new-home.webp';
 import homeSweetHome from '@/assets/home/dolly-torres-clients-home-sweet-home.webp';
 import newHomeFront from '@/assets/home/dolly-torres-clients-new-home-front.webp';
@@ -20,7 +22,7 @@ import { routePath } from '@/data/routes';
 import { site } from '@/data/site';
 import { testimonialPhotos } from '@/data/testimonial-photos';
 import { testimonials } from '@/data/testimonials';
-import { t, type Lang, type UiKey } from '@/i18n';
+import { t, type Lang } from '@/i18n';
 import type { GoogleRating } from '@/lib/google-rating';
 import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
 import { responsivePhoto } from '@/lib/photos';
@@ -34,15 +36,29 @@ const { lang, rating } = Astro.props;
 const fill = (text: string) => text.replaceAll('{name}', site.name);
 const locale = lang === 'es' ? 'es-US' : 'en-US';
 
-// Closing-day photos, the same ones as the Home testimonials wall.
-const scenes: [ImageMetadata, UiKey, string][] = [
-  [ourFirstHome, 'home.testimonials.scene.firstHome', '50% 40%'],
-  [homeSweetHome, 'home.testimonials.scene.homeSweetHome', '50% 50%'],
-  [newHomeFront, 'home.testimonials.scene.newHome', '60% 60%'],
-  [closingTitleOffice, 'home.testimonials.scene.titleOffice', '50% 35%'],
-  [familyNewHome, 'home.testimonials.scene.family', '50% 35%'],
-  [closingAcuityTitle, 'home.testimonials.scene.closingDay', '50% 35%'],
+// Closing-day photos: the Home wall's photos plus every clean photo from
+// Dolly's closings folder. The page shows them in a new random order on each
+// visit, CLOSINGS_PAGE at a time.
+const CLOSINGS_PAGE = 12;
+const closingFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '@/assets/clients/closings/*.webp',
+  { eager: true },
+);
+const closings: [ImageMetadata, string][] = [
+  [ourFirstHome, '50% 40%'],
+  [homeSweetHome, '50% 50%'],
+  [newHomeFront, '60% 60%'],
+  [closingTitleOffice, '50% 35%'],
+  [familyNewHome, '50% 35%'],
+  [closingAcuityTitle, '50% 35%'],
+  [closingOfficeSmiles, '50% 35%'],
+  [familyFrontYard, '50% 50%'],
+  ...Object.values(closingFiles).map((file): [ImageMetadata, string] => [
+    file.default,
+    '50% 35%',
+  ]),
 ];
+const closingAlt = fill(t(lang, 'clients.closingAlt'));
 const slides: TestimonialSlide[] = await Promise.all(
   testimonials.map(async (item) => {
     const photo = testimonialPhotos[item.id];
@@ -70,9 +86,6 @@ const slides: TestimonialSlide[] = await Promise.all(
     };
   }),
 );
-
-const sceneAlt = (caption: string) =>
-  fill(t(lang, 'home.testimonials.sceneAlt')).replace('{caption}', caption);
 ---
 
 <div class="bg-dt-ivory">
@@ -198,28 +211,37 @@ const sceneAlt = (caption: string) =>
       >
         {t(lang, 'clients.closingsTitle')}
       </h2>
-      <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      <ul
+        id="closings-grid"
+        data-page={CLOSINGS_PAGE}
+        class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4"
+      >
         {
-          scenes.map(([photo, captionKey, position]) => (
-            <li>
-              <figure>
-                <Picture
-                  src={photo}
-                  alt={sceneAlt(t(lang, captionKey))}
-                  formats={['avif', 'webp']}
-                  widths={[320, 480, 640]}
-                  sizes="(min-width: 768px) 33vw, 50vw"
-                  class="aspect-[4/3] w-full rounded-xl object-cover"
-                  style={`object-position: ${position}`}
-                />
-                <figcaption class="text-dt-graphite mt-2 text-sm">
-                  {t(lang, captionKey)}
-                </figcaption>
-              </figure>
+          closings.map(([photo, position], i) => (
+            <li hidden={i >= CLOSINGS_PAGE}>
+              <Picture
+                src={photo}
+                alt={closingAlt}
+                formats={['avif', 'webp']}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                class="aspect-[4/3] w-full rounded-xl object-cover"
+                style={`object-position: ${position}`}
+              />
             </li>
           ))
         }
       </ul>
+      <div class="mt-10 flex justify-center">
+        <button
+          id="closings-more"
+          type="button"
+          hidden
+          class={outlineLinkButton}
+        >
+          {t(lang, 'clients.closingsMore')}
+        </button>
+      </div>
     </div>
   </section>
 
@@ -251,3 +273,27 @@ const sceneAlt = (caption: string) =>
     </div>
   </section>
 </div>
+
+<script>
+  // Shuffle the closing photos on every visit, then reveal them a page at a
+  // time. Hidden items keep their lazy images unloaded until shown.
+  const grid = document.getElementById('closings-grid');
+  const more = document.getElementById('closings-more');
+  if (grid && more) {
+    const page = Number(grid.dataset.page) || 12;
+    const items = [...grid.children] as HTMLElement[];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    let shown = 0;
+    const reveal = () => {
+      shown = Math.min(shown + page, items.length);
+      items.forEach((item, i) => (item.hidden = i >= shown));
+      more.hidden = shown >= items.length;
+    };
+    grid.replaceChildren(...items);
+    reveal();
+    more.addEventListener('click', reveal);
+  }
+</script>

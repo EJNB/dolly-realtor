@@ -606,6 +606,8 @@ export const en = {
     'Well-known people who chose Dolly to buy, sell or invest, with the discretion their public life requires.',
   'clients.photoAlt': '{name} with {client}',
   'clients.closingsTitle': 'Closing days',
+  'clients.closingsMore': 'See more photos',
+  'clients.closingAlt': '{name} with her clients on closing day',
   'clients.ctaTitle': 'Want to be the next story?',
   'clients.ctaBody':
     'Tell me what you are looking for and we will start with a clear plan.',

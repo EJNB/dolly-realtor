@@ -615,6 +615,8 @@ export const es: Record<UiKey, string> = {
     'Personas conocidas que eligieron a Dolly para comprar, vender o invertir, con la discreción que su vida pública exige.',
   'clients.photoAlt': '{name} junto a {client}',
   'clients.closingsTitle': 'Días de cierre',
+  'clients.closingsMore': 'Ver más fotos',
+  'clients.closingAlt': '{name} con sus clientes el día de cierre',
   'clients.ctaTitle': '¿Quieres ser la próxima historia?',
   'clients.ctaBody': 'Cuéntame qué buscas y empezamos con un plan claro.',
   'clients.avatarAlt': '{author}, cliente de {name}',
