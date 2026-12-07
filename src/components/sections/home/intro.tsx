@@ -8,7 +8,11 @@ import { site } from '@/data/site';
 import { t, type Lang, type UiKey } from '@/i18n';
 import type { ResponsivePhoto } from '@/lib/photos';
 
-const POINTS = ['point1', 'point2', 'point3'] as const;
+// Bullet keys per card: the mortgage card also lists reverse mortgages.
+const POINTS = {
+  realEstate: ['point1', 'point2', 'point3'],
+  mortgage: ['point1', 'point2', 'point3', 'point4'],
+} as const;
 
 // Verdict's "About Us" block as Dolly's short introduction: her pitch, a navy
 // card with her photo and, where Verdict had figures and review ratings, her
@@ -164,7 +168,7 @@ function Pillar({
         {t(lang, `home.intro.${area}.body` as UiKey)}
       </p>
       <ul className="text-dt-navy mt-6 space-y-2.5 text-sm">
-        {POINTS.map((point) => (
+        {POINTS[area].map((point) => (
           <li key={point} className="flex items-center gap-3">
             <span
               aria-hidden
