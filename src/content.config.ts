@@ -7,37 +7,6 @@ const isoDate = z
   .or(z.date())
   .transform((val) => new Date(val).toISOString().slice(0, 10));
 
-const caseStudies = defineCollection({
-  loader: glob({
-    base: './src/content/case-studies',
-    pattern: '**/*.{md,mdx}',
-  }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    description: z.string(),
-    id: z.string(),
-    sector: z.string(),
-    practice: z.string(),
-    outcome: z.string(),
-    metric: z.string(),
-    metricLabel: z.string(),
-    forum: z.string(),
-    year: z.string(),
-    date: isoDate,
-    image: z.string(),
-    pinned: z.boolean().optional(),
-    testimonial: z
-      .object({
-        quote: z.string(),
-        author: z.string(),
-        role: z.string(),
-        avatar: z.string().optional(),
-      })
-      .optional(),
-  }),
-});
-
 // Real estate services: the /servicios/ grid and one detail page per entry.
 // Each Spanish entry has an English twin with the same translationKey.
 const services = defineCollection({
@@ -111,7 +80,6 @@ const legal = defineCollection({
 });
 
 export const collections = {
-  'case-studies': caseStudies,
   services,
   events,
   legal,
