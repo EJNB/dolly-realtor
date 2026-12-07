@@ -40,13 +40,6 @@ function HomeVideos({ lang, videos }: { lang: Lang; videos: VideoItem[] }) {
                 {t(lang, 'home.videos.description')}
               </span>
             }
-            mark={
-              <Play
-                aria-hidden
-                className="text-dt-gold size-10"
-                strokeWidth={1}
-              />
-            }
           />
 
           <ul className="mt-12 grid grid-cols-1 gap-8 md:mt-16 md:grid-cols-3 md:gap-5 lg:mt-20">
