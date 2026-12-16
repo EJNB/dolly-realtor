@@ -16,6 +16,7 @@ import { routePath } from '@/data/routes';
 import { site } from '@/data/site';
 import { t, type Lang, type UiKey } from '@/i18n';
 import type { ResponsivePhoto } from '@/lib/photos';
+import { cn } from '@/lib/utils';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -30,12 +31,22 @@ type Step = {
   roman: string;
   key: StepKey;
   icon: LucideIcon;
+  // External page the whole card opens in a new tab, with a visible CTA.
+  link?: { href: string; label: UiKey };
 };
 
 const STEPS: Step[] = [
   { roman: 'I', key: 'listen', icon: MessagesSquare },
   { roman: 'II', key: 'strategy', icon: Compass },
-  { roman: 'III', key: 'financing', icon: Landmark },
+  {
+    roman: 'III',
+    key: 'financing',
+    icon: Landmark,
+    link: {
+      href: site.licenses.mortgage.preApprovalUrl,
+      label: 'about.process.financing.cta',
+    },
+  },
   { roman: 'IV', key: 'negotiate', icon: Handshake },
   { roman: 'V', key: 'keys', icon: KeyRound },
 ];
@@ -107,14 +118,19 @@ function StepCard({
   photo: ResponsivePhoto;
   index: number;
 }) {
-  const { roman, key, icon: Icon } = step;
+  const { roman, key, icon: Icon, link } = step;
+  const title = t(lang, `about.process.${key}.title` as UiKey);
   return (
     <motion.li
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-8%' }}
       transition={{ duration: 0.6, ease: EASE_OUT, delay: index * 0.06 }}
-      className="ring-dt-navy/10 bg-dt-ivory flex flex-col overflow-hidden rounded-xl ring-1"
+      className={cn(
+        'ring-dt-navy/10 bg-dt-ivory relative flex flex-col overflow-hidden rounded-xl ring-1',
+        link &&
+          'group/card hover:ring-dt-gold focus-within:ring-dt-gold transition-shadow focus-within:ring-2',
+      )}
     >
       <div className="bg-dt-navy relative aspect-[3/1] sm:aspect-[5/2]">
         <ResponsivePicture
@@ -138,7 +154,23 @@ function StepCard({
       </div>
       <div className="flex-1 p-5">
         <h3 className="text-dt-navy text-lg leading-tight font-light tracking-tight">
-          {t(lang, `about.process.${key}.title` as UiKey)}
+          {link ? (
+            // The link stretches over the whole card (after:inset-0).
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              className="outline-none after:absolute after:inset-0 after:content-['']"
+            >
+              {title}
+              <span className="sr-only">
+                {' '}
+                ({t(lang, 'a11y.opensInNewTab')})
+              </span>
+            </a>
+          ) : (
+            title
+          )}
         </h3>
         <p className="text-dt-graphite mt-2 text-sm leading-relaxed">
           {t(lang, `about.process.${key}.body` as UiKey).replace(
@@ -146,6 +178,18 @@ function StepCard({
             site.licenses.mortgage.company,
           )}
         </p>
+        {link && (
+          <span
+            aria-hidden
+            className="text-dt-gold-text mt-4 inline-flex items-center gap-2 text-sm"
+          >
+            {t(lang, link.label)}
+            <MoveUpRight
+              className="size-3.5 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5"
+              strokeWidth={1.5}
+            />
+          </span>
+        )}
       </div>
     </motion.li>
   );

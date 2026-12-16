@@ -190,6 +190,7 @@ export const en = {
   'about.process.financing.title': 'Financing',
   'about.process.financing.body':
     'Pre-approval and loan options through {mortgage}, with the same advisor.',
+  'about.process.financing.cta': 'Apply now',
   'about.process.negotiate.title': 'I negotiate for you',
   'about.process.negotiate.body':
     'I protect your interests in every offer, inspection and counteroffer.',

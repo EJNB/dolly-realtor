@@ -194,6 +194,7 @@ export const es: Record<UiKey, string> = {
   'about.process.financing.title': 'Financiamiento',
   'about.process.financing.body':
     'Preaprobación y opciones de préstamo con {mortgage}, sin cambiar de asesora.',
+  'about.process.financing.cta': 'Aplica ahora',
   'about.process.negotiate.title': 'Negocio por ti',
   'about.process.negotiate.body':
     'Defiendo tus intereses en cada oferta, inspección y contraoferta.',
