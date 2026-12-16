@@ -1,6 +1,6 @@
 ---
 // Speaking & events: upcoming seminars (or an empty state), the two seminar
-// formats, past events, speaking invitations and the "tell me" form.
+// formats, past events and the "tell me" form.
 import { Picture } from 'astro:assets';
 import { CalendarDays, Check, Mic, MoveUpRight, Users } from 'lucide-react';
 
@@ -12,7 +12,7 @@ import type { EventsPage } from '@/data/events-page';
 import { site } from '@/data/site';
 import { t, type Lang } from '@/i18n';
 import type { EventEntry } from '@/lib/events';
-import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
+import { goldLinkButton } from '@/lib/link-buttons';
 
 interface Props {
   lang: Lang;
@@ -45,9 +45,6 @@ const photoAlt = t(lang, 'about.stats.photo18.alt').replaceAll(
           <a href="#form" class={goldLinkButton}>
             {page.hero.formCta}
             <MoveUpRight className="size-4" strokeWidth={1.5} />
-          </a>
-          <a href="#speaking" class={outlineLinkButton}>
-            {page.hero.speakingCta}
           </a>
         </div>
       </header>
@@ -171,81 +168,13 @@ const photoAlt = t(lang, 'about.stats.photo18.alt').replaceAll(
   }
 
   <section
-    id="speaking"
-    class="section-padding scroll-mt-20"
-    aria-labelledby="speaking-title"
+    id="form"
+    class:list={[
+      'section-padding scroll-mt-20',
+      // Keeps the sections alternating whether or not past events show.
+      past.length === 0 && 'bg-card',
+    ]}
   >
-    <div
-      class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
-    >
-      <div>
-        <LegalEyebrow>{page.speaking.eyebrow}</LegalEyebrow>
-        <h2
-          id="speaking-title"
-          class="text-dt-navy mt-6 text-3xl leading-tight font-light tracking-tight md:text-4xl"
-        >
-          {page.speaking.title}
-        </h2>
-        <p class="text-dt-graphite mt-5 text-base md:text-lg">
-          {page.speaking.body}
-        </p>
-        <a href="#form" class:list={[outlineLinkButton, 'mt-8']}>
-          {page.hero.speakingCta}
-          <MoveUpRight className="size-4" strokeWidth={1.5} />
-        </a>
-      </div>
-      <div class="grid gap-6 sm:grid-cols-2">
-        <div class="border-dt-silver/70 rounded-xl border bg-white p-7">
-          <Mic
-            aria-hidden="true"
-            className="text-dt-gold-text size-6"
-            strokeWidth={1.5}
-          />
-          <h3 class="text-dt-navy mt-4 text-lg font-normal tracking-tight">
-            {page.speaking.topicsTitle}
-          </h3>
-          <ul class="mt-4 flex flex-col gap-3">
-            {
-              page.speaking.topics.map((topic) => (
-                <li class="text-dt-graphite flex items-start gap-3 text-sm">
-                  <span
-                    aria-hidden="true"
-                    class="bg-dt-gold mt-2 h-px w-3 shrink-0"
-                  />
-                  {topic}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="border-dt-silver/70 rounded-xl border bg-white p-7">
-          <Users
-            aria-hidden="true"
-            className="text-dt-gold-text size-6"
-            strokeWidth={1.5}
-          />
-          <h3 class="text-dt-navy mt-4 text-lg font-normal tracking-tight">
-            {page.speaking.audiencesTitle}
-          </h3>
-          <ul class="mt-4 flex flex-col gap-3">
-            {
-              page.speaking.audiences.map((audience) => (
-                <li class="text-dt-graphite flex items-start gap-3 text-sm">
-                  <span
-                    aria-hidden="true"
-                    class="bg-dt-gold mt-2 h-px w-3 shrink-0"
-                  />
-                  {audience}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="form" class="section-padding bg-card scroll-mt-20">
     <div
       class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
     >

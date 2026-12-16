@@ -36,7 +36,6 @@ function EventLeadForm({ lang }: { lang: Lang }) {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(eventLeadSchema),
@@ -46,13 +45,11 @@ function EventLeadForm({ lang }: { lang: Lang }) {
       lastName: '',
       email: '',
       phone: '',
-      organization: '',
       message: '',
       smsConsent: false,
       website: '',
     },
   });
-  const isSpeaking = watch('interest') === 'speaking';
 
   return (
     <form noValidate onSubmit={handleSubmit(send)} className="relative">
@@ -114,38 +111,21 @@ function EventLeadForm({ lang }: { lang: Lang }) {
           registration={register('phone')}
         />
 
-        {isSpeaking ? (
-          <TextField
-            lang={lang}
-            id="event-organization"
-            label={t(lang, 'eventForm.organization')}
-            autoComplete="organization"
-            error={errors.organization}
-            registration={register('organization')}
-            className="sm:col-span-full"
-          />
-        ) : (
-          <ChoiceField
-            lang={lang}
-            id="event-attendance"
-            legend={t(lang, 'eventForm.attendance')}
-            registration={register('attendance')}
-            options={options(lang, 'eventForm.attendance', ATTENDANCE)}
-            error={errors.attendance}
-            className="sm:col-span-full"
-          />
-        )}
+        <ChoiceField
+          lang={lang}
+          id="event-attendance"
+          legend={t(lang, 'eventForm.attendance')}
+          registration={register('attendance')}
+          options={options(lang, 'eventForm.attendance', ATTENDANCE)}
+          error={errors.attendance}
+          className="sm:col-span-full"
+        />
 
         <TextAreaField
           lang={lang}
           id="event-message"
           label={t(lang, 'form.field.message')}
-          placeholder={t(
-            lang,
-            isSpeaking
-              ? 'eventForm.speakingPlaceholder'
-              : 'eventForm.messagePlaceholder',
-          )}
+          placeholder={t(lang, 'eventForm.messagePlaceholder')}
           error={errors.message}
           registration={register('message')}
           className="sm:col-span-full"
@@ -163,10 +143,7 @@ function EventLeadForm({ lang }: { lang: Lang }) {
         <LeadSubmitButton
           lang={lang}
           status={status}
-          label={t(
-            lang,
-            isSpeaking ? 'eventForm.submit.speaking' : 'eventForm.submit',
-          )}
+          label={t(lang, 'eventForm.submit')}
         />
         <LeadLegalNote lang={lang} />
       </div>

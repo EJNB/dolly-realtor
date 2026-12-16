@@ -592,18 +592,13 @@ export const es: Record<UiKey, string> = {
   'eventForm.interest': '¿Qué te interesa?',
   'eventForm.interest.investorSeminar': 'Seminario para inversionistas',
   'eventForm.interest.firstHomeSeminar': 'Seminario para primer comprador',
-  'eventForm.interest.speaking': 'Invitar a Dolly a mi organización',
   'eventForm.attendance': '¿Cómo prefieres asistir?',
   'eventForm.attendance.inPerson': 'En persona',
   'eventForm.attendance.virtual': 'Por Zoom',
   'eventForm.attendance.either': 'Cualquiera',
-  'eventForm.organization': 'Empresa u organización',
   'eventForm.messagePlaceholder':
     'Cuéntame qué te gustaría aprender o qué dudas tienes.',
-  'eventForm.speakingPlaceholder':
-    'Cuéntanos del evento: fecha aproximada, público, tema e idioma.',
   'eventForm.submit': 'Avísame',
-  'eventForm.submit.speaking': 'Enviar invitación',
   'clients.meta.title': 'Clientes y testimonios | {name}',
   'clients.meta.description':
     'Lo que dicen los clientes de {name}: reseñas en Google y testimonios de compradores, vendedores, artistas e inversionistas que confiaron en ella.',

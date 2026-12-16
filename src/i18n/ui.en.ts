@@ -586,18 +586,13 @@ export const en = {
   'eventForm.interest': 'What are you interested in?',
   'eventForm.interest.investorSeminar': 'Investor seminar',
   'eventForm.interest.firstHomeSeminar': 'First-time buyer seminar',
-  'eventForm.interest.speaking': 'Invite Dolly to my organization',
   'eventForm.attendance': 'How would you like to attend?',
   'eventForm.attendance.inPerson': 'In person',
   'eventForm.attendance.virtual': 'On Zoom',
   'eventForm.attendance.either': 'Either',
-  'eventForm.organization': 'Company or organization',
   'eventForm.messagePlaceholder':
     'Tell me what you would like to learn or any questions you have.',
-  'eventForm.speakingPlaceholder':
-    'Tell us about the event: approximate date, audience, topic and language.',
   'eventForm.submit': 'Let me know',
-  'eventForm.submit.speaking': 'Send invitation',
   'clients.meta.title': 'Clients & Testimonials | {name}',
   'clients.meta.description':
     'What clients say about {name}: Google reviews and testimonials from buyers, sellers, artists and investors who trusted her.',

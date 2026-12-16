@@ -34,11 +34,7 @@ export const YES_NO = ['yes', 'no'] as const;
 
 export const OCCUPANCY = ['owner', 'tenant', 'vacant'] as const;
 
-export const EVENT_INTERESTS = [
-  'investorSeminar',
-  'firstHomeSeminar',
-  'speaking',
-] as const;
+export const EVENT_INTERESTS = ['investorSeminar', 'firstHomeSeminar'] as const;
 
 export const ATTENDANCE = ['inPerson', 'virtual', 'either'] as const;
 
@@ -106,12 +102,11 @@ export const sellerLeadSchema = z.object({
   occupancy: optionalChoice(OCCUPANCY),
 });
 
-// "Let me know about the next event", or an invitation for Dolly to speak.
+// "Let me know about the next event".
 export const eventLeadSchema = z.object({
   ...contactFields,
   interest: z.enum(EVENT_INTERESTS, 'form.error.required'),
   attendance: optionalChoice(ATTENDANCE),
-  organization: optionalText(120),
 });
 
 export type BuyerLead = z.infer<typeof buyerLeadSchema>;

@@ -1,4 +1,4 @@
-// Copy for /eventos/ and /en/events/: seminar formats, speaking and the form.
+// Copy for /eventos/ and /en/events/: seminar formats and the form.
 // The investor topics follow larealtordolly.com, rewritten for this site.
 import type { Lang } from '@/i18n';
 
@@ -18,20 +18,10 @@ export type EventsPage = {
     title: string;
     intro: string;
     formCta: string;
-    speakingCta: string;
   };
   upcoming: { title: string; emptyTitle: string; emptyBody: string };
   formats: { eyebrow: string; title: string; items: EventFormat[] };
   past: { title: string };
-  speaking: {
-    eyebrow: string;
-    title: string;
-    body: string;
-    topicsTitle: string;
-    topics: string[];
-    audiencesTitle: string;
-    audiences: string[];
-  };
   form: { eyebrow: string; title: string; intro: string };
 };
 
@@ -40,7 +30,7 @@ export const eventsPage: Record<Lang, EventsPage> = {
     meta: {
       title: 'Seminarios de bienes raíces y conferencias | {name}',
       description:
-        'Seminarios para inversionistas y para quienes compran su primera casa, en persona y por Zoom. Invita a {name} a dar una conferencia en tu empresa.',
+        'Seminarios para inversionistas y para quienes compran su primera casa, en persona y por Zoom. Te aviso cuando abran los registros.',
     },
     hero: {
       eyebrow: 'Conferencias y eventos',
@@ -48,7 +38,6 @@ export const eventsPage: Record<Lang, EventsPage> = {
       intro:
         'De vez en cuando organizo seminarios para inversionistas y para quienes compran su primera casa, con expertos invitados en impuestos, financiamiento y leyes. También doy conferencias en empresas, iglesias y organizaciones.',
       formCta: 'Avísame del próximo evento',
-      speakingCta: 'Invita a Dolly a hablar',
     },
     upcoming: {
       title: 'Próximos eventos',
@@ -97,37 +86,17 @@ export const eventsPage: Record<Lang, EventsPage> = {
       ],
     },
     past: { title: 'Eventos pasados' },
-    speaking: {
-      eyebrow: 'Conferencias',
-      title: 'Invita a Dolly a tu empresa u organización.',
-      body: 'Dolly ha sido experta invitada en el programa "American Dream" de Louisville y da charlas sobre compra de vivienda, inversión e hipotecas, en español y en inglés.',
-      topicsTitle: 'Temas',
-      topics: [
-        'Cómo comprar tu primera casa en Estados Unidos',
-        'Bienes raíces como inversión',
-        'Crédito, hipotecas y preaprobación',
-        'Educación financiera para la comunidad hispana',
-      ],
-      audiencesTitle: 'Para',
-      audiences: [
-        'Empresas y sus empleados',
-        'Iglesias y organizaciones comunitarias',
-        'Asociaciones profesionales',
-        'Medios, radio y televisión',
-      ],
-    },
     form: {
       eyebrow: 'Mantente al tanto',
       title: '¿Te aviso del próximo evento?',
-      intro:
-        'Elige qué te interesa y te escribo cuando abramos los registros. Si quieres invitar a Dolly a dar una conferencia, cuéntanos de tu organización.',
+      intro: 'Elige qué te interesa y te escribo cuando abramos los registros.',
     },
   },
   en: {
     meta: {
       title: 'Real Estate Seminars and Speaking | {name}',
       description:
-        'Seminars for investors and for first-time buyers, in person and on Zoom. Invite {name} to speak at your company.',
+        'Seminars for investors and for first-time buyers, in person and on Zoom. Get notified when registration opens.',
     },
     hero: {
       eyebrow: 'Speaking & events',
@@ -135,7 +104,6 @@ export const eventsPage: Record<Lang, EventsPage> = {
       intro:
         'From time to time I host seminars for investors and for first-time buyers, with guest experts in taxes, financing and law. I also speak at companies, churches and organizations.',
       formCta: 'Tell me about the next event',
-      speakingCta: 'Invite Dolly to speak',
     },
     upcoming: {
       title: 'Upcoming events',
@@ -185,30 +153,11 @@ export const eventsPage: Record<Lang, EventsPage> = {
       ],
     },
     past: { title: 'Past events' },
-    speaking: {
-      eyebrow: 'Speaking',
-      title: 'Invite Dolly to your company or organization.',
-      body: 'Dolly has been a guest expert on Louisville’s "American Dream" show and speaks about homebuying, investing and mortgages, in English and Spanish.',
-      topicsTitle: 'Topics',
-      topics: [
-        'How to buy your first home in the United States',
-        'Real estate as an investment',
-        'Credit, mortgages and pre-approval',
-        'Financial education for the Hispanic community',
-      ],
-      audiencesTitle: 'For',
-      audiences: [
-        'Companies and their employees',
-        'Churches and community organizations',
-        'Professional associations',
-        'Media, radio and television',
-      ],
-    },
     form: {
       eyebrow: 'Stay in the loop',
       title: 'Want to hear about the next event?',
       intro:
-        'Choose what interests you and I will write when registration opens. If you want to invite Dolly to speak, tell us about your organization.',
+        'Choose what interests you and I will write when registration opens.',
     },
   },
 };
