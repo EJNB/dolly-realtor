@@ -82,7 +82,10 @@
   --dt-silver: #c9ced4;
   --dt-silver-bright: #e8ebee; /* brighter silver for UI on dark headers */
   --dt-graphite: #6a717a;
-  --dt-navy: #001f3f;
+  /* Verdict's black, as in the Home hero, replaced the navy (Javier, 2026-12-16).
+     Navy was #001f3f with gradient #0b3260 → #001f3f → #00132a. The token keeps
+     its name so every component follows. */
+  --dt-navy: #0a0a0a;
   --dt-gold: #e0bd6e;
   --dt-gold-text: #9c7424; /* readable gold on ivory */
   --dt-ivory: #faf6ec;
@@ -108,9 +111,9 @@
   );
   --dt-navy-gradient: linear-gradient(
     160deg,
-    #0b3260 0%,
-    #001f3f 65%,
-    #00132a 100%
+    #262626 0%,
+    #0a0a0a 65%,
+    #000000 100%
   );
   --dt-gold-gradient: linear-gradient(
     160deg,

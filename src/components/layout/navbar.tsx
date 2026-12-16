@@ -177,9 +177,9 @@ function Navbar({
           >
             <div className="flex shrink-0 items-center lg:flex-1">
               <a href={routePath('home', lang)} className="flex items-center">
-                {/* Navy logo on light backgrounds, silver once the header turns dark. */}
+                {/* Black logo on light backgrounds, silver once the header turns dark. */}
                 <img
-                  src="/logo/dolly-torres-lockup-navy.svg"
+                  src="/logo/dolly-torres-lockup-black.svg"
                   alt={site.name}
                   width={503}
                   height={100}
@@ -590,7 +590,7 @@ function MobileMenu({
             <div className="flex items-center justify-between px-6 pt-5">
               <a href={routePath('home', lang)} onClick={onClose}>
                 <img
-                  src="/logo/dolly-torres-lockup-navy.svg"
+                  src="/logo/dolly-torres-lockup-black.svg"
                   alt={site.name}
                   width={503}
                   height={100}
