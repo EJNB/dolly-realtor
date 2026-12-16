@@ -59,6 +59,9 @@ const closings: [ImageMetadata, string][] = [
   ]),
 ];
 const closingAlt = fill(t(lang, 'clients.closingAlt'));
+// Hero backdrop: a mosaic of real closing photos under a black veil, so no
+// face sits under the title. 12 tiles fill 3×4, 4×3 and 6×2 grids.
+const heroMosaic = closings.slice(0, 12);
 const slides: TestimonialSlide[] = await Promise.all(
   testimonials.map(async (item) => {
     const photo = testimonialPhotos[item.id];
@@ -89,16 +92,55 @@ const slides: TestimonialSlide[] = await Promise.all(
 ---
 
 <div class="bg-dt-ivory">
-  <section class="hero-padding">
-    <div class="container">
-      <header class="max-w-4xl">
-        <LegalEyebrow>{t(lang, 'clients.eyebrow')}</LegalEyebrow>
+  <section class="relative isolate overflow-hidden bg-black">
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 grid grid-cols-3 grid-rows-4 gap-1 sm:grid-cols-4 sm:grid-rows-3 lg:grid-cols-6 lg:grid-rows-2"
+    >
+      {
+        heroMosaic.map(([photo, position]) => (
+          <div class="relative overflow-hidden">
+            <Picture
+              src={photo}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[240, 400]}
+              sizes="(min-width: 1024px) 17vw, (min-width: 640px) 25vw, 34vw"
+              loading="eager"
+              class="absolute inset-0 size-full object-cover"
+              style={`object-position: ${position}`}
+            />
+          </div>
+        ))
+      }
+    </div>
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-black/35"></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-linear-to-r from-black/80 via-black/30 to-transparent"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-black/70 to-transparent"
+    >
+    </div>
+    <div
+      class="container flex min-h-[78svh] flex-col justify-end pt-40 pb-14 md:pb-20"
+    >
+      <header class="max-w-3xl">
+        <div
+          class="text-dt-gold flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase"
+        >
+          <span aria-hidden="true" class="bg-dt-gold h-px w-8"></span>
+          {t(lang, 'clients.eyebrow')}
+        </div>
         <h1
-          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
+          class="text-gold-gradient mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
         >
           {t(lang, 'clients.title')}
         </h1>
-        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
+        <p class="text-dt-silver-bright mt-6 max-w-2xl text-base md:text-lg">
           {fill(t(lang, 'clients.intro'))}
         </p>
       </header>
@@ -110,14 +152,14 @@ const slides: TestimonialSlide[] = await Promise.all(
               href={rating.mapsUrl}
               target="_blank"
               rel="noopener"
-              class="border-dt-silver/70 hover:border-dt-gold group/rating inline-flex items-center gap-4 rounded-full border bg-white py-2 pr-5 pl-3 transition-colors"
+              class="hover:border-dt-gold group/rating inline-flex items-center gap-4 rounded-full border border-white/25 bg-black/40 py-2 pr-5 pl-3 backdrop-blur-sm transition-colors"
             >
               <span class="flex" aria-hidden="true">
                 {Array.from({ length: 5 }, () => (
                   <Star className="fill-dt-gold text-dt-gold size-4" />
                 ))}
               </span>
-              <span class="text-dt-navy text-sm">
+              <span class="text-sm text-white">
                 <strong class="font-medium">
                   {rating.rating.toLocaleString(locale, {
                     minimumFractionDigits: 1,
@@ -132,7 +174,7 @@ const slides: TestimonialSlide[] = await Promise.all(
               </span>
               <MoveUpRight
                 aria-hidden="true"
-                className="text-dt-gold-text size-3.5"
+                className="text-dt-gold size-3.5"
               />
               <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
             </a>
