@@ -131,7 +131,7 @@ function ContactCard({ lang }: { lang: Lang }) {
     <div className="gold-mesh text-dt-navy relative flex min-h-[30rem] flex-col justify-between overflow-hidden rounded-xl p-8 md:p-12">
       <div
         aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-[#fffdf8]/45 via-transparent to-transparent"
+        className="absolute inset-0 bg-linear-to-t from-white/45 via-transparent to-transparent"
       />
       <motion.div
         initial={{ opacity: 0, y: 24 }}

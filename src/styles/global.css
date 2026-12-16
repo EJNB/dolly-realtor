@@ -86,9 +86,12 @@
      Navy was #001f3f with gradient #0b3260 → #001f3f → #00132a. The token keeps
      its name so every component follows. */
   --dt-navy: #0a0a0a;
-  --dt-gold: #e0bd6e;
-  --dt-gold-text: #9c7424; /* readable gold on ivory */
-  --dt-ivory: #faf6ec;
+  /* The yellow and white from Dolly's videos (Javier, 2026-12-16).
+     Was gold #e0bd6e (gradient #f4dc9e → #e0bd6e → #b4863a), gold text #9c7424,
+     ivory #faf6ec (gradient #fffdf8 → #faf6ec → #f1e8d2). */
+  --dt-gold: #edb830;
+  --dt-gold-text: #946a00; /* readable gold on ivory */
+  --dt-ivory: #fafafa;
 
   /* Dolly Torres brand: gradients, light → base → shadow, all at 160deg */
   --dt-silver-gradient: linear-gradient(
@@ -117,15 +120,15 @@
   );
   --dt-gold-gradient: linear-gradient(
     160deg,
-    #f4dc9e 0%,
-    #e0bd6e 65%,
-    #b4863a 100%
+    #f8d264 0%,
+    #edb830 65%,
+    #c68f12 100%
   );
   --dt-ivory-gradient: linear-gradient(
     160deg,
-    #fffdf8 0%,
-    #faf6ec 65%,
-    #f1e8d2 100%
+    #ffffff 0%,
+    #fafafa 65%,
+    #f0f0f0 100%
   );
 
   --background: oklch(1 0 0);
@@ -417,11 +420,11 @@
 /* Dolly's version of the brass mesh: the same animated blobs in brand golds,
    from light gold to the gradient's shadow tone, with an ivory highlight. */
 .gold-mesh {
-  background-color: #b4863a;
+  background-color: #c68f12;
   background-image:
     radial-gradient(
       circle at var(--vg-x1) var(--vg-y1),
-      #f4dc9e 0px,
+      #f8d264 0px,
       transparent var(--vg-s1)
     ),
     radial-gradient(
@@ -431,17 +434,17 @@
     ),
     radial-gradient(
       circle at var(--vg-x3) var(--vg-y3),
-      #fffdf8 0px,
+      #ffffff 0px,
       transparent var(--vg-s3)
     ),
     radial-gradient(
       circle at var(--vg-x4) var(--vg-y4),
-      #b4863a 0px,
+      #c68f12 0px,
       transparent var(--vg-s4)
     ),
     radial-gradient(
       circle at var(--vg-x5) var(--vg-y5),
-      #f4dc9e 0px,
+      #f8d264 0px,
       transparent var(--vg-s5)
     );
   animation:
