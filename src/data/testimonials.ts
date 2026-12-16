@@ -8,7 +8,9 @@ import type { Lang } from '@/i18n';
 export type Testimonial = {
   id: string;
   author: string;
-  location?: string;
+  // City and state, or just "FL" when the review does not say (most of
+  // Dolly's clients are in Florida).
+  location: string;
   // Stars the client gave, out of 5.
   rating: number;
   // Language the client wrote in; the other one is shown as a translation.
@@ -56,6 +58,7 @@ export const testimonials: Testimonial[] = [
     // TODO: confirm the star count with Dolly (her Google average is 5.0).
     rating: 5,
     author: 'Balaguer Mayli',
+    location: 'FL',
     original: 'en',
     excerpt: {
       en: '“Being bilingual helped us understand every step.”',
@@ -72,6 +75,7 @@ export const testimonials: Testimonial[] = [
     // TODO: confirm the star count with Dolly (her Google average is 5.0).
     rating: 5,
     author: 'Berytt Perez Hernandez',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“En menos de un mes hicimos realidad nuestro sueño.”',
@@ -87,6 +91,7 @@ export const testimonials: Testimonial[] = [
     // TODO: confirm the star count with Dolly (her Google average is 5.0).
     rating: 5,
     author: 'Mónica Robles',
+    location: 'FL',
     original: 'en',
     excerpt: {
       en: '“One of the best realtors that I ever worked with.”',
@@ -104,6 +109,7 @@ export const testimonials: Testimonial[] = [
     id: 'yissy-rodriguez',
     rating: 5,
     author: 'Yissy Rodriguez',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“Siempre cuidando nuestros intereses y sin presionarnos.”',
@@ -148,6 +154,7 @@ export const testimonials: Testimonial[] = [
     id: 'gilbert-roque',
     rating: 5,
     author: 'Gilbert Roque',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“Sus habilidades de negociación fueron de primer nivel.”',
@@ -162,6 +169,7 @@ export const testimonials: Testimonial[] = [
     id: 'maria-garcia',
     rating: 5,
     author: 'Maria García',
+    location: 'FL',
     original: 'en',
     excerpt: {
       en: '“Buying with Dolly was a 10/10 experience.”',
@@ -192,6 +200,7 @@ export const testimonials: Testimonial[] = [
     id: 'kay-moliner',
     rating: 5,
     author: 'Kay Moliner',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“Les garantizo que no se van a arrepentir.”',
@@ -206,6 +215,7 @@ export const testimonials: Testimonial[] = [
     id: 'yenimar-puig',
     rating: 5,
     author: 'Yenimar Puig',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“Todo el proceso no llegó ni a un mes.”',
@@ -235,6 +245,7 @@ export const testimonials: Testimonial[] = [
     id: 'anislandy',
     rating: 5,
     author: 'Anislandy',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“Su conocimiento del mercado me dio gran confianza.”',
@@ -249,6 +260,7 @@ export const testimonials: Testimonial[] = [
     id: 'jesu',
     rating: 5,
     author: 'Jesu',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“Un proceso muy fluido y claro todo el tiempo.”',
@@ -263,6 +275,7 @@ export const testimonials: Testimonial[] = [
     id: 'arnaldo-calana-infante',
     rating: 5,
     author: 'Arnaldo Calaña Infante',
+    location: 'FL',
     original: 'es',
     excerpt: {
       es: '“Me gusta la transparencia con que te explica todo.”',
