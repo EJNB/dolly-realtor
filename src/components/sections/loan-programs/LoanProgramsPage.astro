@@ -2,7 +2,8 @@
 // Loan programs: every Torres & Co. Lending program grouped like
 // torresnc.com/loan-programs/, each card opening its detail page there in a
 // new tab.
-import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import heroImage from '@/assets/heroes/hero-loan-programs-modern-home-at-dusk.webp';
+import PhotoHero from '@/components/elements/PhotoHero.astro';
 import ExternalLinkCard from '@/components/mortgage/ExternalLinkCard.astro';
 import MortgagePageClosing from '@/components/mortgage/MortgagePageClosing.astro';
 import { loanProgramGroups } from '@/data/loan-programs';
@@ -25,33 +26,29 @@ const programCount = loanProgramGroups.reduce(
 ---
 
 <div class="bg-dt-ivory">
-  <section class="hero-padding pb-0 md:pb-0 lg:pb-0">
-    <div class="container">
-      <header class="max-w-4xl">
-        <LegalEyebrow
-          >{withCompany(t(lang, 'loanPrograms.hero.eyebrow'))}</LegalEyebrow
-        >
-        <h1
-          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
-        >
-          {t(lang, 'loanPrograms.hero.title')}
-        </h1>
-        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
-          {t(lang, 'loanPrograms.hero.intro')}
-        </p>
-        <p class="text-dt-graphite mt-6 text-sm">
-          <span class="text-dt-navy font-medium">
-            {
-              t(lang, 'loanPrograms.hero.count')
-                .replace('{programs}', String(programCount))
-                .replace('{groups}', String(loanProgramGroups.length))
-            }
-          </span>
-          · {withCompany(t(lang, 'loanPrograms.externalNote'))}
-        </p>
-      </header>
+  <PhotoHero
+    image={heroImage}
+    alt={t(lang, 'loanPrograms.hero.photoAlt')}
+    position="70% 50%"
+    eyebrow={withCompany(t(lang, 'loanPrograms.hero.eyebrow'))}
+    title={t(lang, 'loanPrograms.hero.title')}
+    intro={t(lang, 'loanPrograms.hero.intro')}
+  >
+    <p class="text-dt-silver mt-6 text-sm">
+      <span class="font-medium text-white">
+        {
+          t(lang, 'loanPrograms.hero.count')
+            .replace('{programs}', String(programCount))
+            .replace('{groups}', String(loanProgramGroups.length))
+        }
+      </span>
+      · {withCompany(t(lang, 'loanPrograms.externalNote'))}
+    </p>
+  </PhotoHero>
 
-      <nav aria-labelledby="loan-programs-jump" class="mt-10 md:mt-14">
+  <section class="pt-12 md:pt-16">
+    <div class="container">
+      <nav aria-labelledby="loan-programs-jump">
         <h2
           id="loan-programs-jump"
           class="text-dt-gold-text font-mono text-[0.6875rem] tracking-[0.25em] uppercase"

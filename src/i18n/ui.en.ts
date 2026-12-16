@@ -427,6 +427,7 @@ export const en = {
     'Loan programs through {company}: first-time buyer, conventional, FHA, VA, USDA, jumbo, non-QM, refinance, reverse mortgages and down payment help.',
   'loanPrograms.hero.eyebrow': 'Mortgages · {company}',
   'loanPrograms.hero.title': 'Loan programs',
+  'loanPrograms.hero.photoAlt': 'Modern home at dusk with the lights on.',
   'loanPrograms.hero.intro':
     'Options for every stage: buying your first home, moving up, refinancing, investing or planning for retirement. Pick a category and open any program to see the full details.',
   'loanPrograms.hero.count': '{programs} programs in {groups} categories',
@@ -451,6 +452,7 @@ export const en = {
     'Free calculators to estimate your mortgage payment, amortization, how much home you can afford, your debt-to-income ratio and what you keep when you sell.',
   'calculators.hero.eyebrow': 'Mortgages · Tools',
   'calculators.hero.title': 'Calculators',
+  'calculators.hero.photoAlt': 'Hands using a calculator on a desk.',
   'calculators.hero.intro':
     'Run your numbers before you buy, refinance or sell. These calculators give you a quick estimate of your payment, your budget and your proceeds.',
   'calculators.externalNote':
@@ -642,6 +644,7 @@ export const en = {
     'Videos and Shorts by {name} about buying and selling homes, mortgages, taxes and investing in Florida and Kentucky.',
   'videos.eyebrow': 'Videos',
   'videos.title': 'Learn real estate in minutes.',
+  'videos.heroPhotoAlt': 'A camera on a wooden table in a dark studio.',
   'videos.intro':
     'Clear answers to the questions I hear most: when to buy, how to qualify for a mortgage, property taxes in Florida and much more.',
   'videos.languageNote': 'The videos are in Spanish.',

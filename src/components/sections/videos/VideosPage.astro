@@ -3,7 +3,8 @@
 // plus the curated videos already featured on the Home.
 import { MoveUpRight } from 'lucide-react';
 
-import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import heroImage from '@/assets/heroes/hero-videos-camera-on-table-dark.webp';
+import PhotoHero from '@/components/elements/PhotoHero.astro';
 import VideoGrid, {
   type GridVideo,
 } from '@/components/sections/videos/video-grid';
@@ -23,42 +24,37 @@ const channelUrl = site.social.find((s) => s.network === 'youtube')?.url;
 ---
 
 <div class="bg-dt-ivory">
-  <section class="hero-padding pb-0 md:pb-0 lg:pb-0">
-    <div class="container">
-      <header class="max-w-4xl">
-        <LegalEyebrow>{t(lang, 'videos.eyebrow')}</LegalEyebrow>
-        <h1
-          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
-        >
-          {t(lang, 'videos.title')}
-        </h1>
-        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
-          {t(lang, 'videos.intro')}
+  <PhotoHero
+    image={heroImage}
+    alt={t(lang, 'videos.heroPhotoAlt')}
+    position="60% 50%"
+    veil="light"
+    eyebrow={t(lang, 'videos.eyebrow')}
+    title={t(lang, 'videos.title')}
+    intro={t(lang, 'videos.intro')}
+  >
+    {
+      lang !== 'es' && (
+        <p class="text-dt-silver mt-3 text-sm">
+          {t(lang, 'videos.languageNote')}
         </p>
-        {
-          lang !== 'es' && (
-            <p class="text-dt-graphite mt-3 text-sm">
-              {t(lang, 'videos.languageNote')}
-            </p>
-          )
-        }
-        {
-          channelUrl && (
-            <a
-              href={channelUrl}
-              target="_blank"
-              rel="noopener"
-              class:list={[goldLinkButton, 'mt-8']}
-            >
-              {t(lang, 'videos.subscribe')}
-              <MoveUpRight className="size-4" strokeWidth={1.5} />
-              <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
-            </a>
-          )
-        }
-      </header>
-    </div>
-  </section>
+      )
+    }
+    {
+      channelUrl && (
+        <a
+          href={channelUrl}
+          target="_blank"
+          rel="noopener"
+          class:list={[goldLinkButton, 'mt-8']}
+        >
+          {t(lang, 'videos.subscribe')}
+          <MoveUpRight className="size-4" strokeWidth={1.5} />
+          <span class="sr-only">({t(lang, 'a11y.opensInNewTab')})</span>
+        </a>
+      )
+    }
+  </PhotoHero>
 
   {
     regular.length > 0 && (

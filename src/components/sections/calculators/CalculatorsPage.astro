@@ -9,7 +9,8 @@ import {
   Wallet,
 } from 'lucide-react';
 
-import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import heroImage from '@/assets/heroes/hero-calculators-hands-on-calculator.webp';
+import PhotoHero from '@/components/elements/PhotoHero.astro';
 import ExternalLinkCard from '@/components/mortgage/ExternalLinkCard.astro';
 import MortgagePageClosing from '@/components/mortgage/MortgagePageClosing.astro';
 import { calculators, type CalculatorKey } from '@/data/calculators';
@@ -31,24 +32,18 @@ const icons: Record<CalculatorKey, typeof Calculator> = {
 ---
 
 <div class="bg-dt-ivory">
-  <section class="hero-padding pb-0 md:pb-0 lg:pb-0">
-    <div class="container">
-      <header class="max-w-4xl">
-        <LegalEyebrow>{t(lang, 'calculators.hero.eyebrow')}</LegalEyebrow>
-        <h1
-          class="text-dt-navy mt-6 text-4xl leading-[1.05] font-light tracking-tight md:text-5xl lg:text-6xl"
-        >
-          {t(lang, 'calculators.hero.title')}
-        </h1>
-        <p class="text-dt-graphite mt-6 max-w-2xl text-base md:text-lg">
-          {t(lang, 'calculators.hero.intro')}
-        </p>
-        <p class="text-dt-graphite mt-6 text-sm">
-          {t(lang, 'calculators.externalNote')}
-        </p>
-      </header>
-    </div>
-  </section>
+  <PhotoHero
+    image={heroImage}
+    alt={t(lang, 'calculators.hero.photoAlt')}
+    position="65% 50%"
+    eyebrow={t(lang, 'calculators.hero.eyebrow')}
+    title={t(lang, 'calculators.hero.title')}
+    intro={t(lang, 'calculators.hero.intro')}
+  >
+    <p class="text-dt-silver mt-6 text-sm">
+      {t(lang, 'calculators.externalNote')}
+    </p>
+  </PhotoHero>
 
   <section class="pt-14 pb-16 md:pt-20 md:pb-20 lg:pb-28">
     <div class="container">

@@ -75,6 +75,9 @@ const DARK_HERO_ROUTES: RouteKey[] = [
   'investment',
   'homeValuation',
   'investmentResources',
+  'calculators',
+  'loanPrograms',
+  'videos',
 ];
 
 /** True on a page with a dark hero, in any language. */

@@ -432,6 +432,8 @@ export const es: Record<UiKey, string> = {
     'Programas de préstamo de {company}: primera casa, convencional, FHA, VA, USDA, Jumbo, Non-QM, refinanciamiento, hipotecas inversas y pago inicial.',
   'loanPrograms.hero.eyebrow': 'Hipotecas · {company}',
   'loanPrograms.hero.title': 'Programas de préstamo',
+  'loanPrograms.hero.photoAlt':
+    'Casa moderna al anochecer, con las luces encendidas.',
   'loanPrograms.hero.intro':
     'Opciones para cada etapa: comprar tu primera casa, mudarte a una más grande, refinanciar, invertir o planear tu retiro. Elige una categoría y abre el programa que te interesa para ver todos los detalles.',
   'loanPrograms.hero.count': '{programs} programas en {groups} categorías',
@@ -456,6 +458,8 @@ export const es: Record<UiKey, string> = {
     'Calculadoras gratis para estimar tu pago de hipoteca, la amortización, cuánta casa puedes pagar, tu relación deuda-ingreso y lo que te queda al vender tu casa.',
   'calculators.hero.eyebrow': 'Hipotecas · Herramientas',
   'calculators.hero.title': 'Calculadoras',
+  'calculators.hero.photoAlt':
+    'Manos usando una calculadora sobre un escritorio.',
   'calculators.hero.intro':
     'Haz tus números antes de comprar, refinanciar o vender. Estas calculadoras te dan una estimación rápida de tu pago, tu presupuesto y tus ganancias.',
   'calculators.externalNote':
@@ -650,6 +654,8 @@ export const es: Record<UiKey, string> = {
     'Videos y Shorts de {name} sobre comprar y vender casa, hipotecas, impuestos e inversión en Florida y Kentucky.',
   'videos.eyebrow': 'Videos',
   'videos.title': 'Aprende bienes raíces en minutos.',
+  'videos.heroPhotoAlt':
+    'Cámara fotográfica sobre una mesa de madera, en un estudio oscuro.',
   'videos.intro':
     'Respuestas claras a las preguntas que más me hacen: cuándo comprar, cómo calificar para una hipoteca, impuestos a la propiedad en Florida y mucho más.',
   'videos.languageNote': 'Los videos están en español.',
