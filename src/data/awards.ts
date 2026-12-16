@@ -3,6 +3,10 @@
 import type { ImageMetadata } from 'astro';
 
 import type { Lang } from '@/i18n';
+import airep2023 from '@/assets/awards/dolly-torres-10-best-real-estate-agent-client-satisfaction-airep-2023.webp';
+import airep2024 from '@/assets/awards/dolly-torres-10-best-real-estate-agent-client-satisfaction-airep-2024.webp';
+import peopleToKnow2026 from '@/assets/awards/dolly-torres-20-people-to-know-in-real-estate-louisville-business-first-2026.webp';
+import bestOfTheBest2025 from '@/assets/awards/dolly-torres-best-of-the-best-top-10-real-estate-agent-2025.webp';
 import airep2022 from '@/assets/awards/dolly-torres-10-best-real-estate-agent-client-satisfaction-airep-2022.jpg';
 import peopleToKnow2022 from '@/assets/awards/dolly-torres-20-people-to-know-in-real-estate-louisville-business-first-2022.jpg';
 import bestOfTheBest2020 from '@/assets/awards/dolly-torres-best-of-the-best-top-10-real-estate-agent-2020.jpg';
@@ -25,6 +29,48 @@ export type AwardEntry = {
 };
 
 export const awards: AwardEntry[] = [
+  {
+    // TODO: confirm the organization with Dolly (the 2022 list was Louisville
+    // Business First; the 2026 badge does not name it).
+    id: 'people-to-know-2026',
+    title: {
+      es: '20 People to Know in Real Estate',
+      en: '20 People to Know in Real Estate',
+    },
+    org: 'Louisville Business First',
+    year: 2026,
+    logo: peopleToKnow2026,
+  },
+  {
+    id: 'best-of-the-best-2025',
+    title: {
+      es: 'Top 10 Real Estate Agents',
+      en: 'Top 10 Real Estate Agents',
+    },
+    org: 'Best of the Best Real Estate Agents',
+    year: 2025,
+    logo: bestOfTheBest2025,
+  },
+  {
+    id: 'airep-10-best-2024',
+    title: {
+      es: '10 Best Real Estate Agent: satisfacción del cliente',
+      en: '10 Best Real Estate Agent: Client Satisfaction',
+    },
+    org: 'American Institute of Real Estate Professionals',
+    year: 2024,
+    logo: airep2024,
+  },
+  {
+    id: 'airep-10-best-2023',
+    title: {
+      es: '10 Best Real Estate Agent: satisfacción del cliente',
+      en: '10 Best Real Estate Agent: Client Satisfaction',
+    },
+    org: 'American Institute of Real Estate Professionals',
+    year: 2023,
+    logo: airep2023,
+  },
   {
     // TODO: confirm with Dolly (badge found in her folder, not in the original list).
     id: 'airep-10-best-2022',
