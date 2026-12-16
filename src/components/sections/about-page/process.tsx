@@ -62,7 +62,7 @@ function AboutProcess({ lang }: { lang: Lang }) {
             </p>
           </motion.div>
 
-          <ol className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+          <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
             {STEPS.map((step, i) => (
               <StepCard key={step.key} lang={lang} step={step} index={i} />
             ))}
@@ -92,14 +92,14 @@ function StepCard({
       transition={{ duration: 0.6, ease: EASE_OUT, delay: index * 0.06 }}
       className="ring-dt-navy/10 bg-dt-ivory flex flex-col overflow-hidden rounded-xl ring-1"
     >
-      <div className="bg-navy-gradient relative grid aspect-[3/1] place-items-center sm:aspect-[5/3]">
+      <div className="bg-navy-gradient relative grid aspect-[3/1] place-items-center sm:aspect-[5/2]">
         <span className="text-dt-silver font-display absolute top-4 left-4 text-sm leading-none font-light">
           {roman}
         </span>
-        <Icon aria-hidden className="text-dt-gold size-12" strokeWidth={1} />
+        <Icon aria-hidden className="text-dt-gold size-10" strokeWidth={1} />
       </div>
-      <div className="flex-1 p-6">
-        <h3 className="text-dt-navy text-lg leading-tight font-light tracking-tight md:text-xl">
+      <div className="flex-1 p-5">
+        <h3 className="text-dt-navy text-lg leading-tight font-light tracking-tight">
           {t(lang, `about.process.${key}.title` as UiKey)}
         </h3>
         <p className="text-dt-graphite mt-2 text-sm leading-relaxed">
@@ -124,7 +124,7 @@ function StartCard({ lang }: { lang: Lang }) {
     >
       <a
         href={routePath('consultation', lang)}
-        className="group/start bg-navy-gradient flex h-full min-h-64 flex-col justify-between gap-8 rounded-xl p-6"
+        className="group/start bg-navy-gradient flex h-full min-h-52 flex-col justify-between gap-6 rounded-xl p-5"
       >
         <p className="text-gold-gradient text-xl leading-snug font-light tracking-tight transition-transform duration-300 group-hover/start:-translate-y-0.5 md:text-2xl">
           {t(lang, 'about.process.cta')}
