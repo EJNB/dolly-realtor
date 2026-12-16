@@ -93,7 +93,7 @@ export const en = {
   'nav.feature.mortgage.title':
     'Your home and your mortgage, in the same hands.',
   'nav.feature.mortgage.cta': 'Start your pre-approval',
-  'nav.feature.about.eyebrow': 'Since 2018',
+  'nav.feature.about.eyebrow': 'Since 2015',
   'nav.feature.about.title': 'From Tampa to Louisville, one family at a time.',
   'nav.feature.about.cta': 'Meet Dolly',
   'nav.mortgageNote': 'Mortgage services through {company}.',
@@ -112,14 +112,14 @@ export const en = {
     'Not all loan programs or products are available in every state. Mortgage products, rates, terms, fees, approvals, and eligibility requirements are subject to underwriting guidelines and applicable federal and state laws.',
   'about.meta.title': 'Meet {name}, Mortgage Broker and Real Estate Expert',
   'about.meta.description':
-    '{name} is a Mortgage Broker and Real Estate Expert helping clients buy, sell and finance homes in Florida and Kentucky since 2018.',
+    '{name} is a Mortgage Broker and Real Estate Expert helping clients buy, sell and finance homes in Florida and Kentucky since 2015.',
   'about.hero.eyebrow': 'Meet Dolly',
   'about.hero.titleLead': 'Real estate and mortgages with integrity,',
   'about.hero.titleEmphasis': 'from Tampa to Louisville.',
   'about.hero.subtitle':
-    "I'm {name}, Mortgage Broker and Real Estate Expert. Since 2018 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
+    "I'm {name}, Mortgage Broker and Real Estate Expert. Since 2015 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
-  'about.hero.since': 'Since 2018',
+  'about.hero.since': 'Since 2015',
   'about.stats.experience.eyebrow': 'Experience',
   'about.stats.experience.value': '20+',
   'about.stats.experience.body':
@@ -132,7 +132,7 @@ export const en = {
   'about.stats.awards.value': '12+',
   'about.stats.reviews.value': '200+',
   'about.stats.awards.body':
-    "Awards and honors since 2018, from Louisville Business First to Marquis Who's Who.",
+    "Awards and honors since 2015, from Louisville Business First to Marquis Who's Who.",
   'about.stats.service.eyebrow': 'Service',
   'about.stats.service.value': '2 in 1',
   'about.stats.service.body':
@@ -211,7 +211,7 @@ export const en = {
   'about.contact.form.title': "Tell me what you're looking for.",
   'about.contact.point1': 'Personal, direct attention',
   'about.contact.point2': 'More than 20 years of experience',
-  'about.contact.point3': 'Industry recognition since 2018',
+  'about.contact.point3': 'Industry recognition since 2015',
   'form.field.name': 'Name',
   'form.field.namePlaceholder': 'Your full name',
   'form.field.email': 'Email',
@@ -283,7 +283,7 @@ export const en = {
   'home.intro.title':
     'Real estate and mortgages with one person you can trust.',
   'home.intro.body':
-    "I'm {name}. Since 2018 I have helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky. I explain every step clearly and defend your interests as if they were my own.",
+    "I'm {name}. Since 2015 I have helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky. I explain every step clearly and defend your interests as if they were my own.",
   'home.intro.more': 'Read my story',
   'home.intro.cardTitle': 'Mortgage Broker and Real Estate Expert',
   'home.intro.cardCta': 'Read what my clients say',

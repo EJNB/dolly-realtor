@@ -96,7 +96,7 @@ export const es: Record<UiKey, string> = {
   'nav.feature.mortgage.eyebrow': 'Torres & Co. Lending',
   'nav.feature.mortgage.title': 'Tu casa y tu hipoteca, en las mismas manos.',
   'nav.feature.mortgage.cta': 'Empieza tu preaprobación',
-  'nav.feature.about.eyebrow': 'Desde 2018',
+  'nav.feature.about.eyebrow': 'Desde 2015',
   'nav.feature.about.title': 'De Tampa a Louisville, una familia a la vez.',
   'nav.feature.about.cta': 'Conoce a Dolly',
   'nav.mortgageNote': 'Servicios hipotecarios a través de {company}.',
@@ -117,14 +117,14 @@ export const es: Record<UiKey, string> = {
   'about.meta.title':
     'Conoce a {name}, Broker Hipotecaria y Experta en Bienes Raíces',
   'about.meta.description':
-    '{name} es Broker Hipotecaria y Experta en Bienes Raíces. Desde 2018 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
+    '{name} es Broker Hipotecaria y Experta en Bienes Raíces. Desde 2015 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
   'about.hero.eyebrow': 'Conoce a Dolly',
   'about.hero.titleLead': 'Bienes raíces y hipotecas con integridad,',
   'about.hero.titleEmphasis': 'de Tampa a Louisville.',
   'about.hero.subtitle':
-    'Soy {name}, Broker Hipotecaria y Experta en Bienes Raíces. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
+    'Soy {name}, Broker Hipotecaria y Experta en Bienes Raíces. Desde 2015 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',
-  'about.hero.since': 'Desde 2018',
+  'about.hero.since': 'Desde 2015',
   'about.stats.experience.eyebrow': 'Experiencia',
   'about.stats.experience.value': '20+',
   'about.stats.experience.body':
@@ -137,7 +137,7 @@ export const es: Record<UiKey, string> = {
   'about.stats.awards.value': '12+',
   'about.stats.reviews.value': '200+',
   'about.stats.awards.body':
-    "Premios y menciones desde 2018, de Louisville Business First a Marquis Who's Who.",
+    "Premios y menciones desde 2015, de Louisville Business First a Marquis Who's Who.",
   'about.stats.service.eyebrow': 'Servicio',
   'about.stats.service.value': '2 en 1',
   'about.stats.service.body':
@@ -214,7 +214,7 @@ export const es: Record<UiKey, string> = {
   'about.contact.form.title': 'Cuéntame qué buscas.',
   'about.contact.point1': 'Atención personal y directa',
   'about.contact.point2': 'Más de 20 años de experiencia',
-  'about.contact.point3': 'Reconocimientos de la industria desde 2018',
+  'about.contact.point3': 'Reconocimientos de la industria desde 2015',
   'form.field.name': 'Nombre',
   'form.field.namePlaceholder': 'Tu nombre completo',
   'form.field.email': 'Email',
@@ -286,7 +286,7 @@ export const es: Record<UiKey, string> = {
   'home.intro.title':
     'Bienes raíces e hipotecas con una sola persona de confianza.',
   'home.intro.body':
-    'Soy {name}. Desde 2018 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su casa en Florida y Kentucky. Te explico cada paso con claridad y defiendo tus intereses como si fueran míos.',
+    'Soy {name}. Desde 2015 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su casa en Florida y Kentucky. Te explico cada paso con claridad y defiendo tus intereses como si fueran míos.',
   'home.intro.more': 'Conoce mi historia',
   'home.intro.cardTitle': 'Broker Hipotecaria y Experta en Bienes Raíces',
   'home.intro.cardCta': 'Lee lo que dicen mis clientes',
