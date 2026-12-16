@@ -255,6 +255,14 @@
   background-image: var(--dt-navy-gradient);
 }
 
+/* Review cards: a lighter charcoal than the brand black, with a soft yellow
+   glow in the top corner, so long quotes do not read as a black slab. */
+@utility bg-review-gradient {
+  background-image:
+    radial-gradient(120% 80% at 0% 0%, rgb(237 184 48 / 0.16), transparent 60%),
+    linear-gradient(160deg, #3d3d3d 0%, #2a2a2a 55%, #1a1a1a 100%);
+}
+
 @utility bg-ivory-gradient {
   background-image: var(--dt-ivory-gradient);
 }

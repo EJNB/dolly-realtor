@@ -221,7 +221,7 @@ function TestimonialCard({
   slide: TestimonialSlide;
 }) {
   return (
-    <figure className="bg-dt-navy bg-navy-gradient flex w-full flex-col rounded-xl p-8 text-white shadow-lg md:p-10">
+    <figure className="bg-review-gradient flex w-full flex-col rounded-xl p-8 text-white shadow-lg md:p-10">
       <div className="flex items-start justify-between gap-4">
         <Quote aria-hidden className="text-dt-gold size-8" strokeWidth={1.25} />
         <div className="flex items-center gap-0.5">

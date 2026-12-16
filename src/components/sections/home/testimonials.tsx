@@ -249,7 +249,7 @@ function QuoteTile({
       className={cn(
         'group focus-visible:ring-dt-gold relative flex aspect-square cursor-pointer flex-col justify-between rounded-xl p-3 text-left ring-1 outline-none focus-visible:ring-2 md:p-5',
         isNavy
-          ? 'bg-navy-gradient text-white ring-white/10'
+          ? 'bg-review-gradient text-white ring-white/10'
           : 'bg-dt-ivory text-dt-navy ring-dt-gold/30',
       )}
     >
@@ -443,7 +443,7 @@ function QuoteModal({
         <motion.article
           layoutId={`testimonial-${index}`}
           transition={{ layout: { duration: 0.5, ease: EASE_IN_OUT } }}
-          className="bg-navy-gradient fixed top-1/2 left-1/2 z-50 max-h-[90svh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl shadow-2xl ring-1 ring-white/10 outline-none"
+          className="bg-review-gradient fixed top-1/2 left-1/2 z-50 max-h-[90svh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl shadow-2xl ring-1 ring-white/10 outline-none"
         >
           <DialogTitle className="sr-only">{review.author}</DialogTitle>
 
