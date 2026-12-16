@@ -1,10 +1,10 @@
 ---
 import AboutContact from '@/components/sections/about-page/contact';
 import AboutHero from '@/components/sections/about-page/hero';
-import AboutProcess from '@/components/sections/about-page/process';
 import AboutStoryVerdict from '@/components/sections/about-page/story-verdict';
 import AwardsSection from '@/components/sections/about-page/AwardsSection.astro';
 import MissionSection from '@/components/sections/about-page/MissionSection.astro';
+import ProcessSection from '@/components/sections/about-page/ProcessSection.astro';
 import StatsMosaic from '@/components/sections/about-page/StatsMosaic.astro';
 import StorySection from '@/components/sections/about-page/StorySection.astro';
 import { site } from '@/data/site';
@@ -62,7 +62,7 @@ const jsonLd = graph(
   {/* Hidden for review: <AboutStoryVerdict client:visible /> */}
   <StorySection lang={lang} />
   <MissionSection lang={lang} />
-  <AboutProcess lang={lang} client:visible />
+  <ProcessSection lang={lang} />
   <AwardsSection lang={lang} />
   <AboutContact lang={lang} client:visible />
 </DefaultLayout>

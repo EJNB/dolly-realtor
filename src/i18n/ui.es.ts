@@ -200,6 +200,16 @@ export const es: Record<UiKey, string> = {
   'about.process.keys.title': 'Entrega de llaves',
   'about.process.keys.body':
     'Coordino el cierre hasta el día en que recibes tus llaves, y sigo aquí después.',
+  'about.process.listen.photoAlt':
+    'Una asesora de bienes raíces conversa con una pareja en su sala.',
+  'about.process.strategy.photoAlt':
+    'Bocetos de una casa sobre un escritorio de madera.',
+  'about.process.financing.photoAlt':
+    'Una persona firma documentos de préstamo con una pluma.',
+  'about.process.negotiate.photoAlt':
+    'Apretón de manos sobre una mesa con una maqueta de casa y unas llaves.',
+  'about.process.keys.photoAlt':
+    'Una mano sostiene las llaves de una casa nueva en la entrada.',
   'about.process.cta': '¿Empezamos por el primer paso? Cuéntame qué buscas.',
   'about.awards.badge': 'Reconocimientos',
   'about.awards.title': 'Algunos reconocimientos.',

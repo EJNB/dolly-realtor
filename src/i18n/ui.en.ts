@@ -196,6 +196,15 @@ export const en = {
   'about.process.keys.title': 'Keys in hand',
   'about.process.keys.body':
     "I coordinate the closing through the day you get your keys, and I'm still here after.",
+  'about.process.listen.photoAlt':
+    'A real estate advisor talks with a couple in their living room.',
+  'about.process.strategy.photoAlt': 'Sketches of a house on a wooden desk.',
+  'about.process.financing.photoAlt':
+    'A person signs loan documents with a pen.',
+  'about.process.negotiate.photoAlt':
+    'A handshake over a table with a model house and a set of keys.',
+  'about.process.keys.photoAlt':
+    'A hand holds the keys to a new home in the entryway.',
   'about.process.cta':
     "Shall we start with step one? Tell me what you're looking for.",
   'about.awards.badge': 'Recognition',

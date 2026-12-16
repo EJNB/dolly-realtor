@@ -11,15 +11,24 @@ import {
 } from 'lucide-react';
 import { motion, MotionConfig } from 'motion/react';
 
+import ResponsivePicture from '@/components/elements/responsive-picture';
 import { routePath } from '@/data/routes';
 import { site } from '@/data/site';
 import { t, type Lang, type UiKey } from '@/i18n';
+import type { ResponsivePhoto } from '@/lib/photos';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
+export type StepKey =
+  | 'listen'
+  | 'strategy'
+  | 'financing'
+  | 'negotiate'
+  | 'keys';
+
 type Step = {
   roman: string;
-  key: 'listen' | 'strategy' | 'financing' | 'negotiate' | 'keys';
+  key: StepKey;
   icon: LucideIcon;
 };
 
@@ -32,8 +41,15 @@ const STEPS: Step[] = [
 ];
 
 // Verdict's "What We Do" card grid, retold as Dolly's five-step process
-// plus a navy card that invites the visitor to start with step one.
-function AboutProcess({ lang }: { lang: Lang }) {
+// plus a navy card that invites the visitor to start with step one. Each step
+// opens on a photo (prepared in ProcessSection.astro) under a navy veil.
+function AboutProcess({
+  lang,
+  photos,
+}: {
+  lang: Lang;
+  photos: Record<StepKey, ResponsivePhoto>;
+}) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="section-padding bg-card">
@@ -64,7 +80,13 @@ function AboutProcess({ lang }: { lang: Lang }) {
 
           <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
             {STEPS.map((step, i) => (
-              <StepCard key={step.key} lang={lang} step={step} index={i} />
+              <StepCard
+                key={step.key}
+                lang={lang}
+                step={step}
+                photo={photos[step.key]}
+                index={i}
+              />
             ))}
             <StartCard lang={lang} />
           </ol>
@@ -77,10 +99,12 @@ function AboutProcess({ lang }: { lang: Lang }) {
 function StepCard({
   lang,
   step,
+  photo,
   index,
 }: {
   lang: Lang;
   step: Step;
+  photo: ResponsivePhoto;
   index: number;
 }) {
   const { roman, key, icon: Icon } = step;
@@ -92,11 +116,25 @@ function StepCard({
       transition={{ duration: 0.6, ease: EASE_OUT, delay: index * 0.06 }}
       className="ring-dt-navy/10 bg-dt-ivory flex flex-col overflow-hidden rounded-xl ring-1"
     >
-      <div className="bg-navy-gradient relative grid aspect-[3/1] place-items-center sm:aspect-[5/2]">
-        <span className="text-dt-silver font-display absolute top-4 left-4 text-sm leading-none font-light">
+      <div className="bg-dt-navy relative aspect-[3/1] sm:aspect-[5/2]">
+        <ResponsivePicture
+          photo={photo}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+        />
+        <div
+          aria-hidden
+          className="from-dt-navy/85 via-dt-navy/35 to-dt-navy/15 absolute inset-0 bg-gradient-to-t"
+        />
+        <span className="text-dt-silver-bright font-display absolute top-4 left-4 text-sm leading-none font-light">
           {roman}
         </span>
-        <Icon aria-hidden className="text-dt-gold size-10" strokeWidth={1} />
+        <span className="border-dt-gold/70 bg-dt-navy/60 absolute bottom-4 left-4 grid size-11 place-items-center rounded-full border backdrop-blur-sm">
+          <Icon
+            aria-hidden
+            className="text-dt-gold size-5"
+            strokeWidth={1.25}
+          />
+        </span>
       </div>
       <div className="flex-1 p-5">
         <h3 className="text-dt-navy text-lg leading-tight font-light tracking-tight">
