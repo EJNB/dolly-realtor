@@ -1,0 +1,293 @@
+---
+// One past seminar: dark photo hero with date, time and place, the agenda as
+// checklists, the guest experts, the photo gallery and a "next seminar" CTA.
+import { getImage, Picture } from 'astro:assets';
+import {
+  CalendarDays,
+  Check,
+  Clock,
+  MapPin,
+  MonitorPlay,
+  MoveLeft,
+  MoveUpRight,
+} from 'lucide-react';
+
+import PhotoHero from '@/components/elements/PhotoHero.astro';
+import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
+import type { Seminar } from '@/data/seminars';
+import { routePath } from '@/data/routes';
+import { t, type Lang } from '@/i18n';
+import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
+import {
+  formatSeminarDate,
+  formatSeminarTime,
+  seminarPhotos,
+  seminarStats,
+} from '@/lib/seminars';
+
+interface Props {
+  seminar: Seminar;
+  lang: Lang;
+}
+
+const { seminar, lang } = Astro.props;
+const photos = seminarPhotos(seminar, lang);
+const stats = seminarStats(seminar, lang);
+const [cover] = photos;
+// Each gallery tile links to a larger copy of its photo.
+const large = await Promise.all(
+  photos.map((photo) =>
+    getImage({
+      src: photo.src,
+      width: Math.min(1800, photo.src.width),
+      format: 'webp',
+    }),
+  ),
+);
+const eventsHref = routePath('events', lang);
+const place = [seminar.venue, seminar.city?.[lang]].filter(Boolean).join(', ');
+---
+
+<PhotoHero
+  image={cover?.src}
+  alt={cover?.alt}
+  position={cover?.position}
+  eyebrow={[t(lang, 'seminars.badge'), seminar.city?.[lang]]
+    .filter(Boolean)
+    .join(' · ')}
+  title={seminar.title[lang]}
+  intro={seminar.summary[lang]}
+>
+  <dl
+    class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white md:text-base"
+  >
+    <div class="flex items-center gap-2.5">
+      <dt class="sr-only">{t(lang, 'events.when')}</dt>
+      <CalendarDays
+        aria-hidden="true"
+        className="text-dt-gold size-4 shrink-0"
+        strokeWidth={1.5}
+      />
+      <dd>
+        <time datetime={seminar.date}>
+          {formatSeminarDate(seminar.date, lang)}
+        </time>
+      </dd>
+    </div>
+    {
+      seminar.time && (
+        <div class="flex items-center gap-2.5">
+          <dt class="sr-only">{t(lang, 'events.time')}</dt>
+          <Clock
+            aria-hidden="true"
+            className="text-dt-gold size-4 shrink-0"
+            strokeWidth={1.5}
+          />
+          <dd>{formatSeminarTime(seminar.time, lang)} (ET)</dd>
+        </div>
+      )
+    }
+    {
+      place && (
+        <div class="flex items-center gap-2.5">
+          <dt class="sr-only">{t(lang, 'events.where')}</dt>
+          <MapPin
+            aria-hidden="true"
+            className="text-dt-gold size-4 shrink-0"
+            strokeWidth={1.5}
+          />
+          <dd>{place}</dd>
+        </div>
+      )
+    }
+    {
+      seminar.format && (
+        <div class="flex items-center gap-2.5">
+          <dt class="sr-only">{t(lang, 'seminars.format')}</dt>
+          <MonitorPlay
+            aria-hidden="true"
+            className="text-dt-gold size-4 shrink-0"
+            strokeWidth={1.5}
+          />
+          <dd>{t(lang, `events.format.${seminar.format}`)}</dd>
+        </div>
+      )
+    }
+  </dl>
+</PhotoHero>
+
+<div class="bg-dt-ivory">
+  <section class="section-padding" aria-labelledby="covered-title">
+    <div
+      class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
+    >
+      <div>
+        <a
+          href={`${eventsHref}#seminars`}
+          class="text-dt-graphite hover:text-dt-navy inline-flex items-center gap-2 text-sm transition-colors"
+        >
+          <MoveLeft aria-hidden="true" className="size-4" strokeWidth={1.5} />
+          {t(lang, 'seminars.back')}
+        </a>
+        <div class="mt-8">
+          <LegalEyebrow>{t(lang, 'seminars.covered')}</LegalEyebrow>
+        </div>
+        <h2
+          id="covered-title"
+          class="text-dt-navy mt-6 text-3xl leading-tight font-light tracking-tight md:text-4xl"
+        >
+          {seminar.title[lang]}
+        </h2>
+        {
+          seminar.intro[lang].map((paragraph) => (
+            <p class="text-dt-graphite mt-5 text-base">{paragraph}</p>
+          ))
+        }
+        {
+          stats.length > 0 && (
+            <dl class="border-dt-silver/70 mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-3">
+              {stats.map((stat) => (
+                <div class="flex flex-col-reverse">
+                  <dt class="text-dt-graphite text-sm">
+                    {t(lang, `seminars.stats.${stat.key}`)}
+                  </dt>
+                  <dd class="text-dt-navy text-3xl font-light tracking-tight">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {
+          seminar.agenda.map((block) => (
+            <article class="border-dt-silver/70 rounded-xl border bg-white p-6">
+              <h3 class="text-dt-navy text-lg font-normal tracking-tight">
+                {block.title[lang]}
+              </h3>
+              <ul class="mt-4 flex flex-col gap-2.5">
+                {block.items[lang].map((item) => (
+                  <li class="text-dt-graphite flex items-start gap-2.5 text-sm">
+                    <Check
+                      aria-hidden="true"
+                      className="text-dt-gold-text mt-0.5 size-4 shrink-0"
+                      strokeWidth={2}
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    seminar.guests.length > 0 && (
+      <section class="section-padding bg-card" aria-labelledby="guests-title">
+        <div class="container">
+          <LegalEyebrow>{t(lang, 'seminars.guests')}</LegalEyebrow>
+          <h2 id="guests-title" class="sr-only">
+            {t(lang, 'seminars.guests')}
+          </h2>
+          <ul class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {seminar.guests.map((guest) => (
+              <li class="border-dt-gold/60 border-l-2 pl-4">
+                <p class="text-dt-navy text-base">{guest.name}</p>
+                <p class="text-dt-graphite mt-0.5 text-sm">
+                  {guest.role[lang]}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    photos.length > 0 && (
+      <section
+        class:list={[
+          'section-padding',
+          seminar.guests.length === 0 && 'bg-card',
+        ]}
+        aria-labelledby="gallery-title"
+      >
+        <div class="container">
+          <h2
+            id="gallery-title"
+            class="text-dt-navy text-3xl leading-tight font-light tracking-tight md:text-4xl"
+          >
+            {t(lang, 'seminars.gallery')}
+          </h2>
+          <ul class="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+            {photos.map((photo, i) => (
+              <li class:list={[i === 0 && 'col-span-2']}>
+                <a
+                  href={large[i]!.src}
+                  class="group/photo block overflow-hidden rounded-lg"
+                  aria-label={`${photo.alt}. ${t(lang, 'seminars.openPhoto')}`}
+                >
+                  <Picture
+                    src={photo.src}
+                    alt={photo.alt}
+                    formats={['avif', 'webp']}
+                    widths={[400, 640, 960, 1280]}
+                    sizes={
+                      i === 0
+                        ? '(min-width: 1024px) 66vw, 100vw'
+                        : '(min-width: 1024px) 33vw, 50vw'
+                    }
+                    class:list={[
+                      'w-full object-cover transition-transform duration-500 group-hover/photo:scale-[1.03]',
+                      i === 0 ? 'aspect-[16/10] h-full' : 'aspect-[4/3]',
+                    ]}
+                    style={`object-position: ${photo.position}`}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section
+    class:list={[
+      'section-padding',
+      (photos.length > 0
+        ? seminar.guests.length > 0
+        : seminar.guests.length === 0) && 'bg-card',
+    ]}
+  >
+    <div
+      class="container flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+    >
+      <div>
+        <h2
+          class="text-dt-navy text-2xl leading-tight font-light tracking-tight md:text-3xl"
+        >
+          {t(lang, 'seminars.next.title')}
+        </h2>
+        <p class="text-dt-graphite mt-3 max-w-xl text-base">
+          {t(lang, 'seminars.next.body')}
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-3">
+        <a href={`${eventsHref}#form`} class={goldLinkButton}>
+          {t(lang, 'seminars.next.cta')}
+          <MoveUpRight className="size-4" strokeWidth={1.5} />
+        </a>
+        <a href={`${eventsHref}#seminars`} class={outlineLinkButton}>
+          {t(lang, 'seminars.back')}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

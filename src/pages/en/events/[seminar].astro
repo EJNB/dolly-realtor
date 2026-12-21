@@ -1,0 +1,42 @@
+---
+import SeminarDetail from '@/components/sections/events/SeminarDetail.astro';
+import { routePath } from '@/data/routes';
+import { seminars, type Seminar } from '@/data/seminars';
+import { site } from '@/data/site';
+import type { Lang } from '@/i18n';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import { seminarSchema } from '@/lib/seminars';
+import { graph, personSchema } from '@/lib/seo';
+
+export function getStaticPaths() {
+  const lang: Lang = 'en';
+  return seminars.map((seminar) => ({
+    params: { seminar: seminar.slug[lang] },
+    props: { seminar },
+  }));
+}
+
+interface Props {
+  seminar: Seminar;
+}
+
+const lang: Lang = 'en';
+const { seminar } = Astro.props;
+const person = personSchema(lang);
+---
+
+<DefaultLayout
+  title={`${seminar.title[lang]} | ${site.name}`}
+  description={seminar.summary[lang]}
+  lang={lang}
+  alternates={{
+    es: `${routePath('events', 'es')}${seminar.slug.es}/`,
+    en: `${routePath('events', 'en')}${seminar.slug.en}/`,
+  }}
+  jsonLd={graph(
+    ...seminarSchema(seminar, lang, person['@id'] as string),
+    person,
+  )}
+>
+  <SeminarDetail seminar={seminar} lang={lang} />
+</DefaultLayout>

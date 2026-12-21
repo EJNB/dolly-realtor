@@ -81,10 +81,17 @@ const DARK_HERO_ROUTES: RouteKey[] = [
   'clients',
 ];
 
+// Routes whose subpages open on a dark hero (each seminar's page).
+const DARK_HERO_SECTIONS: RouteKey[] = ['events'];
+
 /** True on a page with a dark hero, in any language. */
 export function hasDarkHero(pathname: string): boolean {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  return DARK_HERO_ROUTES.some((key) =>
-    (Object.values(routes[key]) as string[]).includes(path),
+  const paths = (key: RouteKey) => Object.values(routes[key]) as string[];
+  return (
+    DARK_HERO_ROUTES.some((key) => paths(key).includes(path)) ||
+    DARK_HERO_SECTIONS.some((key) =>
+      paths(key).some((base) => path.startsWith(base) && path !== base),
+    )
   );
 }
