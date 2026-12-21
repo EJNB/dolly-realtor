@@ -19,6 +19,7 @@
     "@astrojs/mdx": "5.0.2",
     "@astrojs/react": "5.0.1",
     "@astrojs/sitemap": "3.7.1",
+    "@astrojs/vercel": "10.0.8",
     "@hookform/resolvers": "^7.0.9",
     "@styleglide/kit-view-provider": "0.0.8",
     "@tailwindcss/typography": "^0.5.4",

@@ -2,6 +2,7 @@
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, envField, fontProviders } from 'astro/config';
 
@@ -23,6 +24,8 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [mdx(), sitemap(), react()],
+  // Pages stay static; only the form action (src/actions) runs on Vercel.
+  adapter: vercel(),
 
   env: {
     schema: {
@@ -38,6 +41,18 @@ export default defineConfig({
         context: 'server',
         access: 'public',
         default: false,
+      }),
+      // ZeptoMail (Zoho) API token, "Zoho-enczapikey ...", for the forms.
+      ZEPTOMAIL_TOKEN: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      // Sender address on a domain verified in ZeptoMail.
+      ZEPTOMAIL_FROM: envField.string({
+        context: 'server',
+        access: 'secret',
+        default: 'noreply@dolly.realtor',
       }),
     },
   },

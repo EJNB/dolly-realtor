@@ -45,7 +45,7 @@ function BuyerLeadForm({
   lang: Lang;
   source?: string;
 }) {
-  const { status, send, locked } = useLeadSend<BuyerLead>('buyer', source);
+  const { status, send, locked } = useLeadSend('buyer', source);
   const {
     register,
     control,

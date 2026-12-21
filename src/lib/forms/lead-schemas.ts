@@ -38,6 +38,15 @@ export const EVENT_INTERESTS = ['investorSeminar', 'firstHomeSeminar'] as const;
 
 export const ATTENDANCE = ['inPerson', 'virtual', 'either'] as const;
 
+// "How can I help?" choices on the About contact form.
+export const HELP_OPTIONS = [
+  'buy',
+  'sell',
+  'mortgage',
+  'luxury',
+  'investment',
+] as const;
+
 // Dolly is licensed for real estate in Florida and Kentucky.
 export const SELLER_STATES = ['FL', 'KY'] as const;
 
@@ -109,6 +118,27 @@ export const eventLeadSchema = z.object({
   attendance: optionalChoice(ATTENDANCE),
 });
 
+// The Contact page and About "Let's talk" forms: one name field, optional
+// phone, and (About only) what Dolly can help with and the market.
+export const generalLeadSchema = z.object({
+  name: required(120),
+  email: contactFields.email,
+  phone: z
+    .string()
+    .trim()
+    .refine(
+      (value) => value === '' || /^1?\d{10}$/.test(value.replace(/\D/g, '')),
+      'form.error.phone',
+    )
+    .optional(),
+  help: optionalChoice(HELP_OPTIONS),
+  market: optionalText(40),
+  message: required(4000),
+  smsConsent: z.boolean(),
+  website: contactFields.website,
+});
+
 export type BuyerLead = z.infer<typeof buyerLeadSchema>;
 export type SellerLead = z.infer<typeof sellerLeadSchema>;
 export type EventLead = z.infer<typeof eventLeadSchema>;
+export type GeneralLead = z.infer<typeof generalLeadSchema>;

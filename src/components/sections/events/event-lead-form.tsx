@@ -32,7 +32,7 @@ const options = (lang: Lang, prefix: string, values: readonly string[]) =>
   }));
 
 function EventLeadForm({ lang }: { lang: Lang }) {
-  const { status, send, locked } = useLeadSend<EventLead>('event', 'events');
+  const { status, send, locked } = useLeadSend('event', 'events');
   const {
     register,
     handleSubmit,

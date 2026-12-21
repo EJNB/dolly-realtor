@@ -11,9 +11,17 @@ import {
   useState,
 } from 'react';
 
+import { actions } from 'astro:actions';
+
 import { Button } from '@/components/ui/button';
 import { site } from '@/data/site';
 import { getLocalizedPath, t, type Lang } from '@/i18n';
+import type {
+  BuyerLead,
+  EventLead,
+  GeneralLead,
+  SellerLead,
+} from '@/lib/forms/lead-schemas';
 import { cn } from '@/lib/utils';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -23,16 +31,44 @@ export type LeadStatus = 'idle' | 'submitting' | 'success' | 'error';
 export const leadLabelClass =
   'gap-2 text-[0.5625rem] tracking-[0.25em] text-dt-navy/75 uppercase';
 
-export function useLeadSubmit() {
+// Language and path of the current page, sent with every lead.
+function pageContext() {
+  const lang: Lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  return { lang, page: window.location.pathname };
+}
+
+// For the Contact page and About "Let's talk" forms (plain form fields).
+// `source` names the form, for the email Dolly receives.
+export function useLeadSubmit(source: 'contact' | 'about') {
   const [status, setStatus] = useState<LeadStatus>('idle');
 
-  // TODO: post to the CRM form (link.crmvo.com) once we have its form ID.
-  // Until then this only simulates a submission, so nothing is sent.
-  const onSubmit = useCallback((e: SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus('submitting');
-    window.setTimeout(() => setStatus('success'), 1200);
-  }, []);
+  const onSubmit = useCallback(
+    async (e: SubmitEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      setStatus('submitting');
+      const form = new FormData(e.currentTarget);
+      const field = (name: string) => {
+        const value = form.get(name);
+        return typeof value === 'string' && value !== '' ? value : undefined;
+      };
+      const { error } = await actions.sendLead({
+        kind: 'contact',
+        source,
+        ...pageContext(),
+        data: {
+          name: field('name') ?? '',
+          email: field('email') ?? '',
+          phone: field('phone'),
+          help: field('help') as GeneralLead['help'],
+          market: field('market'),
+          message: field('message') ?? '',
+          smsConsent: form.get('smsConsent') === 'on',
+        },
+      });
+      setStatus(error ? 'error' : 'success');
+    },
+    [source],
+  );
 
   const locked = status === 'submitting' || status === 'success';
   return { status, onSubmit, locked };
@@ -40,20 +76,27 @@ export function useLeadSubmit() {
 
 export type LeadKind = 'buyer' | 'seller' | 'event';
 
+type LeadData = {
+  buyer: BuyerLead;
+  seller: SellerLead;
+  event: EventLead;
+};
+
 // For forms validated with React Hook Form: receives the parsed values.
 // `source` names the page the lead came from (a service's translationKey).
-export function useLeadSend<T>(kind: LeadKind, source?: string) {
+export function useLeadSend<K extends LeadKind>(kind: K, source?: string) {
   const [status, setStatus] = useState<LeadStatus>('idle');
 
   const send = useCallback(
-    async (data: T) => {
+    async (data: LeadData[K]) => {
       setStatus('submitting');
-      const payload = { kind, source, ...data };
-      // TODO: post `payload` to the CRM (link.crmvo.com) or an Astro Action
-      // once the destination is decided. Until then nothing is sent.
-      void payload;
-      await new Promise((resolve) => window.setTimeout(resolve, 1200));
-      setStatus('success');
+      const { error } = await actions.sendLead({
+        kind,
+        source,
+        ...pageContext(),
+        data,
+      } as Parameters<typeof actions.sendLead>[0]);
+      setStatus(error ? 'error' : 'success');
     },
     [kind, source],
   );

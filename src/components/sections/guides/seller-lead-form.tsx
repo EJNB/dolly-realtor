@@ -42,7 +42,7 @@ function SellerLeadForm({
   lang: Lang;
   source?: string;
 }) {
-  const { status, send, locked } = useLeadSend<SellerLead>('seller', source);
+  const { status, send, locked } = useLeadSend('seller', source);
   const {
     register,
     control,

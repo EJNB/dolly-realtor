@@ -29,17 +29,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { routePath } from '@/data/routes';
 import { site } from '@/data/site';
 import { t, type Lang, type UiKey } from '@/i18n';
+import { HELP_OPTIONS } from '@/lib/forms/lead-schemas';
 import { cn } from '@/lib/utils';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
-const HELP_OPTIONS = [
-  'buy',
-  'sell',
-  'mortgage',
-  'luxury',
-  'investment',
-] as const;
 
 const POINTS: UiKey[] = [
   'about.contact.point1',
@@ -217,7 +210,7 @@ function RowContent({
 /* ────────────────────  FORM  ──────────────────── */
 
 function ContactForm({ lang }: { lang: Lang }) {
-  const { status, onSubmit, locked } = useLeadSubmit();
+  const { status, onSubmit, locked } = useLeadSubmit('about');
 
   return (
     <>

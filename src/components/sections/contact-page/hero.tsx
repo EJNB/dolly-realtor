@@ -150,7 +150,7 @@ function FormPanel({ lang }: { lang: Lang }) {
 // Verdict's short form (labels read by screen readers, placeholders shown),
 // plus the optional phone with TCPA consent that Dolly's forms require.
 function ShortForm({ lang }: { lang: Lang }) {
-  const { status, onSubmit, locked } = useLeadSubmit();
+  const { status, onSubmit, locked } = useLeadSubmit('contact');
   const fields = [
     { id: 'name', type: 'text', autoComplete: 'name', required: true },
     { id: 'email', type: 'email', autoComplete: 'email', required: true },
