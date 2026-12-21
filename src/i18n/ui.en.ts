@@ -144,9 +144,9 @@ export const en = {
   'about.stats.photo22.alt':
     '{name} smiling and pointing up with a pen, holding a tablet',
   'about.story.eyebrow': 'My story',
-  // {photo1}, {photo2} and {key} mark the inline pills in the headline.
+  // {key} marks the gold key pill at the end of the headline.
   'about.story.title':
-    'From Louisville to Tampa, {photo1} building trust {photo2} one family at a time. {key}',
+    'From Kentucky to Florida, building trust one family at a time. {key}',
   'about.story.p1':
     'I founded {realEstate} in 2018 with a culture of collaboration and innovative marketing to help my clients reach their goals.',
   'about.story.p2':

@@ -150,7 +150,7 @@ export const es: Record<UiKey, string> = {
     '{name} sonríe y señala hacia arriba con un lápiz, con una tablet en la mano',
   'about.story.eyebrow': 'Mi historia',
   'about.story.title':
-    'De Louisville a Tampa, {photo1} construyendo confianza {photo2} una familia a la vez. {key}',
+    'De Kentucky a Florida, construyendo confianza una familia a la vez. {key}',
   'about.story.p1':
     'Fundé {realEstate} en 2018 con una cultura de colaboración y marketing innovador para ayudar a mis clientes a cumplir sus metas.',
   'about.story.p2':

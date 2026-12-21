@@ -14,7 +14,6 @@ import type { ResponsivePhoto } from '@/lib/photos';
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 export type StoryPhotos = {
-  pills: [ResponsivePhoto, ResponsivePhoto];
   portrait: ResponsivePhoto;
 };
 
@@ -55,7 +54,7 @@ const fill = (text: string) =>
     .replace('{realEstate}', site.licenses.realEstate.company)
     .replace('{mortgage}', site.licenses.mortgage.company);
 
-// Verdict's "Our Story": centered headline with inline photo pills, now
+// Verdict's "Our Story": centered headline ending in a gold key pill, now
 // followed by Dolly's first-person bio next to an office portrait.
 function AboutStory({ lang, photos }: { lang: Lang; photos: StoryPhotos }) {
   const tokens = t(lang, 'about.story.title').split(' ');
@@ -81,22 +80,6 @@ function AboutStory({ lang, photos }: { lang: Lang; photos: StoryPhotos }) {
 
             <h2 className="text-dt-navy mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 text-3xl leading-[1.15] font-light tracking-tight md:gap-x-4 md:text-4xl lg:text-5xl">
               {tokens.map((token, i) => {
-                if (token === '{photo1}' || token === '{photo2}') {
-                  const photo = photos.pills[token === '{photo1}' ? 0 : 1];
-                  return (
-                    <motion.span
-                      key={i}
-                      variants={pillVariants}
-                      className="ring-dt-gold/60 relative inline-block h-10 w-14 overflow-hidden rounded-full ring-1 md:h-12 md:w-20 lg:h-14 lg:w-24"
-                    >
-                      <ResponsivePicture
-                        photo={photo}
-                        sizes="96px"
-                        decorative
-                      />
-                    </motion.span>
-                  );
-                }
                 if (token === '{key}') {
                   return (
                     <motion.span
