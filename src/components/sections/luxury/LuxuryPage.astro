@@ -8,8 +8,17 @@ import { Check, MoveUpRight, Phone } from 'lucide-react';
 import dolly5 from '@/assets/about/dolly-5.webp';
 import luxuryHome from '@/assets/luxury/luxury-home-at-sunset-international-investors.webp';
 import luxuryLivingRoom from '@/assets/luxury/luxury-living-room-gold-accents.webp';
+import carlucho from '@/assets/luxury/clients/dolly-torres-with-carlucho.webp';
+import danielBenitez from '@/assets/luxury/clients/dolly-torres-with-daniel-benitez.webp';
+import marioPenton from '@/assets/luxury/clients/dolly-torres-with-mario-penton.webp';
+import pichyBoys from '@/assets/luxury/clients/dolly-torres-with-pichy-boys.webp';
+import rosaYubranLuna from '@/assets/luxury/clients/dolly-torres-with-rosa-and-yubran-luna.webp';
 import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
-import { notableClients, roleLabels } from '@/data/notable-clients';
+import {
+  notableClients,
+  roleLabels,
+  type NotableClient,
+} from '@/data/notable-clients';
 import type { LuxuryPage, LuxurySegmentKey } from '@/data/luxury-page';
 import { routePath } from '@/data/routes';
 import { site } from '@/data/site';
@@ -33,28 +42,49 @@ type SegmentPhoto = {
   caption?: { name: string; role: string };
 };
 
-// Clients from the old Luxury Collection page, by client type. Investors get
-// a property photo instead of a client.
-const clientPhoto = (name: string): SegmentPhoto => {
+// Clients photographed with Dolly, by client type. Most photos are this
+// page's own (src/assets/luxury/clients/); Don Francisco and Matt Bevin come
+// from the /clientes/ gallery. Investors get Dolly's portrait instead.
+const photoOf = (
+  name: string,
+  role: NotableClient['role'],
+  src: ImageMetadata,
+  position = '50% 50%',
+): SegmentPhoto => ({
+  src,
+  alt: fill(t(lang, 'clients.photoAlt')).replace('{client}', name),
+  position,
+  caption: { name, role: roleLabels[role][lang] },
+});
+const galleryPhoto = (name: string): SegmentPhoto => {
   const client = notableClients.find((c) => c.name === name);
   if (!client) throw new Error(`Unknown notable client: ${name}`);
-  return {
-    src: client.photo,
-    alt: fill(t(lang, 'clients.photoAlt')).replace('{client}', client.name),
-    position: client.position ?? '50% 50%',
-    caption: { name: client.name, role: roleLabels[client.role][lang] },
-  };
+  return photoOf(client.name, client.role, client.photo, client.position);
 };
 const segmentPhotos: Record<LuxurySegmentKey, SegmentPhoto[]> = {
-  influencers: [clientPhoto('Ultrak'), clientPhoto('Alex Otaola')],
-  artists: [clientPhoto('Don Francisco'), clientPhoto('Carlucho')],
-  professionals: [clientPhoto('Mario Pentón')],
-  politicians: [clientPhoto('Matt Bevin')],
+  influencers: [
+    photoOf('Pichy Boys', 'influencer', pichyBoys, '50% 45%'),
+    photoOf('Daniel Benítez', 'influencer', danielBenitez, '50% 40%'),
+    photoOf(
+      lang === 'es' ? 'Rosa y Yubran Luna' : 'Rosa & Yubran Luna',
+      'influencer',
+      rosaYubranLuna,
+      '50% 45%',
+    ),
+  ],
+  artists: [
+    galleryPhoto('Don Francisco'),
+    photoOf('Carlucho', 'artist', carlucho, '50% 45%'),
+  ],
+  professionals: [
+    photoOf('Mario Pentón', 'journalist', marioPenton, '50% 35%'),
+  ],
+  politicians: [galleryPhoto('Matt Bevin')],
   investors: [
     {
-      src: luxuryHome,
-      alt: t(lang, 'luxury.investorsPhotoAlt'),
-      position: '50% 60%',
+      src: dolly5,
+      alt: fill(t(lang, 'home.services.luxury.photoAlt')),
+      position: '70% 25%',
     },
   ],
 };
@@ -65,17 +95,16 @@ const outlineOnDark =
 
 <section class="relative isolate overflow-hidden bg-black">
   <Picture
-    src={dolly5}
-    alt={fill(t(lang, 'home.services.luxury.photoAlt'))}
+    src={luxuryHome}
+    alt={t(lang, 'luxury.heroPhotoAlt')}
     formats={['avif', 'webp']}
     widths={[640, 960, 1280, 1920]}
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
     class="absolute inset-0 -z-10 size-full object-cover"
-    style="object-position: 70% 25%"
+    style="object-position: 50% 60%"
   />
-  {/* Neutral black, not navy, so the gold molding wall keeps its warmth. */}
   <div
     aria-hidden="true"
     class="absolute inset-0 -z-10 bg-linear-to-r from-black/90 via-black/65 to-black/10"
@@ -233,11 +262,12 @@ const outlineOnDark =
                 <figure
                   class:list={[
                     'relative overflow-hidden rounded-xl',
-                    photos.length > 1
-                      ? j === 0
-                        ? 'aspect-[3/4]'
-                        : 'mt-12 aspect-[3/4]'
-                      : 'aspect-[4/3]',
+                    photos.length === 1 && 'aspect-[4/3]',
+                    photos.length === 2 &&
+                      (j === 0 ? 'aspect-[3/4]' : 'mt-12 aspect-[3/4]'),
+                    // Three photos: a wide one on top, two portraits below.
+                    photos.length === 3 &&
+                      (j === 0 ? 'col-span-2 aspect-[16/10]' : 'aspect-[3/4]'),
                   ]}
                 >
                   <Picture
