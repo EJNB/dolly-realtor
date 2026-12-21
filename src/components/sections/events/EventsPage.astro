@@ -1,14 +1,18 @@
 ---
-// Speaking & events: upcoming seminars (or an empty state), the two seminar
-// formats, past events and the "tell me" form.
+// Speaking & events: upcoming seminars (or an empty state), the seminars
+// already given, newest first (src/data/seminars.ts, each with its
+// own page) and the "tell me" form. A collection event that has passed moves
+// to src/data/seminars.ts.
 import { Picture } from 'astro:assets';
-import { CalendarDays, Check, Mic, MoveUpRight, Users } from 'lucide-react';
+import { CalendarDays, MoveUpRight } from 'lucide-react';
 
 import dolly18 from '@/assets/about/dolly-18.webp';
 import LegalEyebrow from '@/components/legal/LegalEyebrow.astro';
 import EventCard from '@/components/sections/events/EventCard.astro';
 import EventLeadForm from '@/components/sections/events/event-lead-form';
+import SeminarCard from '@/components/sections/events/SeminarCard.astro';
 import type { EventsPage } from '@/data/events-page';
+import { seminars } from '@/data/seminars';
 import { site } from '@/data/site';
 import { t, type Lang } from '@/i18n';
 import type { EventEntry } from '@/lib/events';
@@ -18,10 +22,13 @@ interface Props {
   lang: Lang;
   page: EventsPage;
   upcoming: EventEntry[];
-  past: EventEntry[];
 }
 
-const { lang, page, upcoming, past } = Astro.props;
+const { lang, page, upcoming } = Astro.props;
+// Newest first; YYYY-MM dates sort as the start of their month.
+const seminarsByDate = [...seminars].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 const photoAlt = t(lang, 'about.stats.photo18.alt').replaceAll(
   '{name}',
   site.name,
@@ -103,78 +110,35 @@ const photoAlt = t(lang, 'about.stats.photo18.alt').replaceAll(
     </div>
   </section>
 
-  <section class="section-padding" aria-labelledby="formats-title">
+  <section
+    id="seminars"
+    class="section-padding scroll-mt-20"
+    aria-labelledby="seminars-title"
+  >
     <div class="container">
-      <LegalEyebrow>{page.formats.eyebrow}</LegalEyebrow>
+      <LegalEyebrow>{t(lang, 'seminars.eyebrow')}</LegalEyebrow>
       <h2
-        id="formats-title"
+        id="seminars-title"
         class="text-dt-navy mt-6 max-w-3xl text-3xl leading-tight font-light tracking-tight md:text-4xl"
       >
-        {page.formats.title}
+        {t(lang, 'seminars.title')}
       </h2>
-      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      <p class="text-dt-graphite mt-5 max-w-2xl text-base">
+        {t(lang, 'seminars.intro')}
+      </p>
+      <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {
-          page.formats.items.map((format) => (
-            <article class="border-dt-silver/70 flex flex-col rounded-xl border bg-white p-8 md:p-10">
-              <p class="text-dt-gold-text font-mono text-[0.6875rem] tracking-[0.25em] uppercase">
-                {format.eyebrow}
-              </p>
-              <h3 class="text-dt-navy mt-4 text-2xl font-light tracking-tight md:text-3xl">
-                {format.title}
-              </h3>
-              <p class="text-dt-graphite mt-4 text-base">{format.summary}</p>
-              <ul class="mt-6 flex flex-col gap-3">
-                {format.topics.map((topic) => (
-                  <li class="text-dt-navy flex items-start gap-3 text-sm md:text-base">
-                    <Check
-                      aria-hidden="true"
-                      className="text-dt-gold-text mt-1 size-4 shrink-0"
-                      strokeWidth={2}
-                    />
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-              <p class="text-dt-graphite border-dt-silver/70 mt-auto border-t pt-5 text-sm">
-                {format.note}
-              </p>
-            </article>
+          seminarsByDate.map((seminar) => (
+            <li>
+              <SeminarCard seminar={seminar} lang={lang} />
+            </li>
           ))
         }
-      </div>
+      </ul>
     </div>
   </section>
 
-  {
-    past.length > 0 && (
-      <section class="section-padding bg-card" aria-labelledby="past-title">
-        <div class="container">
-          <h2
-            id="past-title"
-            class="text-dt-navy text-3xl leading-tight font-light tracking-tight md:text-4xl"
-          >
-            {page.past.title}
-          </h2>
-          <ul class="mt-10 grid gap-6 lg:grid-cols-2">
-            {past.map((event) => (
-              <li>
-                <EventCard event={event} lang={lang} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  <section
-    id="form"
-    class:list={[
-      'section-padding scroll-mt-20',
-      // Keeps the sections alternating whether or not past events show.
-      past.length === 0 && 'bg-card',
-    ]}
-  >
+  <section id="form" class="section-padding bg-card scroll-mt-20">
     <div
       class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
     >

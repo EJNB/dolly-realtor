@@ -1,0 +1,117 @@
+---
+// A past seminar on /eventos/: cover photo, date and city, the checklist of
+// what we covered, up to three registration figures and a link to its
+// detail page.
+import { Picture } from 'astro:assets';
+import { CalendarDays, Check, MoveUpRight } from 'lucide-react';
+
+import type { Seminar } from '@/data/seminars';
+import { t, type Lang } from '@/i18n';
+import {
+  formatSeminarDate,
+  seminarHref,
+  seminarPhotos,
+  seminarStats,
+} from '@/lib/seminars';
+
+interface Props {
+  seminar: Seminar;
+  lang: Lang;
+}
+
+const { seminar, lang } = Astro.props;
+const cover = seminarPhotos(seminar, lang)[0];
+const year = seminar.date.slice(0, 4);
+const stats = seminarStats(seminar, lang).slice(0, 3);
+const meta = [formatSeminarDate(seminar.date, lang), seminar.city?.[lang]]
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<article
+  class="group/card border-dt-silver/70 hover:border-dt-gold/70 focus-within:ring-dt-gold relative flex h-full flex-col overflow-hidden rounded-xl border bg-white transition-colors focus-within:ring-2"
+>
+  {
+    cover ? (
+      <Picture
+        src={cover.src}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[400, 640, 800]}
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        class="aspect-video w-full object-cover"
+        style={`object-position: ${cover.position}`}
+      />
+    ) : (
+      <div
+        aria-hidden="true"
+        class="bg-night-glow flex aspect-video w-full items-center justify-center gap-3"
+      >
+        <CalendarDays className="text-dt-gold size-6" strokeWidth={1.5} />
+        <span class="text-gold-gradient text-4xl font-light tracking-tight">
+          {year}
+        </span>
+      </div>
+    )
+  }
+
+  <div class="flex flex-1 flex-col p-5 md:p-6">
+    <p
+      class="text-dt-gold-text font-mono text-[0.625rem] tracking-[0.2em] uppercase"
+    >
+      {meta}
+    </p>
+    <h3
+      class="text-dt-navy mt-3 text-lg leading-snug font-normal tracking-tight"
+    >
+      <a
+        href={seminarHref(seminar, lang)}
+        class="after:absolute after:inset-0 after:content-['']"
+      >
+        {seminar.title[lang]}
+      </a>
+    </h3>
+    <ul class="mt-4 mb-5 flex flex-col gap-2">
+      {
+        seminar.highlights[lang].slice(0, 4).map((item) => (
+          <li class="text-dt-graphite flex items-start gap-2.5 text-sm">
+            <Check
+              aria-hidden="true"
+              className="text-dt-gold-text mt-0.5 size-4 shrink-0"
+              strokeWidth={2}
+            />
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="border-dt-silver/70 mt-auto border-t pt-4">
+      {
+        stats.length > 0 && (
+          <dl class="mb-4 grid grid-cols-3 gap-3">
+            {stats.map((stat) => (
+              <div class="flex flex-col-reverse">
+                <dt class="text-dt-graphite text-[0.6875rem] leading-tight">
+                  {t(lang, `seminars.stats.${stat.key}`)}
+                </dt>
+                <dd class="text-dt-navy text-xl font-light tracking-tight">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      <p
+        aria-hidden="true"
+        class="text-dt-navy flex items-center gap-2 text-sm font-medium"
+      >
+        {t(lang, 'seminars.view')}
+        <MoveUpRight
+          className="text-dt-gold-text size-4 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5"
+          strokeWidth={1.5}
+        />
+      </p>
+    </div>
+  </div>
+</article>

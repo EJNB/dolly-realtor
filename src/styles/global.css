@@ -257,6 +257,14 @@
 
 /* Review cards: a lighter charcoal than the brand black, with a soft yellow
    glow in the top corner, so long quotes do not read as a black slab. */
+/* Black with a soft glow of the yellow: stands in for a photo (seminars
+   without pictures). */
+@utility bg-night-glow {
+  background-image:
+    radial-gradient(90% 70% at 85% 15%, rgb(237 184 48 / 0.2), transparent 60%),
+    linear-gradient(160deg, #262626 0%, #0a0a0a 65%, #000000 100%);
+}
+
 @utility bg-review-gradient {
   background-image:
     radial-gradient(120% 80% at 0% 0%, rgb(237 184 48 / 0.16), transparent 60%),

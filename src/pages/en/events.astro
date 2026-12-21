@@ -16,11 +16,11 @@ import {
 
 const lang: Lang = 'en';
 const page = eventsPage[lang];
-const { upcoming, past } = await getEvents(lang);
+const { upcoming } = await getEvents(lang);
 
 const pageTitle = fillSite(page.meta.title);
 const person = personSchema(lang);
-const eventSchemas = [...upcoming, ...past].map(({ data }) => ({
+const eventSchemas = upcoming.map(({ data }) => ({
   '@type': 'EducationEvent',
   name: data.title,
   description: data.summary,
@@ -67,5 +67,5 @@ const jsonLd = graph(
   alternates={alternatesFor('events')}
   jsonLd={jsonLd}
 >
-  <EventsPage lang={lang} page={page} upcoming={upcoming} past={past} />
+  <EventsPage lang={lang} page={page} upcoming={upcoming} />
 </DefaultLayout>

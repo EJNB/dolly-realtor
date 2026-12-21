@@ -1,15 +1,6 @@
-// Copy for /eventos/ and /en/events/: seminar formats and the form.
-// The investor topics follow larealtordolly.com, rewritten for this site.
+// Copy for /eventos/ and /en/events/: hero, upcoming events and the form.
+// Past seminars live in src/data/seminars.ts.
 import type { Lang } from '@/i18n';
-
-export type EventFormat = {
-  key: 'investors' | 'firstTimeBuyers';
-  eyebrow: string;
-  title: string;
-  summary: string;
-  topics: string[];
-  note: string;
-};
 
 export type EventsPage = {
   meta: { title: string; description: string };
@@ -20,8 +11,6 @@ export type EventsPage = {
     formCta: string;
   };
   upcoming: { title: string; emptyTitle: string; emptyBody: string };
-  formats: { eyebrow: string; title: string; items: EventFormat[] };
-  past: { title: string };
   form: { eyebrow: string; title: string; intro: string };
 };
 
@@ -44,48 +33,6 @@ export const eventsPage: Record<Lang, EventsPage> = {
       emptyTitle: 'Estamos preparando el próximo seminario.',
       emptyBody: 'Déjame tus datos y te aviso en cuanto abramos los registros.',
     },
-    formats: {
-      eyebrow: 'Formatos',
-      title: 'Dos seminarios, dos momentos de tu camino.',
-      items: [
-        {
-          key: 'investors',
-          eyebrow: 'Para inversionistas',
-          title: 'Seminario de inversión en bienes raíces',
-          summary:
-            'Para profesionales que quieren crecer y proteger su patrimonio con bienes raíces, sin importar si es su primera inversión o la décima.',
-          topics: [
-            'Bolsa vs. bienes raíces: control, retorno y estabilidad',
-            'Estrategias fiscales con una CPA',
-            'Cómo analizar una propiedad y qué números importan',
-            'Rentas de corto y largo plazo',
-            'Financiamiento tradicional, SBA y hard money',
-            'Remodelaciones que suben el valor y las que no',
-            'Cómo armar tu equipo: CPA, abogado, contratista y agente',
-            'Propiedades fuera del mercado',
-            'Preguntas en vivo y networking',
-          ],
-          note: 'En persona y por Zoom, con un panel de expertos invitados.',
-        },
-        {
-          key: 'firstTimeBuyers',
-          eyebrow: 'Para primera casa',
-          title: 'Seminario para primer comprador',
-          summary:
-            'Para quienes rentan hoy y quieren saber, con calma y sin presión, qué necesitan para comprar.',
-          topics: [
-            'Cuánto necesitas de verdad para empezar',
-            'Crédito, ingresos y preaprobación',
-            'Programas de ayuda para el pago inicial',
-            'El proceso de compra, paso a paso',
-            'Costos que conviene prever',
-            'Preguntas en vivo, en español o en inglés',
-          ],
-          note: 'En persona o en línea.',
-        },
-      ],
-    },
-    past: { title: 'Eventos pasados' },
     form: {
       eyebrow: 'Mantente al tanto',
       title: '¿Te aviso del próximo evento?',
@@ -111,48 +58,6 @@ export const eventsPage: Record<Lang, EventsPage> = {
       emptyBody:
         'Leave your details and I will let you know as soon as registration opens.',
     },
-    formats: {
-      eyebrow: 'Formats',
-      title: 'Two seminars, two moments on your path.',
-      items: [
-        {
-          key: 'investors',
-          eyebrow: 'For investors',
-          title: 'Real estate investing seminar',
-          summary:
-            'For professionals who want to grow and protect their wealth with real estate, whether it is their first investment or their tenth.',
-          topics: [
-            'Stocks vs. real estate: control, return and stability',
-            'Tax strategies with a CPA',
-            'How to analyze a property and which numbers matter',
-            'Short-term and long-term rentals',
-            'Traditional, SBA and hard money financing',
-            'Renovations that add value and those that do not',
-            'Building your team: CPA, attorney, contractor and agent',
-            'Off-market properties',
-            'Live Q&A and networking',
-          ],
-          note: 'In person and on Zoom, with a panel of guest experts.',
-        },
-        {
-          key: 'firstTimeBuyers',
-          eyebrow: 'For first-time buyers',
-          title: 'First-time homebuyer seminar',
-          summary:
-            'For renters who want to learn, calmly and with no pressure, what they need to buy.',
-          topics: [
-            'How much you really need to start',
-            'Credit, income and pre-approval',
-            'Down payment assistance programs',
-            'The buying process, step by step',
-            'Costs to plan for',
-            'Live Q&A, in English or Spanish',
-          ],
-          note: 'In person or online.',
-        },
-      ],
-    },
-    past: { title: 'Past events' },
     form: {
       eyebrow: 'Stay in the loop',
       title: 'Want to hear about the next event?',
