@@ -97,7 +97,7 @@ export const es: Record<UiKey, string> = {
   'nav.feature.mortgage.title': 'Tu casa y tu hipoteca, en las mismas manos.',
   'nav.feature.mortgage.cta': 'Empieza tu preaprobación',
   'nav.feature.about.eyebrow': 'Desde 2015',
-  'nav.feature.about.title': 'De Tampa a Louisville, una familia a la vez.',
+  'nav.feature.about.title': 'De Kentucky a Florida, una familia a la vez.',
   'nav.feature.about.cta': 'Conoce a Dolly',
   'nav.mortgageNote': 'Servicios hipotecarios a través de {company}.',
   'license.realEstate': 'Licencias de bienes raíces',
@@ -120,7 +120,7 @@ export const es: Record<UiKey, string> = {
     '{name} es Broker Hipotecaria y Experta en Bienes Raíces. Desde 2015 ayuda a comprar, vender y financiar casas en Florida y Kentucky.',
   'about.hero.eyebrow': 'Conoce a Dolly',
   'about.hero.titleLead': 'Bienes raíces y hipotecas con integridad,',
-  'about.hero.titleEmphasis': 'de Tampa a Louisville.',
+  'about.hero.titleEmphasis': 'de Kentucky a Florida.',
   'about.hero.subtitle':
     'Soy {name}, Broker Hipotecaria y Experta en Bienes Raíces. Desde 2015 acompaño a familias, inversionistas y clientes de alto perfil a comprar, vender y financiar su hogar en Florida y Kentucky.',
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',

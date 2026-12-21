@@ -94,7 +94,7 @@ export const en = {
     'Your home and your mortgage, in the same hands.',
   'nav.feature.mortgage.cta': 'Start your pre-approval',
   'nav.feature.about.eyebrow': 'Since 2015',
-  'nav.feature.about.title': 'From Tampa to Louisville, one family at a time.',
+  'nav.feature.about.title': 'From Kentucky to Florida, one family at a time.',
   'nav.feature.about.cta': 'Meet Dolly',
   'nav.mortgageNote': 'Mortgage services through {company}.',
   'license.realEstate': 'Real Estate Licensing',
@@ -115,7 +115,7 @@ export const en = {
     '{name} is a Mortgage Broker and Real Estate Expert helping clients buy, sell and finance homes in Florida and Kentucky since 2015.',
   'about.hero.eyebrow': 'Meet Dolly',
   'about.hero.titleLead': 'Real estate and mortgages with integrity,',
-  'about.hero.titleEmphasis': 'from Tampa to Louisville.',
+  'about.hero.titleEmphasis': 'from Kentucky to Florida.',
   'about.hero.subtitle':
     "I'm {name}, Mortgage Broker and Real Estate Expert. Since 2015 I've helped families, investors and high-profile clients buy, sell and finance their homes in Florida and Kentucky.",
   'about.hero.credentials': 'Broker · REALTOR® · NMLS',

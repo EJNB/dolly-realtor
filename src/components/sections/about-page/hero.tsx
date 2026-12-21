@@ -11,7 +11,7 @@ const [florida, kentucky] = site.contact.offices;
 const cityLabel = (office: typeof florida) => `${office.city}, ${office.state}`;
 
 // Verdict's About hero (text only, same layout), in Dolly's palette.
-// Adds a gold "route" from Tampa to Louisville that leads into the stats mosaic.
+// Adds a gold "route" from Louisville to Tampa that leads into the stats mosaic.
 function AboutHero({ lang }: { lang: Lang }) {
   return (
     <MotionConfig reducedMotion="user">
@@ -78,7 +78,7 @@ function Route({ lang }: { lang: Lang }) {
       aria-hidden
       className="text-dt-graphite mt-16 flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.25em] uppercase md:mt-24 md:gap-4"
     >
-      <span className="shrink-0">{cityLabel(florida)}</span>
+      <span className="shrink-0">{cityLabel(kentucky)}</span>
       <RouteLine delay={0.5} />
       <motion.span
         initial={{ opacity: 0 }}
@@ -89,7 +89,7 @@ function Route({ lang }: { lang: Lang }) {
         {t(lang, 'about.hero.since')}
       </motion.span>
       <RouteLine delay={1.1} className="hidden sm:flex" />
-      <span className="shrink-0">{cityLabel(kentucky)}</span>
+      <span className="shrink-0">{cityLabel(florida)}</span>
     </div>
   );
 }
