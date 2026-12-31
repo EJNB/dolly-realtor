@@ -27,8 +27,9 @@ export type NotableClient = {
   name: string;
   role: Role;
   photo: ImageMetadata;
-  // CSS object-position that keeps faces inside a cropped tile (used by the
-  // Luxury Collection page; the /clientes/ masonry shows whole photos).
+  // CSS object-position that keeps faces inside a cropped tile (the Luxury
+  // Collection page, and the /clientes/ masonry, which trims photos slightly
+  // so its columns end level).
   position?: string;
 };
 
@@ -43,9 +44,9 @@ export const roleLabels: Record<Role, Record<Lang, string>> = {
   client: { es: 'Cliente', en: 'Client' },
 };
 
-// Order of the masonry gallery on /clientes/. It fills column by column; on
-// desktop (4 columns) each run of photos below adds up to about the same
-// height, so the columns end level: tall portraits mixed with 4:3 photos.
+// Reading order of the masonry gallery on /clientes/. The page splits it into
+// level columns itself (src/lib/balance-columns.ts), so photos can be added or
+// removed here without rebalancing by hand.
 export const notableClients: NotableClient[] = [
   {
     name: 'Don Francisco',

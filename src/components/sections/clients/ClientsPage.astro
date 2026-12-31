@@ -24,6 +24,7 @@ import { testimonialPhotos } from '@/data/testimonial-photos';
 import { testimonials } from '@/data/testimonials';
 import { t, type Lang } from '@/i18n';
 import type { GoogleRating } from '@/lib/google-rating';
+import { balanceColumns } from '@/lib/balance-columns';
 import { goldLinkButton, outlineLinkButton } from '@/lib/link-buttons';
 import { responsivePhoto } from '@/lib/photos';
 
@@ -59,6 +60,31 @@ const closings: [ImageMetadata, string][] = [
   ]),
 ];
 const closingAlt = fill(t(lang, 'clients.closingAlt'));
+// Notable-client gallery: the photos are split into level columns for each
+// breakpoint (2 on mobile, 3 on tablet, 4 on desktop). Every column is then
+// set to the average column height and its photos share that height in
+// proportion to their own, so the bottoms line up and each photo loses only a
+// sliver (sides in short columns, top and bottom in tall ones), around the
+// focal point in `position`.
+const photoRatio = (client: (typeof notableClients)[number]) =>
+  client.photo.height / client.photo.width;
+const notableLayouts = [
+  { columns: 2, class: 'grid grid-cols-2 gap-3 md:hidden' },
+  { columns: 3, class: 'hidden grid-cols-3 gap-4 md:grid lg:hidden' },
+  { columns: 4, class: 'hidden grid-cols-4 gap-4 lg:grid' },
+]
+  .map((layout) => ({
+    ...layout,
+    columns: balanceColumns(notableClients, layout.columns, photoRatio),
+  }))
+  .map((layout) => ({
+    ...layout,
+    // Column height relative to its width, for the CSS aspect-ratio.
+    height:
+      layout.columns
+        .map((column) => column.reduce((sum, c) => sum + photoRatio(c), 0))
+        .reduce((sum, h) => sum + h, 0) / layout.columns.length,
+  }));
 // Hero backdrop: a mosaic of real closing photos under a black veil, so no
 // face sits under the title. 12 tiles fill 3×4, 4×3 and 6×2 grids.
 const heroMosaic = closings.slice(0, 12);
@@ -210,38 +236,49 @@ const slides: TestimonialSlide[] = await Promise.all(
       <p class="text-dt-graphite mt-5 max-w-2xl text-base md:text-lg">
         {t(lang, 'clients.notableIntro')}
       </p>
+      {/* Masonry with level bottoms: see notableLayouts above. */}
       {
-        /* Masonry: each photo keeps its own aspect ratio, so no face is cropped. */
+        notableLayouts.map((layout) => (
+          <div class:list={['mt-10', layout.class]}>
+            {layout.columns.map((column) => (
+              <ul
+                class="flex flex-col gap-3 md:gap-4"
+                style={`aspect-ratio: 1 / ${layout.height}`}
+              >
+                {column.map((client) => (
+                  <li
+                    class="group/tile relative min-h-0"
+                    style={`flex: ${photoRatio(client)} 1 0`}
+                  >
+                    <figure class="absolute inset-0 overflow-hidden rounded-xl">
+                      <Picture
+                        src={client.photo}
+                        alt={fill(t(lang, 'clients.photoAlt')).replace(
+                          '{client}',
+                          client.name,
+                        )}
+                        formats={['avif', 'webp']}
+                        widths={[320, 480, 800, 1100]}
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                        class="block size-full object-cover transition duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/tile:scale-[1.04]"
+                        style={`object-position: ${client.position ?? '50% 50%'}`}
+                      />
+                      <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/35 to-transparent p-3 pt-10 text-white md:p-4 md:pt-12">
+                        <span class="block text-sm leading-tight font-medium md:text-base">
+                          {client.name}
+                        </span>
+                        <span class="text-dt-silver-bright block text-xs">
+                          {roleLabels[client.role][lang]}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))
       }
-      <ul class="mt-10 columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4">
-        {
-          notableClients.map((client) => (
-            <li class="group/tile mb-3 break-inside-avoid md:mb-4">
-              <figure class="relative overflow-hidden rounded-xl">
-                <Picture
-                  src={client.photo}
-                  alt={fill(t(lang, 'clients.photoAlt')).replace(
-                    '{client}',
-                    client.name,
-                  )}
-                  formats={['avif', 'webp']}
-                  widths={[320, 480, 800, 1100]}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  class="block h-auto w-full transition duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/tile:scale-[1.04]"
-                />
-                <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/35 to-transparent p-3 pt-10 text-white md:p-4 md:pt-12">
-                  <span class="block text-sm leading-tight font-medium md:text-base">
-                    {client.name}
-                  </span>
-                  <span class="text-dt-silver-bright block text-xs">
-                    {roleLabels[client.role][lang]}
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
