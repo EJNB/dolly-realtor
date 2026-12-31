@@ -6,11 +6,8 @@ import type { ImageMetadata } from 'astro';
 
 import type { Lang } from '@/i18n';
 import alexOtaola from '@/assets/clients/dolly-torres-with-alex-otaola.jpg';
-import alexisMolina from '@/assets/clients/dolly-torres-with-alexis-molina.jpg';
 import carlosOtero from '@/assets/clients/dolly-torres-with-carlos-otero.jpg';
 import carlucho from '@/assets/clients/dolly-torres-with-carlucho.png';
-import cimafunk from '@/assets/clients/dolly-torres-with-cimafunk.jpg';
-import darwinAmaury from '@/assets/clients/dolly-torres-with-darwin-and-amaury-designs.jpg';
 import darwin from '@/assets/clients/dolly-torres-with-darwin.jpg';
 import donFrancisco from '@/assets/clients/dolly-torres-with-don-francisco.png';
 import laMadrina from '@/assets/clients/dolly-torres-with-la-madrina.jpg';
@@ -62,7 +59,6 @@ export const notableClients: NotableClient[] = [
     photo: alexOtaola,
     position: '50% 30%',
   },
-  { name: 'Cimafunk', role: 'artist', photo: cimafunk, position: '50% 35%' },
   {
     name: 'Matt Bevin',
     role: 'formerGovernor',
@@ -78,12 +74,6 @@ export const notableClients: NotableClient[] = [
   },
   { name: 'Robertico', role: 'artist', photo: robertico, position: '50% 30%' },
   {
-    name: 'Alexis Molina',
-    role: 'client',
-    photo: alexisMolina,
-    position: '30% 40%',
-  },
-  {
     name: 'Carlos Otero',
     role: 'artist',
     photo: carlosOtero,
@@ -97,10 +87,4 @@ export const notableClients: NotableClient[] = [
   },
   { name: 'Darwin', role: 'influencer', photo: darwin, position: '50% 35%' },
   { name: 'Ultrak', role: 'influencer', photo: ultrak, position: '50% 32%' },
-  {
-    name: 'Darwin & Amaury Designs',
-    role: 'influencer',
-    photo: darwinAmaury,
-    position: '50% 40%',
-  },
 ];
