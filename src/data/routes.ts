@@ -12,6 +12,8 @@ export const routes = {
   firstHome: { es: '/primera-casa/', en: '/en/first-time-buyers/' },
   sellers: { es: '/vendedores/', en: '/en/sellers/' },
   homeValuation: { es: '/valoracion-de-casa/', en: '/en/home-valuation/' },
+  // Hidden until Dolly sends new content: its pages and links were removed,
+  // but LuxuryPage.astro and data/luxury-page.ts are kept to bring it back.
   luxury: { es: '/luxury-collection/', en: '/en/luxury-collection/' },
   investmentResources: {
     es: '/recursos-para-inversionistas/',

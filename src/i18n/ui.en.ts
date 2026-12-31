@@ -315,7 +315,7 @@ export const en = {
   'home.services.titleAccent': 'buy, sell and finance',
   'home.services.titleTail': 'your home.',
   'home.services.description':
-    'Five ways I can help, with the same personal attention from start to finish.',
+    'Four ways I can help, with the same personal attention from start to finish.',
   'home.services.listLabel': 'Services',
   'home.services.hint': 'Hover to preview. Click to select.',
   'home.services.hintMobile': 'Tap to select.',

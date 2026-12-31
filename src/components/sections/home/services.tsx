@@ -17,13 +17,7 @@ import { t, type Lang, type UiKey } from '@/i18n';
 import type { ResponsivePhoto } from '@/lib/photos';
 import { cn } from '@/lib/utils';
 
-const SERVICE_KEYS = [
-  'buy',
-  'sell',
-  'valuation',
-  'mortgage',
-  'luxury',
-] as const;
+const SERVICE_KEYS = ['buy', 'sell', 'valuation', 'mortgage'] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
@@ -33,7 +27,6 @@ const ROUTES: Record<ServiceKey, RouteKey> = {
   sell: 'sellers',
   valuation: 'homeValuation',
   mortgage: 'loanPrograms',
-  luxury: 'luxury',
 };
 
 type Service = {
@@ -47,7 +40,7 @@ type Service = {
 
 const EASE_LAYOUT = 'cubic-bezier(0, 0, 0.2, 1)';
 
-// Verdict's expanding "volumes" with Dolly's five services: ivory spines and a
+// Verdict's expanding "volumes" with Dolly's services: ivory spines and a
 // photo for the open one, with navy only as a soft fade under its text.
 function HomeServices({
   lang,

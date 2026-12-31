@@ -319,7 +319,7 @@ export const es: Record<UiKey, string> = {
   'home.services.titleAccent': 'comprar, vender y financiar',
   'home.services.titleTail': 'tu casa.',
   'home.services.description':
-    'Cinco formas en que te acompaño, con la misma atención personal de principio a fin.',
+    'Cuatro formas en que te acompaño, con la misma atención personal de principio a fin.',
   'home.services.listLabel': 'Servicios',
   'home.services.hint': 'Pasa el cursor para ver. Haz clic para elegir.',
   'home.services.hintMobile': 'Toca para elegir.',

@@ -1,6 +1,7 @@
 // Main menu: Services, Mortgages, Resources and About open panels with link
-// groups and a feature card; Luxury Collection is a direct link. Labels are i18n keys; hrefs come from
-// `routes`, so slugs live in one place.
+// groups and a feature card. Labels are i18n keys; hrefs come from `routes`,
+// so slugs live in one place. Luxury Collection was a direct link here; it is
+// hidden until Dolly sends the page's new content.
 import type { LinkTarget, RouteKey } from '@/data/routes';
 import { site } from '@/data/site';
 import type { UiKey } from '@/i18n';
@@ -160,12 +161,6 @@ export const navEntries: NavEntry[] = [
       cta: 'nav.feature.mortgage.cta',
       route: preApproval,
     },
-  },
-  {
-    kind: 'link',
-    key: 'luxury',
-    label: 'nav.menu.luxury',
-    route: 'luxury',
   },
   {
     kind: 'menu',
